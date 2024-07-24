@@ -1,13 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-namespace Local.BNMManager.DeviceInterface
+namespace Local.BNMManager
 {
 
     [System.Serializable]
-    public class DeviceProperty
+    public class DataBlob
     {
-        public string propertyName;
+        public string dataColumnName;
         public bool isEnabled;
     }
 

@@ -12,9 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b81bc0b312e0b694098cd0fc3a9b30bc, type: 3}
   m_Name: Device
   m_EditorClassIdentifier: 
-  deviceName: 
+  deviceName: Unicorn_Banpower
   properties:
-  - propertyName: Pipeline1
-    isEnabled: 0
-  - propertyName: Pipeline2
+  - dataColumnName: Raw_1
+    isEnabled: 1
+  - dataColumnName: Raw_2
+    isEnabled: 1
+  - dataColumnName: Raw_3
+    isEnabled: 1
+  - dataColumnName: Raw_4
     isEnabled: 0

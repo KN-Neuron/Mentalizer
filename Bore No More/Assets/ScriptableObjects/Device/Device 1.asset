@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deviceName: Gameconfig
   properties:
-  - propertyName: Event1
+  - dataColumnName: Alpha
     isEnabled: 0
-  - propertyName: Event2
+  - dataColumnName: Low Beta
     isEnabled: 0
-  - propertyName: Event2
+  - dataColumnName: High Beta
+    isEnabled: 1
+  - dataColumnName: Delta
     isEnabled: 0
-  - propertyName: Event2
-    isEnabled: 0
-  - propertyName: Event2
-    isEnabled: 0
+  - dataColumnName: Gamma
+    isEnabled: 1

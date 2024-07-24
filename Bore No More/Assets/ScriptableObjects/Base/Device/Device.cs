@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-using Local.BNMManager.DeviceInterface;
+using Local.BNMManager;
 
 namespace SO.Device
 {
@@ -10,7 +10,7 @@ namespace SO.Device
     public class Device : ScriptableObject
     {
         public string deviceName;
-        public List<DeviceProperty> properties;
+        public List<DataBlob> properties;
     }
 
 
