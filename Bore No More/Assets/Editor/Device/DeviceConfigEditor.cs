@@ -31,7 +31,7 @@ namespace Editor.Device
 
                 foreach (var property in config.selectedDevice.properties)
                 {
-                    property.isEnabled = EditorGUILayout.Toggle(property.propertyName, property.isEnabled);
+                    property.isEnabled = EditorGUILayout.Toggle(property.dataColumnName, property.isEnabled);
                 }
             }
 

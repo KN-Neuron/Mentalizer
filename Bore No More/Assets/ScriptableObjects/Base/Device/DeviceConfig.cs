@@ -7,7 +7,7 @@ namespace SO.Device
 {
 
 
-    [CreateAssetMenu(fileName = "DeviceConfig", menuName = "ScriptableObjects/DeviceConfig", order = 2)]
+    [CreateAssetMenu(fileName = "DeviceConfig", menuName = "ScriptableObjects/Configs/DeviceConfig", order = 2)]
     public class DeviceConfig : ScriptableObject
     {
         public Device selectedDevice;
