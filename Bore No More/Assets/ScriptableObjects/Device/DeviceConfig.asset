@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33129b2d4e20bfc4a8bcb0455ff65131, type: 3}
   m_Name: DeviceConfig
   m_EditorClassIdentifier: 
-  selectedDevice: {fileID: 11400000, guid: ebca59d03cdf41141ae27d3f3c83e687, type: 2}
+  column:
+    dataColumnName: 
+    isEnabled: 0
+  selectedDevice: {fileID: 11400000, guid: 77924048c397d754f886eee85d9a4839, type: 2}
