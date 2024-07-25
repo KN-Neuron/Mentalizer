@@ -1,23 +1,19 @@
-using System.Collections;
-using System.Collections.Generic;
-using Local.BNMManager;
+using Local.BNMManager.Device.Streamers;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 
 namespace SO.Device
 {
-
-
     [CreateAssetMenu(fileName = "DeviceConfig", menuName = "ScriptableObjects/Configs/DeviceConfig", order = 2)]
     public class DeviceConfig : ScriptableObject
     {
         public Device selectedDevice;
-        
-        [Header("Connection Settings")]
-        public string ipAddress;
+
+        public StreamerType streamerType;
+
+        [Header("Connection Settings")] public string ipAddress;
         public int port;
-        [Tooltip("In seconds")]public int connectionTimeout;
+        [Tooltip("In seconds")] public int connectionTimeout;
         public Format format;
         public string delimiter;
         public int bytesBufferSize;
@@ -26,5 +22,6 @@ namespace SO.Device
     public enum Format
     {
         Ascii,
+        UTF8,
     }
 }

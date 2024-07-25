@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEditor;
 using SO.Device;
-using static UnityEngine.GraphicsBuffer;
-
 
 namespace Editor.Device
 {
@@ -45,6 +43,7 @@ namespace Editor.Device
 
         private void DisplayFields()
         {
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("streamerType"));
             EditorGUILayout.Space();
             EditorGUILayout.PropertyField(serializedObject.FindProperty("ipAddress"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("port"));
