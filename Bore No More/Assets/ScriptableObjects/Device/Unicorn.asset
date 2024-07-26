@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b81bc0b312e0b694098cd0fc3a9b30bc, type: 3}
+  m_Name: Unicorn
+  m_EditorClassIdentifier: 
+  deviceName: Unicorn
+  columns:
+  - dataColumnName: delta1
+    isEnabled: 0
+  - dataColumnName: delta2
+    isEnabled: 0
+  - dataColumnName: delta3
+    isEnabled: 0
+  - dataColumnName: delta4
+    isEnabled: 0
+  - dataColumnName: delta5
+    isEnabled: 0
+  - dataColumnName: delta6
+    isEnabled: 0
+  - dataColumnName: delta7
+    isEnabled: 0
+  - dataColumnName: delta8
+    isEnabled: 0
+  - dataColumnName: theta1
+    isEnabled: 0
+  - dataColumnName: theta2
+    isEnabled: 0
+  - dataColumnName: theta3
+    isEnabled: 0
+  - dataColumnName: theta4
+    isEnabled: 0
+  - dataColumnName: theta5
+    isEnabled: 1
+  - dataColumnName: theta6
+    isEnabled: 1
+  - dataColumnName: theta7
+    isEnabled: 1
+  - dataColumnName: theta8
+    isEnabled: 1
+  - dataColumnName: alpha1
+    isEnabled: 1
+  - dataColumnName: alpha2
+    isEnabled: 1
+  - dataColumnName: alpha3
+    isEnabled: 1
+  - dataColumnName: alpha4
+    isEnabled: 1
+  - dataColumnName: alpha5
+    isEnabled: 1
+  - dataColumnName: alpha6
+    isEnabled: 1
+  - dataColumnName: alpha7
+    isEnabled: 1
+  - dataColumnName: alpha8
+    isEnabled: 1
+  - dataColumnName: betaLow1
+    isEnabled: 1
+  - dataColumnName: betaLow2
+    isEnabled: 1
+  - dataColumnName: betaLow3
+    isEnabled: 1
+  - dataColumnName: betaLow4
+    isEnabled: 1
+  - dataColumnName: betaLow5
+    isEnabled: 1
+  - dataColumnName: betaLow6
+    isEnabled: 1
+  - dataColumnName: betaLow7
+    isEnabled: 1
+  - dataColumnName: betaLow8
+    isEnabled: 1
+  - dataColumnName: betaMid1
+    isEnabled: 1
+  - dataColumnName: betaMid2
+    isEnabled: 1
+  - dataColumnName: betaMid3
+    isEnabled: 1
+  - dataColumnName: betaMid4
+    isEnabled: 1
+  - dataColumnName: betaMid5
+    isEnabled: 1
+  - dataColumnName: betaMid6
+    isEnabled: 1
+  - dataColumnName: betaMid7
+    isEnabled: 1
+  - dataColumnName: betaMid8
+    isEnabled: 1
+  - dataColumnName: betaHigh1
+    isEnabled: 1
+  - dataColumnName: betaHigh2
+    isEnabled: 1
+  - dataColumnName: betaHigh3
+    isEnabled: 1
+  - dataColumnName: betaHigh4
+    isEnabled: 1
+  - dataColumnName: betaHigh5
+    isEnabled: 1
+  - dataColumnName: betaHigh6
+    isEnabled: 1
+  - dataColumnName: betaHigh7
+    isEnabled: 1
+  - dataColumnName: betaHigh8
+    isEnabled: 1
+  - dataColumnName: gamma1
+    isEnabled: 1
+  - dataColumnName: gamma2
+    isEnabled: 1
+  - dataColumnName: gamma3
+    isEnabled: 1
+  - dataColumnName: gamma4
+    isEnabled: 1
+  - dataColumnName: gamma5
+    isEnabled: 1
+  - dataColumnName: gamma6
+    isEnabled: 1
+  - dataColumnName: gamma7
+    isEnabled: 1
+  - dataColumnName: gamma8
+    isEnabled: 1
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0
+  - dataColumnName: uselsess
+    isEnabled: 0

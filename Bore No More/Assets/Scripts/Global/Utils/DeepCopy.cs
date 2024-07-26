@@ -11,16 +11,16 @@ namespace Global.Utils
         {
             Device copy = ScriptableObject.CreateInstance<Device>();
             copy.deviceName = original.deviceName;
-            copy.properties = new List<DataBlob>();
+            copy.columns = new List<DataColumn>();
 
-            foreach (var property in original.properties)
+            foreach (var property in original.columns)
             {
-                DataBlob propertyCopy = new DataBlob
+                DataColumn propertyCopy = new DataColumn
                 {
                     dataColumnName = property.dataColumnName,
                     isEnabled = property.isEnabled
                 };
-                copy.properties.Add(propertyCopy);
+                copy.columns.Add(propertyCopy);
             }
 
             return copy;

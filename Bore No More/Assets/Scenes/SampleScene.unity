@@ -133,7 +133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 110340229}
   m_Layer: 0
-  m_Name: GameIM
+  m_Name: GameM
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -198,8 +198,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 321472640}
+  - component: {fileID: 321472641}
   m_Layer: 0
-  m_Name: DeviceIM
+  m_Name: DeviceM
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -220,6 +221,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 192215674}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &321472641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 321472639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50cad13495294799a349b13e0293eddc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  deviceConfig: {fileID: 11400000, guid: 5baca409aecc6df41bd9981664d41451, type: 2}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

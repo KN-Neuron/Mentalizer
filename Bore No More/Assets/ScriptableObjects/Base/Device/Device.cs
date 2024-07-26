@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Local.BNMManager;
+using UnityEngine.Serialization;
 
 namespace SO.Device
 {
@@ -10,7 +11,8 @@ namespace SO.Device
     public class Device : ScriptableObject
     {
         public string deviceName;
-        public List<DataBlob> properties;
+        [FormerlySerializedAs("properties")] public List<DataColumn> columns; 
+        
     }
 
 

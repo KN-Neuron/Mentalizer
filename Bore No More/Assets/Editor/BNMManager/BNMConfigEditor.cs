@@ -120,14 +120,14 @@ namespace Editor.BNMManager
 
                     if (dataColumnStates.arraySize == 0)
                     {
-                        dataColumnStates.arraySize = selectedDeviceInstance.properties.Count;
+                        dataColumnStates.arraySize = selectedDeviceInstance.columns.Count;
                     }
 
                     EditorGUILayout.LabelField("Device Data Columns", EditorStyles.boldLabel);
-                    for (int j = 0; j < selectedDeviceInstance.properties.Count; j++)
+                    for (int j = 0; j < selectedDeviceInstance.columns.Count; j++)
                     {
                         SerializedProperty stateProperty = dataColumnStates.GetArrayElementAtIndex(j);
-                        stateProperty.boolValue = EditorGUILayout.Toggle(selectedDeviceInstance.properties[j].dataColumnName, stateProperty.boolValue);
+                        stateProperty.boolValue = EditorGUILayout.Toggle(selectedDeviceInstance.columns[j].dataColumnName, stateProperty.boolValue);
                     }
                 }
 
@@ -147,7 +147,7 @@ namespace Editor.BNMManager
 
                         if (effectInputDataColumnStates.arraySize == 0)
                         {
-                            effectInputDataColumnStates.arraySize = selectedDeviceInstance.properties.Count;
+                            effectInputDataColumnStates.arraySize = selectedDeviceInstance.columns.Count;
                         }
 
                     }
