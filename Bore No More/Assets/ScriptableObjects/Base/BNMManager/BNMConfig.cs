@@ -5,6 +5,7 @@ using SO.Device;
 using SO.Classifier;
 using SO.GameIntegration;
 using SO.Preprocessing;
+using Local.BNMManager;
 
 namespace SO.BNMManager
 {
