@@ -27,6 +27,12 @@
 - Manages states and connects with the UI to enable users to perform actions and inform them about the current connection status.
 - Continuously collects and streams data.
 
+### Data Bus Module (DataBusM)
+- Acts as a communication hub, notifying registered modules when data is available.
+- Listener registration allows modules to register or unregister as listeners to receice data updates from DataBus.
+- Data notification for now works as notyfying all listners about data flushed by Streamer.
+- Each module binds to the DataBus during initialization ot receive data notifications.
+
 ### Preprocessing Module (PreprocesM)
 - Enables the application of different preprocessing methods.
 - Includes the ability to perform these actions in a predefined queue and supports multiple data preprocessing flows for different needs.
