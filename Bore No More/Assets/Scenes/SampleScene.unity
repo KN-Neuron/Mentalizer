@@ -202,10 +202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d6ba2c780c894947ab8bff30a61251f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _deviceManager: {fileID: 0}
-  _preprocessingManager: {fileID: 0}
-  _classifierManager: {fileID: 0}
-  _gameManager: {fileID: 0}
+  _config: {fileID: 11400000, guid: 156313bde47e5d247b9ee5f0c72e5bed, type: 2}
   _dataBus: {fileID: 0}
 --- !u!1 &321472639
 GameObject:
