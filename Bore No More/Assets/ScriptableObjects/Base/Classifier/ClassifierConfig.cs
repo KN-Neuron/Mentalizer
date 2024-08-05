@@ -10,6 +10,6 @@ namespace SO.Classifier
     [CreateAssetMenu(fileName = "ClassifierConfig", menuName = "ScriptableObjects/Configs/ClassifierConfig", order = 1)]
     public class ClassifierConfig : ScriptableObject, IConfig
     {
-        public List<ClassifierPipeline> classifierPipeline = new List<ClassifierPipeline>();
+        public List<ClassifierPipeline> classifierPipelines = new List<ClassifierPipeline>();
     }
 }
