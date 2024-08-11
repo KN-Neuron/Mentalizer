@@ -1,0 +1,14 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace DataBus
+{
+    public interface IEvent { }
+
+
+    // to create a new type of event, create a new struct that implements IEvent and is a struct and has data that we want to pass
+    public struct Events : IEvent { }
+
+}
+
