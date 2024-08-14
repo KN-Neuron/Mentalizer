@@ -34,23 +34,27 @@ namespace Local.BNMManager.Game
             {
                 foreach (var gameEvent in _gameIntegrationConfig.events)
                 {
+                    gameEvent.Reset();
                     _events[gameEvent.Name] = gameEvent;
                 }
             }
         }
-        
-        public void CheckConditions(float newValue)
-        {
-            foreach (var kvp in _events)
-            {
-                var eventName = kvp.Key;
-                var gameEvent = kvp.Value;
 
-         
-                if (gameEvent.isContinous && gameEvent.ConditionMet(newValue))
+        public void CheckConditions(float newValue, string eventName)
+        {
+            float currentTime = Time.time;
+            if (_events.ContainsKey(eventName))
+            {
+                var gameEvent = _events[eventName];
+
+                if (gameEvent.ConditionMet(newValue) && gameEvent.CanTrigger(currentTime))
                 {
-                    TriggerEvent(eventName, 100);  
+                    TriggerEvent(eventName, newValue);
                 }
+            }
+            else
+            {
+                Debug.LogWarning($"Event {eventName} not found in the event list.");
             }
         }
 
@@ -58,6 +62,7 @@ namespace Local.BNMManager.Game
 
         public void RegisterListener(string eventName, IGameMListener listener)
         {
+            Debug.Log($"Registering listener for event {eventName}");
             _eventPublisher.Subscribe(eventName, (eventState) => listener.OnEventTriggered(eventName, eventState));
         }
 
@@ -66,6 +71,7 @@ namespace Local.BNMManager.Game
             _eventPublisher.Unsubscribe(eventName, (eventState) => listener.OnEventTriggered(eventName, eventState));
         }
 
+        //Refactor to call it from BNMManager
         public void TriggerEvent(string eventName, float currentValue)
         {
             var eventPackage = new EventPackage(eventName, currentValue);
@@ -77,6 +83,8 @@ namespace Local.BNMManager.Game
             var eventPackage = new EventPackage<T>(eventName, currentValue, additionalData);
             _eventPublisher.TriggerEvent(eventName, eventPackage);
         }
+        
+ 
 
   
     }

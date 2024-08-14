@@ -10,8 +10,6 @@ namespace Local.BNMManager.Game.Enums
     {
         GreaterOrEqual,
         LessOrEqual,
-        isGreater,
-        isLess,
         Equal,
         GreaterThan,
         LessThan

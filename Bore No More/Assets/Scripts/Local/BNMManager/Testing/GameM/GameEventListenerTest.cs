@@ -12,7 +12,6 @@ namespace Local.BNMManager.Testing
         private void Start()
         {
             BNMManager.Instance.RegisterToEvent("BORING AH GAME",this);
-            BNMManager.Instance.RegisterToEvent("ZZZ", this);
         }
 
         private void OnDestroy()

@@ -13,37 +13,31 @@ MonoBehaviour:
   m_Name: PreprocessingConfig
   m_EditorClassIdentifier: 
   preprocessingPipelines:
-  - dataColumnStates: 0101010001
+  - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     ppEffects:
     - name: 
       outputData:
         dataColumnName: 
         isEnabled: 0
-      inputDataColumnStates: 0000000000
     - name: 
       outputData:
         dataColumnName: 
         isEnabled: 0
-      inputDataColumnStates: 0000000000
-  - dataColumnStates: 0100000100
+  - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     ppEffects:
     - name: 
       outputData:
         dataColumnName: 
         isEnabled: 0
-      inputDataColumnStates: 0000000000
     - name: 
       outputData:
         dataColumnName: 
         isEnabled: 0
-      inputDataColumnStates: 0000000000
     - name: 
       outputData:
         dataColumnName: 
         isEnabled: 0
-      inputDataColumnStates: 0000000000
     - name: 
       outputData:
         dataColumnName: 
         isEnabled: 0
-      inputDataColumnStates: 0000000000

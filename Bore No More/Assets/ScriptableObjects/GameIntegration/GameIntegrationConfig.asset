@@ -15,6 +15,13 @@ MonoBehaviour:
   events:
   - Name: BORING AH GAME
     Condition:
-      criteria: 2
-      value: 100.48
+      criteria: 3
+      value: 100
     isContinous: 0
+    triggerCooldown: 10
+  - Name: ZZZ
+    Condition:
+      criteria: 2
+      value: 50
+    isContinous: 1
+    triggerCooldown: 1
