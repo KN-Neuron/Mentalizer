@@ -4,9 +4,31 @@ using UnityEngine;
 
 namespace Local.BNMManager.Game
 {
-    public class Condition : MonoBehaviour
+    [System.Serializable]
+    public class Condition
     {
+        public Enums.Criteria criteria;
+        public float value;
 
+        public bool Check(float newValue)
+        {
+            switch (criteria)
+            {
+                case Enums.Criteria.GreaterThan:
+                    return newValue > value;
+                case Enums.Criteria.LessThan:
+                    return newValue < value;
+                case Enums.Criteria.Equal:
+                    return newValue == value;
+                case Enums.Criteria.GreaterOrEqual:
+                    return newValue >= value;
+                case Enums.Criteria.LessOrEqual:
+                    return newValue <= value;
+                default:
+                    return false;
+            }
+        }
+   
     }
 }
 
