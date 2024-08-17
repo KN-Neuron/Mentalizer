@@ -1,5 +1,5 @@
 ﻿using System;
-
+using DataBus;
 namespace Local.BNMManager.Device.Streamers
 {
     [Serializable]
@@ -22,7 +22,9 @@ namespace Local.BNMManager.Device.Streamers
 
         public TensorOrOtherDict Flush()
         {
-            throw new NotImplementedException();
+            TensorOrOtherDict tensorOrOtherDict = new TensorOrOtherDict();
+            EventBus<DataReceivedEvent>.Raise(new DataReceivedEvent(tensorOrOtherDict.dataExample));
+            return tensorOrOtherDict;
         }
     }
 }

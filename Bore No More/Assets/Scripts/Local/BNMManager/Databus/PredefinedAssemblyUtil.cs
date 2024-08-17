@@ -2,32 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-/// <summary>
-/// A utility class, PredefinedAssemblyUtil, provides methods to interact with predefined assemblies.
-/// It allows to get all types in the current AppDomain that implement from a specific Interface type.
-/// For more details, <see href="https://docs.unity3d.com/2023.3/Documentation/Manual/ScriptCompileOrderFolders.html">visit Unity Documentation</see>
-/// </summary>
-/// 
 namespace DataBus
 {
     public static class PredefinedAssemblyUtil
     {
-        /// <summary>
-        /// Enum that defines the specific predefined types of assemblies for navigation.
-        /// </summary>    
+        // Enum definiuj¹cy ró¿ne typy zestawów (assemblies) specyficzne dla Unity
         enum AssemblyType
         {
-            AssemblyCSharp,
-            AssemblyCSharpEditor,
-            AssemblyCSharpEditorFirstPass,
-            AssemblyCSharpFirstPass
+            AssemblyCSharp,               // G³ówny kod u¿ytkownika
+            AssemblyCSharpEditor,         // Kod specyficzny dla edytora Unity
+            AssemblyCSharpEditorFirstPass, // Pierwsza faza kompilacji kodu edytora
+            AssemblyCSharpFirstPass       // Pierwsza faza kompilacji g³ównego kodu u¿ytkownika
         }
 
-        /// <summary>
-        /// Maps the assembly name to the corresponding AssemblyType.
-        /// </summary>
-        /// <param name="assemblyName">Name of the assembly.</param>
-        /// <returns>AssemblyType corresponding to the assembly name, null if no match.</returns>
+        // Mapuje nazwê zestawu (assembly) na odpowiadaj¹cy mu typ AssemblyType
         static AssemblyType? GetAssemblyType(string assemblyName)
         {
             return assemblyName switch
@@ -36,56 +24,51 @@ namespace DataBus
                 "Assembly-CSharp-Editor" => AssemblyType.AssemblyCSharpEditor,
                 "Assembly-CSharp-Editor-firstpass" => AssemblyType.AssemblyCSharpEditorFirstPass,
                 "Assembly-CSharp-firstpass" => AssemblyType.AssemblyCSharpFirstPass,
-                _ => null
+                _ => null // Jeœli nazwa nie pasuje, zwracane jest null
             };
         }
 
-        /// <summary>
-        /// Method looks through a given assembly and adds types that fulfill a certain interface to the provided collection.
-        /// </summary>
-        /// <param name="assemblyTypes">Array of Type objects representing all the types in the assembly.</param>
-        /// <param name="interfaceType">Type representing the interface to be checked against.</param>
-        /// <param name="results">Collection of types where result should be added.</param>
+        // Dodaje typy, które implementuj¹ dany interfejs, do listy wyników
         static void AddTypesFromAssembly(Type[] assemblyTypes, Type interfaceType, ICollection<Type> results)
         {
-            if (assemblyTypes == null) return;
+            if (assemblyTypes == null) return; // Jeœli nie ma typów, nic nie robimy
             for (int i = 0; i < assemblyTypes.Length; i++)
             {
                 Type type = assemblyTypes[i];
+                // Sprawdza, czy typ implementuje dany interfejs, ale nie jest nim samym
                 if (type != interfaceType && interfaceType.IsAssignableFrom(type))
                 {
-                    results.Add(type);
+                    results.Add(type); // Dodaje typ do wyników
                 }
             }
         }
 
-        /// <summary>
-        /// Gets all Types from all assemblies in the current AppDomain that implement the provided interface type.
-        /// </summary>
-        /// <param name="interfaceType">Interface type to get all the Types for.</param>
-        /// <returns>List of Types implementing the provided interface type.</returns>    
+        // Zwraca listê typów, które implementuj¹ podany interfejs, z wszystkich zestawów
         public static List<Type> GetTypes(Type interfaceType)
         {
-            Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
+            Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies(); // Pobiera wszystkie zestawy w bie¿¹cej domenie aplikacji
 
             Dictionary<AssemblyType, Type[]> assemblyTypes = new Dictionary<AssemblyType, Type[]>();
             List<Type> types = new List<Type>();
             for (int i = 0; i < assemblies.Length; i++)
             {
+                // Okreœla typ zestawu na podstawie jego nazwy
                 AssemblyType? assemblyType = GetAssemblyType(assemblies[i].GetName().Name);
                 if (assemblyType != null)
                 {
-                    assemblyTypes.Add((AssemblyType)assemblyType, assemblies[i].GetTypes());
+                    assemblyTypes.Add((AssemblyType)assemblyType, assemblies[i].GetTypes()); // Dodaje typy do s³ownika na podstawie typu zestawu
                 }
             }
 
+            // Pobiera typy z AssemblyCSharp, które implementuj¹ interfejs, i dodaje je do wyników
             assemblyTypes.TryGetValue(AssemblyType.AssemblyCSharp, out var assemblyCSharpTypes);
             AddTypesFromAssembly(assemblyCSharpTypes, interfaceType, types);
 
+            // Pobiera typy z AssemblyCSharpFirstPass, które implementuj¹ interfejs, i dodaje je do wyników
             assemblyTypes.TryGetValue(AssemblyType.AssemblyCSharpFirstPass, out var assemblyCSharpFirstPassTypes);
             AddTypesFromAssembly(assemblyCSharpFirstPassTypes, interfaceType, types);
 
-            return types;
+            return types; // Zwraca listê znalezionych typów
         }
     }
 }
