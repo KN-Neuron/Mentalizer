@@ -1,7 +1,7 @@
 
 # Documentation: Implementing a Custom Event, Binding, and Listener in the DataBus System
 
-This guide will walk you through the process of creating a custom event, setting up a binding, and assigning a listener in the DataBus system. By the end of this tutorial, you will be able to implement a scenario similar to the `TestowySluchacz` example.
+This guide will walk you through the process of creating a custom event, setting up a binding, and assigning a listener in the DataBus system. By the end of this tutorial, you will be able to implement a scenario using DataBus.
 
 ## Step 1: Create a Custom Event
 
