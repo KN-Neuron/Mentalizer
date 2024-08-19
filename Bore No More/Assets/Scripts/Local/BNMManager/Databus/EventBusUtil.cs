@@ -74,6 +74,9 @@ namespace DataBus
             return eventBusTypes;
         }
 
+        /// <summary>
+        /// Clears (removes all listeners from) all event buses in the application.
+        /// </summary>
         public static void ClearAllBuses()
         {
             Debug.Log("Clearing all buses...");

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   selectedDevice: {fileID: 11400000, guid: 77924048c397d754f886eee85d9a4839, type: 2}
   streamerType: 0
-  ipAddress: localhost
+  ipAddress: 127.0.0.1
   port: 1000
   connectionTimeout: 3
   format: 0
