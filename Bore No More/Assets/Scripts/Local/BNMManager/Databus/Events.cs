@@ -1,8 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace DataBus
+namespace Local.BNMManager.DataBus
 {
     public interface IEvent { }
 

@@ -1,5 +1,5 @@
 ﻿using System;
-using DataBus;
+using Local.BNMManager.DataBus;
 namespace Local.BNMManager.Device.Streamers
 {
     [Serializable]
