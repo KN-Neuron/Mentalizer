@@ -1,4 +1,4 @@
-using DataBus;
+using Local.BNMManager.DataBus;
 using UnityEngine;
 
 public class TestowySluchacz : MonoBehaviour

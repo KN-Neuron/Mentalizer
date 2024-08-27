@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace DataBus
+namespace Local.BNMManager.DataBus
 {
     public static class EventBus<T> where T : IEvent
     {

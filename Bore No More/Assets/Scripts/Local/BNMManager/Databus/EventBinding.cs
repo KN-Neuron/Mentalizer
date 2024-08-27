@@ -1,6 +1,6 @@
 using System;
 
-namespace DataBus
+namespace Local.BNMManager.DataBus
 {
     public interface IEventBinding<T>
     {
