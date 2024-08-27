@@ -1,4 +1,4 @@
-using Local.BNMManager.DataBus;
+using DataBus;
 using Local.BNMManager.Device.Streamers;
 using UnityEngine;
 using UnityEngine.UI;
