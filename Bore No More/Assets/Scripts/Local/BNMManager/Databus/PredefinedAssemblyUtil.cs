@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace Local.BNMManager.DataBus
+namespace DataBus
 {
     public static class PredefinedAssemblyUtil
     {
