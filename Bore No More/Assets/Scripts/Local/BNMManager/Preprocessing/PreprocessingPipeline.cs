@@ -33,23 +33,7 @@ namespace Local.BNMManager.Preprocessing
         {
             Debug.Log("Processing data in PreprocessingPipeline...");
 
-            foreach (var dataRow in data)
-            {
-                // Apply preprocessing effects on the data row
-                foreach (var effect in ppEffects)
-                {
-                   // effect.ApplyEffect(dataRow);
-                }
-
-                // Example: Filtering based on dataColumnStates
-                for (int i = 0; i < dataRow.Length; i++)
-                {
-                    if (!dataColumnStates[i])
-                    {
-                        dataRow[i] = 0; // Example action: Zero out the data if the column is disabled
-                    }
-                }
-            }
+           // tutaj docelowo chyba to w pythonie brrr robione
 
             Debug.Log("Data processing complete.");
         }
