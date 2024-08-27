@@ -1,33 +1,37 @@
+using Local.BNMManager.Device.Streamers;
 using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
 
-namespace Local.BNMManager.DataBus
+namespace DataBus
 {
     public static class EventBus<T> where T : IEvent
     {
-        private static readonly HashSet<IEventBinding<T>> _bindings = new();
+        static readonly HashSet<IEventBinding<T>> bindings = new HashSet<IEventBinding<T>>();
 
         public static void Register(IEventBinding<T> binding)
         {
-            _bindings.Add(binding);
+            bindings.Add(binding);
         }
 
         public static void Unregister(IEventBinding<T> binding)
         {
-            _bindings.Remove(binding);
+            bindings.Remove(binding);
         }
 
         public static void Raise(T @event)
         {
-            foreach (var binding in _bindings)
+            foreach (var binding in bindings)
             {
                 binding.OnEvent.Invoke(@event);
                 binding.OnEventNoArgs.Invoke();
             }
         }
 
-        public static void Clear()
+        static void clear()
         {
-            _bindings.Clear();
+            bindings.Clear();
         }
     }
+
 }

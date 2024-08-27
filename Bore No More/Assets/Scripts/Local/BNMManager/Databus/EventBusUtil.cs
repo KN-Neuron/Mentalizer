@@ -3,12 +3,13 @@ using System.Reflection;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using DataBus;
 
 /// <summary>
 /// Contains methods and properties related to event buses and event types in the Unity application.
 /// </summary>
 
-namespace Local.BNMManager.DataBus
+namespace DataBus 
 {
     public static class EventBusUtil
     {
@@ -58,7 +59,7 @@ namespace Local.BNMManager.DataBus
             EventBusTypes = InitializeAllBuses();
         }
 
-        private static List<Type> InitializeAllBuses()
+        static List<Type> InitializeAllBuses()
         {
             List<Type> eventBusTypes = new List<Type>();
 
@@ -73,6 +74,9 @@ namespace Local.BNMManager.DataBus
             return eventBusTypes;
         }
 
+        /// <summary>
+        /// Clears (removes all listeners from) all event buses in the application.
+        /// </summary>
         public static void ClearAllBuses()
         {
             Debug.Log("Clearing all buses...");
