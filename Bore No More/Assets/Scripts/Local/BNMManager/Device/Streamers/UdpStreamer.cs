@@ -1,12 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Net;
-using System.Net.Sockets;
-using System.Threading;
-using Local.BNMManager.Device.Streamers.utils;
-using UnityEngine;
-
+using Local.BNMManager.DataBus;
 namespace Local.BNMManager.Device.Streamers
 {
     [Serializable]
@@ -100,10 +93,9 @@ namespace Local.BNMManager.Device.Streamers
 
         public TensorOrOtherDict Flush()
         {
-            var data = _newData;
-            Debug.Log($"flushed data of a size: ({data.Count}, {data[0].Length})");
-            _newData.Clear();
-            throw new NotImplementedException();
+            TensorOrOtherDict tensorOrOtherDict = new TensorOrOtherDict();
+            EventBus<DataReceivedEvent>.Raise(new DataReceivedEvent(tensorOrOtherDict.dataExample));
+            return tensorOrOtherDict;
         }
     }
 }

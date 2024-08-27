@@ -1,4 +1,6 @@
-﻿namespace Local.BNMManager.Device.Streamers
+﻿using Unity.VisualScripting;
+
+namespace Local.BNMManager.Device.Streamers
 {
     public interface IStreamer
     {
@@ -10,5 +12,7 @@
 
     public class TensorOrOtherDict
     {
+
+        public string dataExample = "default";
     }
 }
