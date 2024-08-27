@@ -30,5 +30,15 @@ namespace Local.BNMManager.DataBus
         }
     }
 
+    public struct DataPreprocessedEvent : IEvent
+    {
+        public List<float[]> Data { get; }
+
+        public DataPreprocessedEvent(List<float[]> data)
+        {
+            Data = data;
+        }
+    }
+
 }
 

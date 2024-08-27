@@ -36,6 +36,8 @@ namespace Local.BNMManager.Preprocessing
            // tutaj docelowo chyba to w pythonie brrr robione
 
             Debug.Log("Data processing complete.");
+
+            EventBus<DataPreprocessedEvent>.Raise(new DataPreprocessedEvent(data));
         }
 
         // Callback method for the event
