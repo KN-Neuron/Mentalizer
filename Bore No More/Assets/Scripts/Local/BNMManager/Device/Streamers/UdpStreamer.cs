@@ -102,7 +102,16 @@ namespace Local.BNMManager.Device.Streamers
         public TensorOrOtherDict Flush()
         {
             TensorOrOtherDict tensorOrOtherDict = new TensorOrOtherDict();
-            EventBus<DataReceivedEvent>.Raise(new DataReceivedEvent(tensorOrOtherDict.dataExample));
+
+            // Add the collected data to the TensorOrOtherDict or another suitable structure
+            tensorOrOtherDict.data = _newData;
+
+            // Raise the event on the DataBus
+            EventBus<DataReceivedEvent>.Raise(new DataReceivedEvent(tensorOrOtherDict.data));
+
+            // Clear the collected data after flushing
+            _newData.Clear();
+
             return tensorOrOtherDict;
         }
     }

@@ -1,4 +1,5 @@
-﻿using Unity.VisualScripting;
+﻿using System.Collections.Generic;
+using Unity.VisualScripting;
 
 namespace Local.BNMManager.Device.Streamers
 {
@@ -10,9 +11,11 @@ namespace Local.BNMManager.Device.Streamers
         public TensorOrOtherDict Flush();
     }
 
+ 
     public class TensorOrOtherDict
     {
+        public string dataTest = "default";
 
-        public string dataExample = "default";
+        public List<float[]> data = new List<float[]>();
     }
 }
