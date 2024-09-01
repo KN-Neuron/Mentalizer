@@ -99,20 +99,19 @@ namespace Local.BNMManager.Device.Streamers
             StopCollecting();
         }
 
-        public TensorOrOtherDict Flush()
+        public void Flush()
         {
-            TensorOrOtherDict tensorOrOtherDict = new TensorOrOtherDict();
-
-            // Add the collected data to the TensorOrOtherDict or another suitable structure
-            tensorOrOtherDict.data = _newData;
+            Matrix data = new()
+            {
+                // Add the collected data to the TensorOrOtherDict or another suitable structure
+                data = _newData
+            };
 
             // Raise the event on the DataBus
-            EventBus<DataReceivedEvent>.Raise(new DataReceivedEvent(tensorOrOtherDict.data));
+            EventBus<DataReceivedEvent>.Raise(new DataReceivedEvent(data));
 
             // Clear the collected data after flushing
             _newData.Clear();
-
-            return tensorOrOtherDict;
         }
     }
 }

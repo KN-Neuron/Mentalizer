@@ -44,7 +44,7 @@ namespace Local.BNMManager.Preprocessing
         private void OnDataReceived(DataReceivedEvent dataEvent)
         {
             // Pass the received data to the pipeline for processing
-            ProcessData(dataEvent.Data);
+            ProcessData(dataEvent.Data.data);
         }
     }
 }

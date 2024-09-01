@@ -1,3 +1,4 @@
+using Local.BNMManager.Device.Streamers;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -22,22 +23,35 @@ namespace Local.BNMManager.DataBus
 
     public struct DataReceivedEvent : IEvent
     {
-        public List<float[]> Data { get; }
+        public Matrix Data { get; }
+
+        public DataReceivedEvent(Matrix data)
+        {
+            Data = data;
+        }
 
         public DataReceivedEvent(List<float[]> data)
         {
-            Data = data;
+            Data = new Matrix();
+            Data.data = data;
         }
     }
 
     public struct DataPreprocessedEvent : IEvent
     {
-        public List<float[]> Data { get; }
+        public Matrix Data { get; }
 
         public DataPreprocessedEvent(List<float[]> data)
         {
+            Data = new Matrix();
+            Data.data = data;
+        }
+
+        public DataPreprocessedEvent(Matrix data)
+        {
             Data = data;
         }
+
     }
 
 }

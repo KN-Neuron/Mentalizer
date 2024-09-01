@@ -8,14 +8,14 @@ namespace Local.BNMManager.Device.Streamers
         public void Bind(string ip, int port);
         public void StartCollecting(bool verbose=false);
         public void StopCollecting();
-        public TensorOrOtherDict Flush();
+        public void Flush();
     }
 
  
-    public class TensorOrOtherDict
+    public class Matrix
     {
         public string dataTest = "default";
 
-        public List<float[]> data = new List<float[]>();
+        public List<float[]> data = new List<float[]>(); // Or other needed type of data structure
     }
 }

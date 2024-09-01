@@ -16,7 +16,7 @@ public class ButtonHandler : MonoBehaviour
     void OnButtonClick()
     {
         // Simulate receiving data and raise the event
-        TensorOrOtherDict fakeData = new TensorOrOtherDict(); // Replace this with actual data if needed
+        Matrix fakeData = new Matrix(); // Replace this with actual data if needed
         EventBus<DataReceivedEventTest>.Raise(new DataReceivedEventTest(fakeData.dataTest));
     }
 }
