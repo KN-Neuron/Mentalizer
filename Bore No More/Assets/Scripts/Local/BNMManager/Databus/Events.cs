@@ -1,3 +1,4 @@
+using Local.BNMManager.Device.Streamers;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,14 +11,47 @@ namespace Local.BNMManager.DataBus
     // to create a new type of event, create a new struct that implements IEvent and is a struct and has data that we want to pass
     public struct Events : IEvent { }
 
-    public struct DataReceivedEvent : IEvent
+    public struct DataReceivedEventTest : IEvent
     {
         public string data;
-        public DataReceivedEvent(string data)
+        public DataReceivedEventTest(string data)
         {
             this.data = data;
         }
         
+    }
+
+    public struct DataReceivedEvent : IEvent
+    {
+        public Matrix Data { get; }
+
+        public DataReceivedEvent(Matrix data)
+        {
+            Data = data;
+        }
+
+        public DataReceivedEvent(List<float[]> data)
+        {
+            Data = new Matrix();
+            Data.data = data;
+        }
+    }
+
+    public struct DataPreprocessedEvent : IEvent
+    {
+        public Matrix Data { get; }
+
+        public DataPreprocessedEvent(List<float[]> data)
+        {
+            Data = new Matrix();
+            Data.data = data;
+        }
+
+        public DataPreprocessedEvent(Matrix data)
+        {
+            Data = data;
+        }
+
     }
 
 }

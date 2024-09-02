@@ -3,28 +3,28 @@ using UnityEngine;
 
 public class TestowySluchacz : MonoBehaviour
 {
-    private EventBinding<DataReceivedEvent> _dataReceivedBinding;
+    private EventBinding<DataReceivedEventTest> _dataReceivedBinding;
 
     private void OnEnable()
     {
         // Create an event binding and register it with the EventBus
-        _dataReceivedBinding = new EventBinding<DataReceivedEvent>(OnDataReceived);
-        EventBus<DataReceivedEvent>.Register(_dataReceivedBinding);
+        _dataReceivedBinding = new EventBinding<DataReceivedEventTest>(OnDataReceived);
+        EventBus<DataReceivedEventTest>.Register(_dataReceivedBinding);
     }
 
     private void OnDisable()
     {
         // Unregister the event binding when the component is disabled
-        EventBus<DataReceivedEvent>.Unregister(_dataReceivedBinding);
+        EventBus<DataReceivedEventTest>.Unregister(_dataReceivedBinding);
     }
 
     private void OnDestroy()
     {
         // Clean up the event binding when the component is destroyed
-        EventBus<DataReceivedEvent>.Unregister(_dataReceivedBinding);
+        EventBus<DataReceivedEventTest>.Unregister(_dataReceivedBinding);
     }
 
-    private void OnDataReceived(DataReceivedEvent dataReceivedEvent)
+    private void OnDataReceived(DataReceivedEventTest dataReceivedEvent)
     {
         // Handle the received data here
         Debug.Log("Data received: " + dataReceivedEvent.data);
