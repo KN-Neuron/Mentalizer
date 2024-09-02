@@ -3,7 +3,11 @@ guid: a1d74db8639cd2d4fa6ac54ef3b8842d
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - deviceConfig: {instanceID: 0}
+  - preprocessingConfig: {fileID: 11400000, guid: 50938b68a611cf745b91eec6db3becac, type: 2}
+  - classifierConfig: {instanceID: 0}
+  - gameIntegrationConfig: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
