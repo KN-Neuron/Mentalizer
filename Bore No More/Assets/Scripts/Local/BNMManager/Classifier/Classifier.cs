@@ -8,7 +8,7 @@ namespace Local.BNMManager.Classifier
     public class Classifier : MonoBehaviour, IClassifier
     {
 
-
+        // Bêdzie kilka klasyfikatorów i kilka preprocessingów, proponuje podawaæ topic w metodzie Register(), ¿eby konkretny klasyfikator dostawa³ dane z odpowiedniego miejsca ~~Kuba
         //oprocz podlaczenia do databusa tutaj jeszcze jest miejsce na model klasyfikatora, tylko nwm czy to jakis onnx czy cos innego w koncu
 
         private EventBinding<DataPreprocessedEvent> _dataPreprocessedBinding;

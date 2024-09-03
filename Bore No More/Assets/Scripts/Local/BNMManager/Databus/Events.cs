@@ -2,6 +2,7 @@ using Local.BNMManager.Device.Streamers;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 namespace Local.BNMManager.DataBus
 {
@@ -57,8 +58,8 @@ namespace Local.BNMManager.DataBus
 
     public struct DataClassifiedEvent : IEvent
     {
-
-        //tutaj wlasnie nwm, co bedzie dokladnie wynikiem z klasyfikatora, poprostu numer stany czy cos ? narazie zostawiam MAtrix ale do zmiany bedzie*
+        //przyda siê jakiœ identyfikator klasyfikatora(topic) np nazwa klasyfikatora albo cos w ten deseñ, ¿eby GameManager wiedzia³ który klasyfikator wywo³a³ event
+        //proponuje ¿eby wynikiem klasyfikatora by³ Matrix(), bo klasyfikator bêdzie wypluwa³ liste floatów wiêc pasuje ~Kuba
         public Matrix Data { get; }
 
         public DataClassifiedEvent(List<float[]> data)
