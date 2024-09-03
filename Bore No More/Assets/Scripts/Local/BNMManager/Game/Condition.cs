@@ -12,11 +12,9 @@ namespace Local.BNMManager.Game
 
         public bool Check(float newValue)
         {
-            Debug.Log($"Checking condition {criteria} with value {value} and new value {newValue}");
             switch (criteria)
             {
                 case Enums.Criteria.GreaterThan:
-                    Debug.Log($"Greater than: {newValue > value}");
                     return newValue > value;
                 case Enums.Criteria.LessThan:
                     return newValue < value;

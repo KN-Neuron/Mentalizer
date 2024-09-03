@@ -7,9 +7,12 @@ using Unity.Barracuda;
 
 namespace Local.BNMManager.Classifier
 {
-    public class ClassifierPipeline : MonoBehaviour
+    [System.Serializable]
+    public class ClassifierPipeline
     {
-        NNModel model;
+        public List<bool> dataColumnStates;
+        public NNModel model;
+        public List<string> outputNames; 
     }
 }
 

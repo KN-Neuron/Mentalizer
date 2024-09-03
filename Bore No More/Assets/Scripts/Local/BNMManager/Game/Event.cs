@@ -25,13 +25,12 @@ namespace Local.BNMManager.Game
         public bool ConditionMet(float value)
         {
             bool result = Condition.Check(value);
-            Debug.Log($"Event {Name} condition met: {result}");
             return result;
         }
 
         public bool CanTrigger(float currentTime)
         {
-            Debug.Log($"Checking if can trigger {Name} with last triggered time {lastTriggeredTime} and current time {currentTime} and cooldown {triggerCooldown}");
+            
             if (isContinous)
             {
                 return true;

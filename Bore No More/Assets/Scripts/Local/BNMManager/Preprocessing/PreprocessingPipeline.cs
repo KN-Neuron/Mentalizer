@@ -1,4 +1,5 @@
 using SO.Device;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,6 +17,11 @@ namespace Local.BNMManager.Preprocessing
         {
             ppEffects = new List<PPEffect>();
             dataColumnStates = new List<bool>(); 
+        }
+
+        public static explicit operator PreprocessingPipeline(UnityEngine.Object v)
+        {
+            throw new NotImplementedException();
         }
     }
 }

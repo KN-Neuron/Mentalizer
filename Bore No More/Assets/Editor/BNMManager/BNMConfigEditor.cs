@@ -19,6 +19,14 @@ namespace Editor.BNMManager
         private SerializedProperty _classifierConfig;
         private SerializedProperty _gameIntegrationConfig;
 
+        // State variables for foldout sections
+        private bool _deviceConfigFoldout = false;
+        private bool _preprocessingConfigFoldout = false;
+        private bool _classifierConfigFoldout = false;
+        private bool _gameIntegrationConfigFoldout = false;
+        private bool _deviceDataColumnsFoldout = false;
+        private bool _lastPPEffectOutputFoldout = false;
+
         private void OnEnable()
         {
             _deviceConfig = serializedObject.FindProperty("deviceConfig");
@@ -30,46 +38,52 @@ namespace Editor.BNMManager
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
-            EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.ExpandWidth(true));
-            EditorGUILayout.PropertyField(_deviceConfig);
 
-            if (_deviceConfig.objectReferenceValue != null)
+            _deviceConfigFoldout = EditorGUILayout.Foldout(_deviceConfigFoldout, "Device Configuration", _deviceConfigFoldout);
+            if (_deviceConfigFoldout)
             {
-                EditorGUILayout.Space();
-                EditorGUILayout.LabelField("Device Selected", EditorStyles.boldLabel);
-                DisplayDeviceSelected(_deviceConfig);
-                EditorGUILayout.EndVertical();
+                EditorGUILayout.PropertyField(_deviceConfig);
+                if (_deviceConfig.objectReferenceValue != null)
+                {
+                    EditorGUILayout.Space();
+                    DisplayDeviceSelected(_deviceConfig);
+                }
+            }
 
-                EditorGUILayout.Space();
+            EditorGUILayout.Space();
 
-                EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.ExpandWidth(true));
-                EditorGUILayout.LabelField("Preprocessing Configuration", EditorStyles.boldLabel);
+            _preprocessingConfigFoldout = EditorGUILayout.Foldout(_preprocessingConfigFoldout, "Preprocessing Configuration", _preprocessingConfigFoldout);
+            if (_preprocessingConfigFoldout)
+            {
                 EditorGUILayout.PropertyField(_preprocessingConfig);
                 if (_preprocessingConfig.objectReferenceValue != null)
                 {
                     DisplayPreprocessingConfig(_preprocessingConfig, _deviceConfig);
                 }
-                EditorGUILayout.EndVertical();
+            }
 
-                EditorGUILayout.Space();
-                EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.ExpandWidth(true));
-                EditorGUILayout.LabelField("Classifier Configuration", EditorStyles.boldLabel);
+            EditorGUILayout.Space();
+
+            _classifierConfigFoldout = EditorGUILayout.Foldout(_classifierConfigFoldout, "Classifier Configuration", _classifierConfigFoldout);
+            if (_classifierConfigFoldout)
+            {
                 EditorGUILayout.PropertyField(_classifierConfig);
                 if (_classifierConfig.objectReferenceValue != null)
                 {
-                    DisplayClassifierConfig(_classifierConfig, _deviceConfig, _preprocessingConfig);
+                    DisplayClassifierConfig(_classifierConfig, _preprocessingConfig);
                 }
-                EditorGUILayout.EndVertical();
+            }
 
-                EditorGUILayout.Space();
-                EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.ExpandWidth(true));
-                EditorGUILayout.LabelField("Game Integration Configuration", EditorStyles.boldLabel);
+            EditorGUILayout.Space();
+
+            _gameIntegrationConfigFoldout = EditorGUILayout.Foldout(_gameIntegrationConfigFoldout, "Game Integration Configuration", _gameIntegrationConfigFoldout);
+            if (_gameIntegrationConfigFoldout)
+            {
                 EditorGUILayout.PropertyField(_gameIntegrationConfig);
                 if (_gameIntegrationConfig.objectReferenceValue != null)
                 {
                     DisplayGameIntegrationConfig(_gameIntegrationConfig);
                 }
-                EditorGUILayout.EndVertical();
             }
 
             serializedObject.ApplyModifiedProperties();
@@ -107,15 +121,18 @@ namespace Editor.BNMManager
                 SerializedProperty ppEffects = pipeline.FindPropertyRelative("ppEffects");
                 SerializedProperty dataColumnStates = pipeline.FindPropertyRelative("dataColumnStates");
 
-          
-
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Preprocessing Pipeline " + (i + 1), EditorStyles.boldLabel);
 
                 if (deviceConfigInstance != null && deviceConfigInstance.selectedDevice != null)
                 {
                     EnsureDataColumnStatesInitialized(dataColumnStates, deviceConfigInstance.selectedDevice.columns.Count);
-                    DisplayInputColumns(dataColumnStates, deviceConfigInstance.selectedDevice);
+
+                    _deviceDataColumnsFoldout = EditorGUILayout.Foldout(_deviceDataColumnsFoldout, "Device Data Columns", _deviceDataColumnsFoldout);
+                    if (_deviceDataColumnsFoldout)
+                    {
+                        DisplayInputColumns(dataColumnStates, deviceConfigInstance.selectedDevice);
+                    }
                 }
 
                 for (int j = 0; j < ppEffects.arraySize; j++)
@@ -146,40 +163,33 @@ namespace Editor.BNMManager
 
         private void DisplayInputColumns(SerializedProperty dataColumnStates, SO.Device.Device selectedDevice)
         {
-            if (selectedDevice == null) return;
+            if (selectedDevice == null || dataColumnStates == null) return;
 
-            EditorGUILayout.BeginVertical(GUI.skin.box);
-            EditorGUILayout.LabelField("Device Data Columns", EditorStyles.boldLabel);
             for (int j = 0; j < selectedDevice.columns.Count; j++)
             {
                 SerializedProperty stateProperty = dataColumnStates.GetArrayElementAtIndex(j);
                 stateProperty.boolValue = EditorGUILayout.Toggle(selectedDevice.columns[j].dataColumnName, stateProperty.boolValue);
             }
-            EditorGUILayout.EndVertical();
         }
 
-        private void DisplayInputColumns(List<DataColumn> dataColumns,SO.Device.Device selectedDevice )
+        private void DisplayInputColumns(SerializedProperty dataColumnStates, PPEffect ppEffect)
         {
-            if (selectedDevice == null) return;
+            if (ppEffect == null || dataColumnStates == null) return;
 
-            EditorGUILayout.BeginVertical(GUI.skin.box);
-            EditorGUILayout.LabelField("Device Data Columns", EditorStyles.boldLabel);
-            for (int j = 0; j < selectedDevice.columns.Count; j++)
+            for(int j=0; j< ppEffect.outputData.Count; j++)
             {
-                DataColumn column = selectedDevice.columns[j];
-                bool isEnabled = true;
-                isEnabled = EditorGUILayout.Toggle(column.dataColumnName, isEnabled);
+                SerializedProperty stateProperty = dataColumnStates.GetArrayElementAtIndex(j);
+                stateProperty.boolValue = EditorGUILayout.Toggle(ppEffect.outputData[j].dataColumnName, stateProperty.boolValue);
             }
-            EditorGUILayout.EndVertical();
         }
 
-        private void DisplayClassifierConfig(SerializedProperty classifierConfig, SerializedProperty deviceConfig, SerializedProperty preprocessingConfig)
+        private void DisplayClassifierConfig(SerializedProperty classifierConfig, SerializedProperty preprocessingConfig)
         {
-            if (classifierConfig.objectReferenceValue == null || deviceConfig.objectReferenceValue == null || preprocessingConfig.objectReferenceValue == null)
+            if (classifierConfig.objectReferenceValue == null  || preprocessingConfig.objectReferenceValue == null)
                 return;
 
-            DeviceConfig deviceConfigInstance = (DeviceConfig)deviceConfig.objectReferenceValue;
-            PreprocessingConfig preprocessingInstance = (PreprocessingConfig)preprocessingConfig.objectReferenceValue;
+
+            PreprocessingConfig preprocessingConfigInstance = (PreprocessingConfig)preprocessingConfig.objectReferenceValue;
 
             SerializedObject configObject = new SerializedObject(classifierConfig.objectReferenceValue);
             SerializedProperty classifierPipelines = configObject.FindProperty("classifierPipelines");
@@ -188,28 +198,77 @@ namespace Editor.BNMManager
             {
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.ExpandWidth(true));
                 SerializedProperty pipeline = classifierPipelines.GetArrayElementAtIndex(i);
-
+                SerializedProperty dataColumnStates = pipeline.FindPropertyRelative("dataColumnStates");
+                SerializedProperty model = pipeline.FindPropertyRelative("model");
+                SerializedProperty outputNames = pipeline.FindPropertyRelative("outputNames");
 
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Classifier Pipeline " + (i + 1), EditorStyles.boldLabel);
 
-                if (deviceConfigInstance != null && deviceConfigInstance.selectedDevice != null)
+                if(preprocessingConfigInstance !=null)
                 {
-/*                    var preprocessingPipeline = preprocessingInstance.preprocessingPipelines[0];
-                    var lastPreprocessingEffect = preprocessingPipeline.ppEffects[preprocessingPipeline.ppEffects.Count - 1].outputData;
-*/
-                    DisplayInputColumns(new List<DataColumn>(), deviceConfigInstance.selectedDevice);
+                    var preprocessingPipelines = preprocessingConfigInstance.preprocessingPipelines;
+                    var lastPipeline = preprocessingPipelines[preprocessingPipelines.Count - 1];
+                    var lastPPEffect = lastPipeline.ppEffects[lastPipeline.ppEffects.Count - 1];
+
+
+                    EnsureDataColumnStatesInitialized(dataColumnStates, lastPPEffect.outputData.Count);
+
+                    _lastPPEffectOutputFoldout = EditorGUILayout.Foldout(_lastPPEffectOutputFoldout, "Preprocessing output", _lastPPEffectOutputFoldout);
+
+                    if(_lastPPEffectOutputFoldout)
+                    {
+                        DisplayInputColumns(dataColumnStates, lastPPEffect);
+                    }
                 }
 
+                for (int j = 0; j < dataColumnStates.arraySize; j++)
+                {
+                    SerializedProperty input = dataColumnStates.GetArrayElementAtIndex(j);
+                    SerializedProperty selectedPipeline = input.FindPropertyRelative("selectedPipeline");
 
-                SerializedProperty model = pipeline.FindPropertyRelative("model");
+                    /*  EditorGUILayout.PropertyField(selectedPipeline, new GUIContent("Preprocessing Pipeline " + (j + 1)));*/
 
-                if (model != null)
-                    EditorGUILayout.PropertyField(model);
+                    /* if (selectedPipeline.objectReferenceValue != null)
+                     {
+                         PreprocessingPipeline pipelineInstance = (PreprocessingPipeline)selectedPipeline.objectReferenceValue;
+
+                         if (pipelineInstance != null && pipelineInstance.ppEffects != null && pipelineInstance.ppEffects.Count > 0)
+                         {
+                             // Get the last preprocessing effect's output
+                             var lastEffect = pipelineInstance.ppEffects[pipelineInstance.ppEffects.Count - 1];
+                             var outputData = lastEffect.outputData;
+
+
+                         }
+                     }
+                    */
+                }
+                EditorGUILayout.PropertyField(model);
+
+/*                NNModel modelInstance = model.objectReferenceValue as NNModel;
+
+                var loadedModel = ModelLoader.Load(modelInstance);*/
+
+
+                int outputCount=0;
+/*
+                if (loadedModel != null)
+                {
+                    outputCount = loadedModel.outputs.Count;
+                }
                 else
-                    EditorGUILayout.ObjectField("Model", null, typeof(NNModel), false);
+                {
+                    outputCount = 0;
+                }*/
 
-
+                outputNames.arraySize = outputCount;
+                for (int k = 0; k < outputNames.arraySize; k++)
+                {
+                    SerializedProperty outputName = outputNames.GetArrayElementAtIndex(k);
+                    outputName.stringValue = EditorGUILayout.TextField("Output " + (k + 1) + " Name", outputName.stringValue);
+                }
+               
 
                 EditorGUILayout.EndVertical();
             }

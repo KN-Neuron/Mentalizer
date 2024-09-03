@@ -110,13 +110,11 @@ namespace Local.BNMManager
 
         public void RegisterToEvent(string eventName,IGameMListener listener)
         {
-            Debug.Log("Registering to event");
             _gameManager.RegisterListener(eventName, listener);
         }
 
         public void UnregisterFromEvent(string eventName, IGameMListener listener)
         {
-            Debug.Log("Unregistering from event");
             _gameManager.UnregisterListener(eventName, listener);
         }
 

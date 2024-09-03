@@ -15,7 +15,8 @@ namespace Local.BNMManager.Game
 
         private Publisher<string, EventPackage> _eventPublisher = new Publisher<string, EventPackage>();
         private Dictionary<string, Event> _events = new Dictionary<string, Event>();
-
+        private Dictionary<IGameMListener, Action<EventPackage>> _listenerActions = new Dictionary<IGameMListener, Action<EventPackage>>();
+        
         public void Bind()
         {
             // Bind to databus
@@ -62,13 +63,21 @@ namespace Local.BNMManager.Game
 
         public void RegisterListener(string eventName, IGameMListener listener)
         {
-            Debug.Log($"Registering listener for event {eventName}");
-            _eventPublisher.Subscribe(eventName, (eventState) => listener.OnEventTriggered(eventName, eventState));
+            if (!_listenerActions.ContainsKey(listener))
+            {
+                _listenerActions[listener] = (eventState) => listener.OnEventTriggered(eventName, eventState);
+            }
+
+            _eventPublisher.Subscribe(eventName, _listenerActions[listener]);
         }
 
         public void UnregisterListener(string eventName, IGameMListener listener)
         {
-            _eventPublisher.Unsubscribe(eventName, (eventState) => listener.OnEventTriggered(eventName, eventState));
+            if (_listenerActions.ContainsKey(listener))
+            {
+                _eventPublisher.Unsubscribe(eventName, _listenerActions[listener]);
+                _listenerActions.Remove(listener); 
+            }
         }
 
         //Refactor to call it from BNMManager

@@ -12,3 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f250e15243048a4b92f163fbf3a68e4, type: 3}
   m_Name: ClassifierConfig
   m_EditorClassIdentifier: 
+  classifierPipelines:
+  - inputs: []
+    model: {fileID: 0}
+    outputNames: []
+  - inputs: []
+    model: {fileID: 0}
+    outputNames: []

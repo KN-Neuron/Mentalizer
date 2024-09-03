@@ -8,7 +8,7 @@ namespace Local.BNMManager.Preprocessing
     public class PPEffect
     {
         public string name;
-        public DataColumn outputData;
+        public List<DataColumn> outputData;
 
 
     }
