@@ -1,0 +1,39 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using Local.BNMManager.DataBus;
+
+namespace Local.BNMManager.Classifier
+{
+    public class Classifier : MonoBehaviour, IClassifier
+    {
+        private EventBinding<DataPreprocessedEvent> _dataPreprocessedBinding;
+        private void OnEnable()
+        {
+            _dataPreprocessedBinding = new EventBinding<DataPreprocessedEvent>(ReceiveData);
+            EventBus<DataPreprocessedEvent>.Register(_dataPreprocessedBinding);
+        }
+        
+
+        public void ReceiveData(DataPreprocessedEvent data)
+        {
+            throw new System.NotImplementedException();
+            //tutaj sobie wyobrazam wypakowanie tych danych do jaiegos prostego formatu i przekazanie do UseClassifier
+
+        }
+
+        public void UseClassifier()
+        {
+
+            //tutaj wyobrazam sobie uzycie klasyfikatora - musze sie dopytac w jaki sposob on koncowo jest wrzucoany i dsotepny w unity by to zrobic
+            throw new System.NotImplementedException();
+            //po dzialaniu wynik zwraca poprzez SendData
+        }
+
+        public void SendData(DataClassifiedEvent data)
+        {
+            EventBus<DataClassifiedEvent>.Raise(data);
+            //ten sygnal powinien powedrowac juz do czegos co na podstawie stanu gracza podejmie jakies akcje
+        }
+    }
+}

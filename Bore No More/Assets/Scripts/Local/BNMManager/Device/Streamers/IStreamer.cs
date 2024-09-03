@@ -12,10 +12,5 @@ namespace Local.BNMManager.Device.Streamers
     }
 
  
-    public class Matrix
-    {
-        public string dataTest = "default";
 
-        public List<float[]> data = new List<float[]>(); // Or other needed type of data structure
-    }
 }

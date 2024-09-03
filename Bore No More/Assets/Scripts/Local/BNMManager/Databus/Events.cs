@@ -54,5 +54,23 @@ namespace Local.BNMManager.DataBus
 
     }
 
+
+    public struct DataClassifiedEvent : IEvent
+    {
+
+        //tutaj wlasnie nwm, co bedzie dokladnie wynikiem z klasyfikatora, poprostu numer stany czy cos ? narazie zostawiam MAtrix ale do zmiany bedzie*
+        public Matrix Data { get; }
+
+        public DataClassifiedEvent(List<float[]> data)
+        {
+            Data = new Matrix();
+            Data.data = data;
+        }
+        public DataClassifiedEvent(Matrix data)
+        {
+            Data = data;
+        }
+    }
+
 }
 
