@@ -5,9 +5,16 @@ using Python.Runtime;
 namespace Local.BNMManager.Preprocessing
 {
     [System.Serializable]
+    public enum PreprocessingType
+    {
+        Filter,
+        NotchFilter
+    }
+
+    [System.Serializable]
     public class PPEffect
     {
-        public string name;
+        public PreprocessingType preprocessingType;
         public List<DataColumn> outputData;
         public List<bool> inputDataColumnStates;
         public PreprocessingDelegate preprocessingMethod;
@@ -17,6 +24,6 @@ namespace Local.BNMManager.Preprocessing
             inputDataColumnStates = new List<bool>();
         }
 
-        public delegate dynamic PreprocessingDelegate(dynamic data, int sfreq);
+        public delegate dynamic PreprocessingDelegate(dynamic data, dynamic options);
     }
 }
