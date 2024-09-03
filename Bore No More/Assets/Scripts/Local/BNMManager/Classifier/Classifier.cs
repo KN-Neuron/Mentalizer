@@ -7,6 +7,10 @@ namespace Local.BNMManager.Classifier
 {
     public class Classifier : MonoBehaviour, IClassifier
     {
+
+
+        //oprocz podlaczenia do databusa tutaj jeszcze jest miejsce na model klasyfikatora, tylko nwm czy to jakis onnx czy cos innego w koncu
+
         private EventBinding<DataPreprocessedEvent> _dataPreprocessedBinding;
         private void OnEnable()
         {
@@ -25,7 +29,7 @@ namespace Local.BNMManager.Classifier
         public void UseClassifier()
         {
 
-            //tutaj wyobrazam sobie uzycie klasyfikatora - musze sie dopytac w jaki sposob on koncowo jest wrzucoany i dsotepny w unity by to zrobic
+            //tutaj wyobrazam sobie uzycie klasyfikatora 
             throw new System.NotImplementedException();
             //po dzialaniu wynik zwraca poprzez SendData
         }
