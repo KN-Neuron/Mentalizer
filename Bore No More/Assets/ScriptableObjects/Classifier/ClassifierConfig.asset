@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: ClassifierConfig
   m_EditorClassIdentifier: 
   classifierPipelines:
-  - inputs: []
+  - dataColumnStates: 0000
     model: {fileID: 0}
     outputNames: []
-  - inputs: []
+  - dataColumnStates: 0000
     model: {fileID: 0}
     outputNames: []

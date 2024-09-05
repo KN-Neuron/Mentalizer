@@ -85,7 +85,6 @@ namespace Local.BNMManager.Device.Streamers
         }
 
         public void StopCollecting()
-
         {
             Debug.Log("Stopping UDP data acquisition");
             _isCollecting = false;

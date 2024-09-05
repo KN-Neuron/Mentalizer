@@ -1,7 +1,9 @@
 using Local.BNMManager;
+using Local.BNMManager.DataBus;
 using Local.BNMManager.Game;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +19,7 @@ namespace Local.UI.GameMTest
         {
             if (button != null )
             {
-                button.onClick.AddListener(() => Local.BNMManager.BNMManager.Instance.SendNewGameValue(eventValue, eventName));
+                button.onClick.AddListener(() => EventBus<DataClassifiedEvent>.Raise(new DataClassifiedEvent()));
             }
         }
 

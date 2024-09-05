@@ -11,28 +11,39 @@ namespace Local.BNMManager.Device
 
         public void Bind()
         {
-            throw new System.NotImplementedException();
+            /*throw new System.NotImplementedException();*/
         }
 
         public void Init()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public void Load(IConfig config)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        private void Start()
         {
             _streamer = StreamerFactory.CreateStreamer(deviceConfig.streamerType);
             _streamer.Bind(deviceConfig.ipAddress, deviceConfig.port);
             _streamer.StartCollecting();
         }
 
+        public void Load(IConfig config)
+        {
+            if (config != null)
+            {
+                deviceConfig = config as DeviceConfig;
+                Debug.Log("Device config loaded");
+            }
+        }
+
+/*        private void Start()
+        {
+            _streamer = StreamerFactory.CreateStreamer(deviceConfig.streamerType);
+            _streamer.Bind(deviceConfig.ipAddress, deviceConfig.port);
+            _streamer.StartCollecting();
+        }*/
+
         private void Update()
         {
+        }
+
+        public void StopCollecting()
+        {
+            _streamer.StopCollecting();
         }
     }
 }
