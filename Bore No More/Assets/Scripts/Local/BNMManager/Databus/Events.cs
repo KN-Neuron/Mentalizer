@@ -2,6 +2,7 @@ using Local.BNMManager.Device.Streamers;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 namespace Local.BNMManager.DataBus
 {
@@ -52,6 +53,24 @@ namespace Local.BNMManager.DataBus
             Data = data;
         }
 
+    }
+
+
+    public struct DataClassifiedEvent : IEvent
+    {
+        //przyda siê jakiœ identyfikator klasyfikatora(topic) np nazwa klasyfikatora albo cos w ten deseñ, ¿eby GameManager wiedzia³ który klasyfikator wywo³a³ event
+        //proponuje ¿eby wynikiem klasyfikatora by³ Matrix(), bo klasyfikator bêdzie wypluwa³ liste floatów wiêc pasuje ~Kuba
+        public Matrix Data { get; }
+
+        public DataClassifiedEvent(List<float[]> data)
+        {
+            Data = new Matrix();
+            Data.data = data;
+        }
+        public DataClassifiedEvent(Matrix data)
+        {
+            Data = data;
+        }
     }
 
 }
