@@ -12,3 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09e751453db39854592637f1cd2e6885, type: 3}
   m_Name: GameIntegrationConfig
   m_EditorClassIdentifier: 
+  events:
+  - Name: BORING AH GAME
+    Condition:
+      criteria: 3
+      value: 100
+    isContinous: 0
+    triggerCooldown: 10
+  - Name: ZZZ
+    Condition:
+      criteria: 2
+      value: 50
+    isContinous: 1
+    triggerCooldown: 1

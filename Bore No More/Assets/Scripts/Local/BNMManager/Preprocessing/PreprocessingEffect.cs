@@ -8,13 +8,9 @@ namespace Local.BNMManager.Preprocessing
     public class PPEffect
     {
         public string name;
-        public DataColumn outputData;
-        public List<bool> inputDataColumnStates;
+        public List<DataColumn> outputData;
 
-        public PPEffect()
-        {
-            inputDataColumnStates = new List<bool>();
-        }
+
     }
 }
 

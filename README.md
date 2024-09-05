@@ -21,6 +21,26 @@
 - All interfaces start with `I`, like `IDevice`
 - Every new script, class etc. needs to be contained in respective namespace based on the folder structure
 
+Examples:
+
+1. Folder structure: Scripts>Local>BNMManager>Classifier>code.cs
+
+    ```csharp
+    namespace Local.BNMManager.Classifier
+	{
+    		//Implementation
+	}
+    ```
+
+2. Folder structure: ScriptableObjects>Base>Device>code.cs
+
+    ```csharp
+    namespace SO.Device
+	{
+    		//Implementation
+	}
+    ```
+
 ## Technical Details
 ### Device Interface Module (DeviceM)
 - Allows for connection, disconnection, and reconnection of different devices.
@@ -52,3 +72,39 @@
 - Composed of the mentioned modules: DeviceM, PreprocesM, ClassifierM, and GameM.
 - Uses scriptable objects for a no-code setup for developers.
 - Singleton pattern for managing the BNMManager.
+
+## BNMManager Initialization Flow
+
+### Overview
+The BNMManager is responsible for initializing and managing the various sub-managers.
+
+### Initialization Flow
+
+1. **Singleton Instance Creation**: The BNMManager ensures a single instance is created and persists across scenes.
+2. **Setting Sub-Managers**: The sub-managers (DeviceM, PreprocesM, ClassifierM, GameM) are assigned and added to the list of sub-managers.
+3. **Loading Configurations**: The configurations for each sub-manager are loaded from the BNMConfig scriptable object.
+4. **Binding and Initializing Sub-Managers**: Each sub-manager is bound to the data bus and initialized.
+
+### BNM Facade
+
+The BNMManager provides a facade for interacting with the sub-managers.
+
+- **ReconnectDevice**: Placeholder for reconnecting the device.
+    ```csharp
+    public void ReconnectDevice()
+    ```
+
+- **GetRawData**: Placeholder for getting raw data from the device.
+    ```csharp
+    public void GetRawData()
+    ```
+
+- **GetProcessedData**: Placeholder for getting processed data.
+    ```csharp
+    public void GetProcessedData()
+    ```
+
+- **GetClassifierOutput**: Placeholder for getting classifier output.
+    ```csharp
+    public void GetClassifierOutput()
+    ```

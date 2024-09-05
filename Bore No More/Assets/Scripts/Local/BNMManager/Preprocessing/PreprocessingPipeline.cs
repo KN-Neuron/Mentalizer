@@ -1,4 +1,6 @@
 using SO.Device;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Local.BNMManager.Device.Streamers;
@@ -45,6 +47,11 @@ namespace Local.BNMManager.Preprocessing
         {
             // Pass the received data to the pipeline for processing
             ProcessData(dataEvent.Data.data);
+        }
+
+        public static explicit operator PreprocessingPipeline(UnityEngine.Object v)
+        {
+            throw new NotImplementedException();
         }
     }
 }
