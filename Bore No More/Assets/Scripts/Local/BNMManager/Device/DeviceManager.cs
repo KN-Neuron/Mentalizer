@@ -45,5 +45,10 @@ namespace Local.BNMManager.Device
         {
             _streamer.StopCollecting();
         }
+
+        public void Flush()
+        {
+            _streamer.Flush();
+        }
     }
 }

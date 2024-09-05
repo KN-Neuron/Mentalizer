@@ -111,6 +111,11 @@ namespace Local.BNMManager
             //To implement
         }
 
+        public void Flush()
+        {
+            _deviceManager.Flush();
+        }
+
         public void StopCollecting()
         {
             _deviceManager.StopCollecting();

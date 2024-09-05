@@ -19,7 +19,7 @@ namespace Local.UI.GameMTest
         {
             if (button != null )
             {
-                button.onClick.AddListener(() => EventBus<DataClassifiedEvent>.Raise(new DataClassifiedEvent()));
+                button.onClick.AddListener(() => Local.BNMManager.BNMManager.Instance.Flush());
             }
         }
 

@@ -53,7 +53,7 @@ namespace Local.BNMManager.Game
         public void CheckConditions(DataClassifiedEvent dataClassifiedEvent)
         {
             Debug.Log("Checking conditions");
-
+            CheckConditions(dataClassifiedEvent.Data.data[0][0],dataClassifiedEvent.Data.name);
         }
 
         public void CheckConditions(float newValue, string eventName)
@@ -62,7 +62,7 @@ namespace Local.BNMManager.Game
             if (_events.ContainsKey(eventName))
             {
                 var gameEvent = _events[eventName];
-
+                Debug.Log($"Checking condition for {eventName} + {newValue}");
                 if (gameEvent.ConditionMet(newValue) && gameEvent.CanTrigger(currentTime))
                 {
                     TriggerEvent(eventName, newValue);

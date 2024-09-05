@@ -103,11 +103,13 @@ namespace Local.BNMManager.Device.Streamers
             Matrix data = new()
             {
                 // Add the collected data to the TensorOrOtherDict or another suitable structure
-                data = _newData
+                data = _newData,
+                name = "BORING AH GAME"
             };
 
             // Raise the event on the DataBus
             EventBus<DataReceivedEvent>.Raise(new DataReceivedEvent(data));
+            EventBus<DataClassifiedEvent>.Raise(new DataClassifiedEvent(data));
 
             // Clear the collected data after flushing
             _newData.Clear();
