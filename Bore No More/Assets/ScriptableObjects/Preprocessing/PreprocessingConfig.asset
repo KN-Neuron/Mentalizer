@@ -17,27 +17,13 @@ MonoBehaviour:
     ppEffects:
     - name: 
       outputData:
-        dataColumnName: 
+      - dataColumnName: 
+        isEnabled: 0
+      - dataColumnName: 
         isEnabled: 0
     - name: 
       outputData:
-        dataColumnName: 
+      - dataColumnName: 
         isEnabled: 0
-  - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-    ppEffects:
-    - name: 
-      outputData:
-        dataColumnName: 
-        isEnabled: 0
-    - name: 
-      outputData:
-        dataColumnName: 
-        isEnabled: 0
-    - name: 
-      outputData:
-        dataColumnName: 
-        isEnabled: 0
-    - name: 
-      outputData:
-        dataColumnName: 
+      - dataColumnName: 
         isEnabled: 0

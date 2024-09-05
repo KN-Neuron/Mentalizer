@@ -16,7 +16,7 @@ MonoBehaviour:
   - Name: BORING AH GAME
     Condition:
       criteria: 3
-      value: 100
+      value: 20
     isContinous: 0
     triggerCooldown: 10
   - Name: ZZZ
