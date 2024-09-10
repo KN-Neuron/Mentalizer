@@ -15,29 +15,11 @@ MonoBehaviour:
   preprocessingPipelines:
   - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     ppEffects:
-    - name: 
-      outputData:
-        dataColumnName: 
-        isEnabled: 0
-    - name: 
-      outputData:
-        dataColumnName: 
-        isEnabled: 0
-  - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-    ppEffects:
-    - name: 
-      outputData:
-        dataColumnName: 
-        isEnabled: 0
-    - name: 
-      outputData:
-        dataColumnName: 
-        isEnabled: 0
-    - name: 
-      outputData:
-        dataColumnName: 
-        isEnabled: 0
-    - name: 
-      outputData:
-        dataColumnName: 
-        isEnabled: 0
+    - preprocessingType: 1
+      inputDataColumnStates: 0000000000
+    - preprocessingType: 0
+      inputDataColumnStates: 0000000000
+  - dataColumnStates: 
+    ppEffects: []
+  - dataColumnStates: 
+    ppEffects: []

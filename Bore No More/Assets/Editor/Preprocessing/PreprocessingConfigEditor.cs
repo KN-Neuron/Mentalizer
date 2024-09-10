@@ -82,11 +82,6 @@ namespace Editor.Preprocessing
                 EditorGUI.PropertyField(new Rect(rect.x, rect.y, rect.width - 60, EditorGUIUtility.singleLineHeight),
                                         effectProp.FindPropertyRelative("preprocessingType"), GUIContent.none);
 
-                // Add a remove button for each PPEffect
-                if (GUI.Button(new Rect(rect.x + rect.width - 50, rect.y, 50, EditorGUIUtility.singleLineHeight), "Remove"))
-                {
-                    RemovePPEffect(index, effectIndex);
-                }
                 // TODO: display options for each effect type
             };
 
