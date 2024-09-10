@@ -8,7 +8,8 @@ namespace Local.BNMManager.Preprocessing
     public enum PreprocessingType
     {
         Filter,
-        NotchFilter
+        NotchFilter,
+        FFTMagnitude
     }
 
     [System.Serializable]
