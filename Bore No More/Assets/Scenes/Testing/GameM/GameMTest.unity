@@ -244,6 +244,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 254153496}
   m_CullTransparentMesh: 1
+--- !u!114 &321487670 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2739687257856232863, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
+  m_PrefabInstance: {fileID: 754706479}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50cad13495294799a349b13e0293eddc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &609463112
 GameObject:
   m_ObjectHideFlags: 0
@@ -524,7 +535,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 795977646182235770, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1574812321446042207, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
       propertyPath: m_Name
@@ -534,6 +545,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5648784666341280200, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
+      propertyPath: _deviceManager
+      value: 
+      objectReference: {fileID: 321487670}
     - target: {fileID: 6179786833900836605, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -588,17 +603,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6812897749142256291, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
   m_PrefabInstance: {fileID: 754706479}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &754706481 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8242896613425443201, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
-  m_PrefabInstance: {fileID: 754706479}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 754706480}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90f6f99cdff7d78479ffb09e3feee003, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &770839278
 GameObject:
   m_ObjectHideFlags: 0
@@ -1011,7 +1015,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b74774cf07e02aa408a3d0a45c3eb271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameManager: {fileID: 754706481}
   button: {fileID: 814631119}
   eventName: BORING AH GAME
   eventValue: 101
@@ -1110,7 +1113,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0343d5e92140316458918c525bfc991c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameManager: {fileID: 754706481}
   button: {fileID: 254153498}
   eventName: ZZZ
   eventValue: 50

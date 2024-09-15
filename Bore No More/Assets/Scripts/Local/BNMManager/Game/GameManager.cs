@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.Tracing;
 using UnityEngine;
+using Local.BNMManager.DataBus;
 
 namespace Local.BNMManager.Game
 {
@@ -16,15 +17,23 @@ namespace Local.BNMManager.Game
         private Publisher<string, EventPackage> _eventPublisher = new Publisher<string, EventPackage>();
         private Dictionary<string, Event> _events = new Dictionary<string, Event>();
         private Dictionary<IGameMListener, Action<EventPackage>> _listenerActions = new Dictionary<IGameMListener, Action<EventPackage>>();
-        
+
+        private EventBinding<DataClassifiedEvent> _dataClassifiedEventBinding;
+
         public void Bind()
         {
-            // Bind to databus
+            _dataClassifiedEventBinding = new EventBinding<DataClassifiedEvent>(CheckConditions);
+            EventBus<DataClassifiedEvent>.Register(_dataClassifiedEventBinding);
         }
-
+        
         public void Init()
         {
-            // Initialize game manager
+
+        }
+
+        public void Test()
+        {
+            Debug.Log("Test");
         }
 
         public void Load(IConfig config)
@@ -39,6 +48,12 @@ namespace Local.BNMManager.Game
                     _events[gameEvent.Name] = gameEvent;
                 }
             }
+        }
+        
+        public void CheckConditions(DataClassifiedEvent dataClassifiedEvent)
+        {
+            Debug.Log("Checking conditions");
+
         }
 
         public void CheckConditions(float newValue, string eventName)

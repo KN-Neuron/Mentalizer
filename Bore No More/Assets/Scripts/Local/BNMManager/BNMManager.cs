@@ -26,8 +26,6 @@ namespace Local.BNMManager
         [SerializeField] private ISubManager _classifierManager;
         [SerializeField] private GameManager _gameManager;
 
-        [SerializeField] private GameObject _dataBus;
-
         private List<ISubManager> _subManagers = new List<ISubManager>();
         #endregion
 
@@ -55,9 +53,9 @@ namespace Local.BNMManager
 
         private void SetSubManagers()
         {
-/*            _subManagers.Add(_deviceManager);
-            _subManagers.Add(_preprocessingManager);
-            _subManagers.Add(_classifierManager);*/
+            _subManagers.Add(_deviceManager);
+            /*    _subManagers.Add(_preprocessingManager);
+             _subManagers.Add(_classifierManager);*/
             _subManagers.Add(_gameManager);
         }
 
@@ -69,7 +67,7 @@ namespace Local.BNMManager
             ClassifierConfig classifierConfig = _config.classifierConfig;
             GameIntegrationConfig gameConfig = _config.gameIntegrationConfig;
 
-         /*   _deviceManager.Load(deviceConfig);*/
+            _deviceManager.Load(deviceConfig);
      /*       _preprocessingManager.Load(preprocessingConfig);
             _classifierManager.Load(classifierConfig);*/
             _gameManager.Load(gameConfig);
@@ -82,7 +80,12 @@ namespace Local.BNMManager
 
         private void BindAll()
         {
-          /*  _subManagers.ForEach(x => x?.Bind());*/
+            _subManagers.ForEach(x => x?.Bind());
+        }
+
+        private void OnDisable()
+        {
+            StopCollecting();
         }
 
 
@@ -106,6 +109,11 @@ namespace Local.BNMManager
         public void GetClassifierOutput()
         {
             //To implement
+        }
+
+        public void StopCollecting()
+        {
+            _deviceManager.StopCollecting();
         }
 
         public void RegisterToEvent(string eventName,IGameMListener listener)

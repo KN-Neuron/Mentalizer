@@ -227,6 +227,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BNNManager(GameM_Test)
       objectReference: {fileID: 0}
+    - target: {fileID: 5648784666341280200, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
+      propertyPath: _deviceManager
+      value: 
+      objectReference: {fileID: 2946636353291799279}
     - target: {fileID: 7181618739323271184, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -272,6 +276,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
+--- !u!114 &2946636353291799279 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2739687257856232863, guid: c6fc4c49e0dd8474b9baea2af1dda4cb, type: 3}
+  m_PrefabInstance: {fileID: 2946636353291799278}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50cad13495294799a349b13e0293eddc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
