@@ -30,13 +30,6 @@ namespace Local.BNMManager.Device
             }
         }
 
-/*        private void Start()
-        {
-            _streamer = StreamerFactory.CreateStreamer(deviceConfig.streamerType);
-            _streamer.Bind(deviceConfig.ipAddress, deviceConfig.port);
-            _streamer.StartCollecting();
-        }*/
-
         private void Update()
         {
         }
