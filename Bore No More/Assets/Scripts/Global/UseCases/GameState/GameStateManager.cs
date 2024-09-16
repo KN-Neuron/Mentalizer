@@ -1,0 +1,90 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Global.UseCases.GameState
+{
+    public class GameStateManager : MonoBehaviour
+    {
+        public static GameStateManager Instance { get; private set; }
+
+        private GameType _currentGame;
+        private Enum _currentGameState;
+
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
+
+        public void ChangeGame(GameType gameType)
+        {
+            _currentGame = gameType;
+            
+            switch (_currentGame)
+            {
+                case GameType.Flashcards:
+                    ChangeGameState(GameState.Flashcards.Menu);
+                    break;
+                case GameType.VampireSurvivor:
+                    ChangeGameState(GameState.VampireSurvivor.Menu);
+                    break;
+                case GameType.None:
+                    ChangeGameState(GameState.Common.MainMenu);
+                    break;
+            }
+        }
+
+        public void ChangeGameState<T>(T newState) where T : Enum
+        {
+            _currentGameState = newState;
+            Debug.Log($"Game state changed to: {_currentGameState}");
+
+            HandleStateChange(newState);
+        }
+
+        private void HandleStateChange<T>(T state) where T : Enum
+        {
+            if (state is GameState.Flashcards flashcardsState)
+            {
+                switch (flashcardsState)
+                {
+                    case GameState.Flashcards.Menu:
+                        // Initialize Flashcards Menu
+                        break;
+                    case GameState.Flashcards.Playing:
+                        // Start Flashcards game
+                        break;
+                }
+            }
+            else if (state is GameState.VampireSurvivor vampireState)
+            {
+                switch (vampireState)
+                {
+                    case GameState.VampireSurvivor.Menu:
+                        // Initialize VampireSurvivor Menu
+                        break;
+                    case GameState.VampireSurvivor.Playing:
+                        // Start VampireSurvivor game
+                        break;
+                }
+            }
+            else if (state is GameState.Common commonState)
+            {
+                switch (commonState)
+                {
+                    case GameState.Common.MainMenu:
+                        // Show Main Menu
+                        break;
+                }
+            }
+        }
+    }
+}
