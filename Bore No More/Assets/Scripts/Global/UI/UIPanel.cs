@@ -17,6 +17,11 @@ namespace Global.UI
         {
             ButtonBoard
         }
+        
+        public enum UseCases_Common
+        {
+            MainMenu
+        }
     }
 
 }

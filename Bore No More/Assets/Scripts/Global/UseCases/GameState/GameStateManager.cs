@@ -57,7 +57,7 @@ namespace Global.UseCases.GameState
                 switch (flashcardsState)
                 {
                     case GameState.Flashcards.Menu:
-                        // Initialize Flashcards Menu
+                        SceneLoader.Instance.LoadScene("Flashcards");
                         break;
                     case GameState.Flashcards.Playing:
                         // Start Flashcards game
@@ -69,7 +69,7 @@ namespace Global.UseCases.GameState
                 switch (vampireState)
                 {
                     case GameState.VampireSurvivor.Menu:
-                        // Initialize VampireSurvivor Menu
+                        SceneLoader.Instance.LoadScene("VS_Game");
                         break;
                     case GameState.VampireSurvivor.Playing:
                         // Start VampireSurvivor game
@@ -81,7 +81,7 @@ namespace Global.UseCases.GameState
                 switch (commonState)
                 {
                     case GameState.Common.MainMenu:
-                        // Show Main Menu
+                        SceneLoader.Instance.LoadScene("Main Menu");
                         break;
                 }
             }
