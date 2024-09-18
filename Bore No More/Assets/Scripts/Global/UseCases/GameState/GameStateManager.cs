@@ -11,6 +11,9 @@ namespace Global.UseCases.GameState
         private GameType _currentGame;
         private Enum _currentGameState;
 
+        public event Action<GameType> OnGameChanged;
+        public event Action<Enum> OnGameStateChanged;
+
         private void Awake()
         {
             if (Instance == null)

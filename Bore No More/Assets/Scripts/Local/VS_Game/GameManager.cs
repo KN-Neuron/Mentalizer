@@ -1,14 +1,42 @@
-using System.Collections;
-using System.Collections.Generic;
+using Global.UseCases.GameState;
+using Local.UI.UseCases.VSGame;
+using System;
 using UnityEngine;
 
 namespace Local.VS_Game
 {
     public class GameManager : MonoBehaviour
     {
-        public void StartGame()
+        [SerializeField] VSGameUIManager _uiManager;
+
+        private void Awake()
         {
-            Debug.Log("Game Started");
+            GameStateManager.Instance.OnGameStateChanged += StartGame;
+        }
+
+        private void OnDestroy()
+        {
+            GameStateManager.Instance.OnGameStateChanged -= StartGame;
+        }
+
+        private void StartGame(Enum gameState)
+        {
+            Debug.Log($"Game started with state: {gameState}");
+
+            if (gameState is GameState.VampireSurvivor vampireState)
+            {
+                switch (vampireState)
+                {
+                    case GameState.VampireSurvivor.Menu:
+                        Debug.Log("VampireSurvivor Menu");
+                        _uiManager.ShowStartingPanel();
+                        break;
+                    case GameState.VampireSurvivor.Playing:
+                        Debug.Log("VampireSurvivor Playing");
+                        _uiManager.ShowPlayerPanel();
+                        break;
+                }
+            }
         }
 
         public void EndGame()
@@ -17,5 +45,3 @@ namespace Local.VS_Game
         }
     }
 }
-
-

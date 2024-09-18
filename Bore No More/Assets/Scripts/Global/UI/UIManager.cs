@@ -38,5 +38,14 @@ namespace Global.UI
                 Debug.LogWarning($"Panel {panel} not found!");
             }
         }
+
+        public void HideAllPanels()
+        {
+            foreach (var panel in _panels)
+            {
+                panel.Value.SetActive(false);
+            }
+        }
+        
     }
 }

@@ -22,6 +22,12 @@ namespace Global.UI
         {
             MainMenu
         }
+
+        public enum UseCases_VSGame
+        {
+            StartingPanel,
+            PlayerPanel
+        }
     }
 
 }

@@ -1,10 +1,12 @@
 using System;
+using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public interface IButtonController
 {
-    void AddListener(Action listener);
-    void RemoveListener(Action listener);
+    void AddListener(UnityAction listener);
+    void RemoveListener(UnityAction listener);
     void Trigger();
     void SetEnabled(bool enabled);
 }
