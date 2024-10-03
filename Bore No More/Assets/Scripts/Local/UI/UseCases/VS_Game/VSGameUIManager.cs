@@ -25,20 +25,18 @@ namespace Local.UI.UseCases.VSGame
 
         public void Start()
         {
-            ShowStartingPanel();
+           /* ShowStartingPanel();*/
         }
 
         public void ShowStartingPanel()
         {
             HideAllPanels();
-
             ShowPanel(UIPanel.UseCases_VSGame.StartingPanel);
         }
 
         public void ShowPlayerPanel()
         {
             HideAllPanels();
-
             ShowPanel(UIPanel.UseCases_VSGame.PlayerPanel);
         }
 

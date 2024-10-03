@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a459448eee01b134eb97b6fabbe496f0, type: 3}
+  m_Name: ShooterData
+  m_EditorClassIdentifier: 
+  speed: 2
+  damage: 100
+  fireRate: 1
+  amount: 4
+  projectilePrefab: {fileID: 5621935286620710414, guid: 1db3534eeb94ee446825427ad68be6ed, type: 3}

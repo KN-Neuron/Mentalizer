@@ -1,3 +1,5 @@
+using Global.UseCases.GameState;
+using Local.VS_Game;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,6 +11,11 @@ namespace Local.UI.UseCases.VSGame
     public class StartGameButtonController : MonoBehaviour, IButtonController
     {
         [SerializeField] private Button _startGameButton;
+
+        public void Awake()
+        {
+            AddListener(() => { GameStateManager.Instance.ChangeGameState(GameState.VampireSurvivor.Playing); });
+        }
 
         public void AddListener(UnityAction listener)
         {

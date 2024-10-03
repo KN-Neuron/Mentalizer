@@ -6,11 +6,11 @@ namespace Global.UI
 {
     public abstract class UIManager : MonoBehaviour
     {
-        protected Dictionary<object, GameObject> _panels;
+        protected Dictionary<Enum, GameObject> _panels;
 
         protected virtual void Awake()
         {
-            _panels = new Dictionary<object, GameObject>();
+            _panels = new Dictionary<Enum, GameObject>();
         }
 
         public abstract void InitializeUI();
@@ -41,9 +41,9 @@ namespace Global.UI
 
         public void HideAllPanels()
         {
-            foreach (var panel in _panels)
+            foreach (var panel in _panels.Values)
             {
-                panel.Value.SetActive(false);
+                panel.SetActive(false);
             }
         }
         

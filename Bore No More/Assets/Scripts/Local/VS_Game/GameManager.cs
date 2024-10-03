@@ -1,6 +1,7 @@
 using Global.UseCases.GameState;
 using Local.UI.UseCases.VSGame;
 using System;
+using UnityEditor.Build;
 using UnityEngine;
 
 namespace Local.VS_Game
@@ -8,15 +9,38 @@ namespace Local.VS_Game
     public class GameManager : MonoBehaviour
     {
         [SerializeField] VSGameUIManager _uiManager;
+        [SerializeField] bool isTesting;
+        
+        public static GameManager Instance;
+        
 
-        private void Awake()
+        private void Start()
         {
-            GameStateManager.Instance.OnGameStateChanged += StartGame;
+            if(!isTesting)
+            {
+                GameStateManager.Instance.OnGameStateChanged += StartGame;
+            }
+            else
+            {
+                StartGame(GameState.VampireSurvivor.Playing);
+            }
+          
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
 
         private void OnDestroy()
         {
-            GameStateManager.Instance.OnGameStateChanged -= StartGame;
+            if (!isTesting)
+            {
+                GameStateManager.Instance.OnGameStateChanged -= StartGame;
+            }
         }
 
         private void StartGame(Enum gameState)
