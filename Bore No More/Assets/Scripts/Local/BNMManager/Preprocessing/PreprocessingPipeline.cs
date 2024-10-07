@@ -24,12 +24,6 @@ namespace Local.BNMManager.Preprocessing
             EventBus<DataReceivedEvent>.Register(_dataReceivedBinding);
         }
 
-        // Destructor to ensure unsubscribe
-        ~PreprocessingPipeline()
-        {
-            EventBus<DataReceivedEvent>.Unregister(_dataReceivedBinding);
-        }
-
         // Method to process received data
         public void ProcessData(List<float[]> data)
         {
