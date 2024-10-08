@@ -1,9 +1,7 @@
 using Global.Utils;
 using SO.GameIntegration;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.Tracing;
 using UnityEngine;
 using Local.BNMManager.DataBus;
 
@@ -52,7 +50,11 @@ namespace Local.BNMManager.Game
         
         public void CheckConditions(DataClassifiedEvent dataClassifiedEvent)
         {
-            Debug.Log("Checking conditions");
+            if (dataClassifiedEvent.Data.name == "BNM classifier")
+                Debug.Log("Checking conditions");
+            else 
+                Debug.Log("Check different conditions"); 
+                
 
         }
 
