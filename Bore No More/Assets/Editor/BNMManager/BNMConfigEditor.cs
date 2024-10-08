@@ -70,7 +70,7 @@ namespace Editor.BNMManager
                 EditorGUILayout.PropertyField(_classifierConfig);
                 if (_classifierConfig.objectReferenceValue != null)
                 {
-                    DisplayClassifierConfig(_classifierConfig, _preprocessingConfig);
+                    // TODO: DisplayClassifierConfig(_classifierConfig, _preprocessingConfig);
                 }
             }
 

@@ -1,0 +1,49 @@
+using System;
+using System.Collections.Generic;
+using Local.BNMManager.Classifier.Runtimes;
+using UnityEngine;
+using Local.BNMManager.DataBus;
+using SO.Classifier;
+
+namespace Local.BNMManager.Classifier
+{
+    public class ClassifierManager : MonoBehaviour, ISubManager
+    {
+        private EventBinding<DataPreprocessedEvent> _dataPreprocessedBinding;
+        private ClassifierConfig _config;
+
+        public void ReceiveData(DataPreprocessedEvent busEvent)
+        {
+            Debug.Log($"Processing data in Classifier...");
+            var dataRecipient = _config.classifiers[busEvent.Data.name];
+            if (dataRecipient == null)
+            {
+                Debug.LogError($"Non-existing classifier: {busEvent.Data.name}");
+                return;
+            }
+
+            var prediction = dataRecipient.runtime.Predict(busEvent.Data);
+            SendData(new DataClassifiedEvent(prediction));
+        }
+
+        public void SendData(DataClassifiedEvent busEvent)
+        {
+            EventBus<DataClassifiedEvent>.Raise(busEvent);
+        }
+
+        public void Load(IConfig config)
+        {
+            _config = config as ClassifierConfig;
+        }
+
+        public void Init()
+        {
+            _dataPreprocessedBinding = new EventBinding<DataPreprocessedEvent>(ReceiveData);
+            EventBus<DataPreprocessedEvent>.Register(_dataPreprocessedBinding);
+        }
+
+        public void Bind()
+        {
+        }
+    }
+}
