@@ -83,7 +83,7 @@ namespace Local.BNMManager.DataBus
             {
                 var busType = EventBusTypes[i];
                 var clearMethod = busType.GetMethod("Clear", BindingFlags.Static | BindingFlags.NonPublic);
-                clearMethod?.Invoke(null, null);
+                clearMethod!.Invoke(null, null);
             }
         }
     }

@@ -1,7 +1,4 @@
-using Local.BNMManager.Device.Streamers;
 using System.Collections.Generic;
-using UnityEditor;
-using UnityEngine;
 
 namespace Local.BNMManager.DataBus
 {
@@ -28,7 +25,7 @@ namespace Local.BNMManager.DataBus
             }
         }
 
-        static void clear()
+        static void Clear()
         {
             bindings.Clear();
         }

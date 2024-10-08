@@ -1,4 +1,5 @@
-﻿using Local.BNMManager.Device.Streamers;
+﻿using Local.BNMManager.DataBus;
+using Local.BNMManager.Device.Streamers;
 using SO.Device;
 using UnityEngine;
 
@@ -32,6 +33,15 @@ namespace Local.BNMManager.Device
 
         private void Update()
         {
+            if (_streamer == null) return;
+
+            var newData = _streamer.Flush();
+            if (newData == null) return;
+
+            EventBus<DataReceivedEvent>.Raise(
+                new DataReceivedEvent(
+                    new Matrix() { data = newData }
+                ));
         }
 
         public void StopCollecting()
