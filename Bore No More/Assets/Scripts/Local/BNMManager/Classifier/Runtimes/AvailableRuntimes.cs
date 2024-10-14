@@ -1,11 +1,12 @@
-﻿namespace Local.BNMManager.Classifier.Runtimes
+﻿using System;
+
+namespace Local.BNMManager.Classifier.Runtimes
 {
     public static class AvailableRuntimes
     {
-        public static IRuntime[] Runtimes { get; } = {
-            new OnnxRuntime(),
-            new TFRuntime(),
+        public static Type[] Runtimes { get; } ={
+            typeof(OnnxRuntime),
+            typeof(TFRuntime) 
         };
-
     }
 }

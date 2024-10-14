@@ -12,5 +12,12 @@ namespace Local.BNMManager.Classifier
         public IRuntime runtime;
         public NNModel model;
         public string[] outputNames;
+
+        public void Load(IRuntime runtime)
+        {
+            this.runtime = runtime;
+            runtime.Load(model);
+            
+        }
     }
 }
