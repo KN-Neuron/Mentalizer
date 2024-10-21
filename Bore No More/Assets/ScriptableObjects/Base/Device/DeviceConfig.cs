@@ -11,9 +11,7 @@ namespace SO.Device
     public class DeviceConfig : ScriptableObject, IConfig
     {
         public Device selectedDevice;
-
-        public StreamerType streamerType;
-
+        public string streamerName;
         [Header("Connection Settings")] public string ipAddress;
         public int port;
         [Tooltip("In seconds")] public int connectionTimeout;

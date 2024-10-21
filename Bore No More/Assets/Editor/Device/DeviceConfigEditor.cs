@@ -1,3 +1,6 @@
+using System;
+using System.Linq;
+using Local.BNMManager.Device.Streamers;
 using UnityEngine;
 using UnityEditor;
 using SO.Device;
@@ -11,11 +14,23 @@ namespace Editor.Device
 
         private bool _showDataColumns = false;
         
+        private string[] _streamerOptions;
+        private int _selectedOption;
+        private Type[] _availableStreamers;
+        private SerializedProperty _streamerName;
         private SerializedProperty _selectedDeviceProp;
 
         private void OnEnable()
         {
+            
+            _streamerName = serializedObject.FindProperty("streamerName");
             _selectedDeviceProp = serializedObject.FindProperty("selectedDevice");
+            
+            _availableStreamers = AvailableStreamers.Streamers;
+            _streamerOptions = _availableStreamers.Select(streamerType => streamerType.FullName).ToArray();
+            _selectedOption = Array.IndexOf(_streamerOptions, _streamerName.stringValue);
+            _selectedOption = _selectedOption < 0 ? 0 : _selectedOption;
+
         }
 
         public override void OnInspectorGUI()
@@ -43,7 +58,9 @@ namespace Editor.Device
 
         private void DisplayFields()
         {
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("streamerType"));
+            GUIContent labelWithTooltip = new GUIContent("Steamer", "To display custom streamer, add its type to Type[] Streamers inside AvailableStreamers.cs");
+            _selectedOption = EditorGUILayout.Popup(labelWithTooltip, _selectedOption, _streamerOptions);
+            _streamerName.stringValue = _streamerOptions[_selectedOption];
             EditorGUILayout.Space();
             EditorGUILayout.PropertyField(serializedObject.FindProperty("ipAddress"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("port"));
