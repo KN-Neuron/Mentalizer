@@ -7,22 +7,27 @@ using UnityEngine;
 namespace Local.BNMManager.Classifier.Runtimes
 {
     [Serializable]
-    public class OnnxRuntime: IRuntime
+    public class OnnxRuntime : IRuntime
     {
-        private Model _model ;
+        private Model _model;
         private IWorker _worker;
+
         public void Load(NNModel model)
         {
+            Debug.Log("Loading ONNX model...");
             _model = ModelLoader.Load(model);
-        } 
-        
+            _worker = WorkerFactory.CreateWorker(WorkerFactory.Type.ComputePrecompiled, _model);
+        }
+        ~OnnxRuntime()
+        {
+            _worker.Dispose();
+        }
+
         public Matrix Predict(Matrix data)
         {
             Debug.Log("Predicting with ONNX runtime...");
-            
-            _worker = WorkerFactory.CreateWorker(WorkerFactory.Type.ComputePrecompiled, _model);    
             Debug.Log($"data shape: {data.data[0].Length} x {data.data.Count}");
-            
+
             // batch size x input size x sequence length TODO: replace 40 with data.data[0].Length
             Tensor input = new Tensor(new TensorShape(1, 40, data.data.Count), data.data.ToArray());
             _worker.Execute(input);
@@ -31,8 +36,7 @@ namespace Local.BNMManager.Classifier.Runtimes
 
             // what is output consists of multiple batches? then we need to iterate over them???
             data.data = new List<float[]>() { output.ToReadOnlyArray() };
-            _worker.Dispose();
-            Debug.Log(data.data[0]);
+            Debug.Log("Classifier output: " + string.Join(", ", data.data[0]));
             return data;
         }
     }
