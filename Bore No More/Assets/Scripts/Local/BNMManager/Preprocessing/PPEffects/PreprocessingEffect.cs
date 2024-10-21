@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Python.Runtime;
 
-namespace Local.BNMManager.Preprocessing
+namespace Local.BNMManager.Preprocessing.PPEffects
 {
     [System.Serializable]
     public enum PreprocessingType

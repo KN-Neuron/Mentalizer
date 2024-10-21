@@ -1,9 +1,8 @@
 using Python.Runtime;
 
-namespace Local.BNMManager.Preprocessing
+namespace Local.BNMManager.Preprocessing.PPEffects
 {
     [System.Serializable]
-
     public class FilterEffect : PPEffect
     {
         public float lowFreq;
@@ -12,7 +11,6 @@ namespace Local.BNMManager.Preprocessing
 
         public FilterEffect()
         {
-            preprocessingType = PreprocessingType.Filter;
             preprocessingMethod = FilterData;
         }
 

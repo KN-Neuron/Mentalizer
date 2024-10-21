@@ -4,6 +4,7 @@ using UnityEngine;
 using SO.Preprocessing;
 using System.Collections.Generic;
 using Local.BNMManager.Preprocessing;
+using Local.BNMManager.Preprocessing.PPEffects;
 
 namespace Editor.Preprocessing
 {
@@ -17,9 +18,6 @@ namespace Editor.Preprocessing
         private void OnEnable()
         {
             _preprocessingPipelinesProp = serializedObject.FindProperty("preprocessingPipelines");
-
-            // Initialize ReorderableLists for each existing pipeline
-            InitializeReorderableLists();
         }
 
         public override void OnInspectorGUI()
@@ -36,6 +34,8 @@ namespace Editor.Preprocessing
 
             EditorGUILayout.Space();
 
+            InitializeReorderableLists();
+            
             for (int i = 0; i < _preprocessingPipelinesProp.arraySize; i++)
             {
                 SerializedProperty pipelineProp = _preprocessingPipelinesProp.GetArrayElementAtIndex(i);
@@ -98,15 +98,12 @@ namespace Editor.Preprocessing
         {
             PreprocessingConfig config = (PreprocessingConfig)target;
             config.preprocessingPipelines.Add(new PreprocessingPipeline());
-
-            // Create a new ReorderableList for the newly added pipeline
-            CreateReorderableList(_preprocessingPipelinesProp.arraySize - 1);
         }
 
         private void RemovePipeline(int index)
         {
-            _preprocessingPipelinesProp.DeleteArrayElementAtIndex(index);
-            _reorderableLists.RemoveAt(index);
+            PreprocessingConfig config = (PreprocessingConfig)target;
+            config.preprocessingPipelines.RemoveAt(index);
         }
 
         private void RemovePPEffect(int pipelineIndex, int effectIndex)
@@ -124,7 +121,6 @@ namespace Editor.Preprocessing
             if (GUILayout.Button("Remove Pipeline"))
             {
                 RemovePipeline(index);
-                return; // Exit to avoid displaying a deleted pipeline
             }
             EditorGUILayout.EndHorizontal();
 

@@ -1,6 +1,6 @@
 using Python.Runtime;
 
-namespace Local.BNMManager.Preprocessing
+namespace Local.BNMManager.Preprocessing.PPEffects
 {
     [System.Serializable]
     public class NotchFilterEffect : PPEffect
@@ -10,7 +10,6 @@ namespace Local.BNMManager.Preprocessing
 
         public NotchFilterEffect()
         {
-            preprocessingType = PreprocessingType.NotchFilter;
             preprocessingMethod = NotchFilterData;
         }
 

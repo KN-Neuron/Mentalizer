@@ -1,10 +1,10 @@
-using SO.Device;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Local.BNMManager.Device.Streamers;
 using Local.BNMManager.DataBus;
+using Local.BNMManager.Preprocessing.PPEffects;
 
 namespace Local.BNMManager.Preprocessing
 {
@@ -13,6 +13,7 @@ namespace Local.BNMManager.Preprocessing
     {
         public List<bool> dataColumnStates;
         public List<PPEffect> ppEffects;
+        public string classifierName; // TODO: ELABORATE ON THIS
         private EventBinding<DataReceivedEvent> _dataReceivedBinding;
 
         public PreprocessingPipeline()
