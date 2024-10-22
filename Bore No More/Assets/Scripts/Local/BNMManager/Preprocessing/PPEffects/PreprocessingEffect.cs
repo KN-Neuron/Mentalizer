@@ -1,29 +1,15 @@
 using System.Collections.Generic;
+using Global.Utils;
 using UnityEngine;
-using Python.Runtime;
 
 namespace Local.BNMManager.Preprocessing.PPEffects
 {
     [System.Serializable]
-    public enum PreprocessingType
+    public class PPEffect 
     {
-        Filter,
-        NotchFilter
-    }
-
-    [System.Serializable]
-    public class PPEffect
-    {
-        public PreprocessingType preprocessingType;
         public List<DataColumn> outputData;
         public List<bool> inputDataColumnStates;
-        public PreprocessingDelegate preprocessingMethod;
-
-        public PPEffect()
-        {
-            inputDataColumnStates = new List<bool>();
-        }
-
-        public delegate dynamic PreprocessingDelegate(dynamic data, dynamic options);
+        [SerializeField] private string preprocessingMethodName;
+        [SerializeField] private Kwargs kwargs;
     }
 }

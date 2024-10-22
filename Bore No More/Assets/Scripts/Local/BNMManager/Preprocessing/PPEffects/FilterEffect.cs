@@ -11,7 +11,6 @@ namespace Local.BNMManager.Preprocessing.PPEffects
 
         public FilterEffect()
         {
-            preprocessingMethod = FilterData;
         }
 
         private dynamic FilterData(dynamic data, dynamic options)

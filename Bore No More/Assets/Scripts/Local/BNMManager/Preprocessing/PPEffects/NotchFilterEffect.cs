@@ -10,7 +10,6 @@ namespace Local.BNMManager.Preprocessing.PPEffects
 
         public NotchFilterEffect()
         {
-            preprocessingMethod = NotchFilterData;
         }
 
         private dynamic NotchFilterData(dynamic data, dynamic options)

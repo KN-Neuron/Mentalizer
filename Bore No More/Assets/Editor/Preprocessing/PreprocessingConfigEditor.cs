@@ -1,8 +1,10 @@
+using System;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 using SO.Preprocessing;
 using System.Collections.Generic;
+using System.Linq;
 using Local.BNMManager.Preprocessing;
 using Local.BNMManager.Preprocessing.PPEffects;
 
@@ -11,13 +13,19 @@ namespace Editor.Preprocessing
     [CustomEditor(typeof(PreprocessingConfig))]
     public class PreprocessingConfigEditor : UnityEditor.Editor
     {
+        private string[] _ppEffectOptions;
+        private Type[] _availablePPEffects;
         private SerializedProperty _preprocessingPipelinesProp;
         private List<ReorderableList> _reorderableLists = new List<ReorderableList>();
         private bool _showPipelineDetails = false;
-
+        private FilterEffect a = new FilterEffect();
+        
         private void OnEnable()
         {
             _preprocessingPipelinesProp = serializedObject.FindProperty("preprocessingPipelines");
+            
+            _availablePPEffects = AvailablePPEffects.PPEffects;
+            _ppEffectOptions = _availablePPEffects.Select(effectType => effectType.FullName).ToArray();
         }
 
         public override void OnInspectorGUI()
@@ -53,6 +61,18 @@ namespace Editor.Preprocessing
             serializedObject.ApplyModifiedProperties();
         }
 
+        private void DisplayFilterFields(Type effectType)
+        {
+            foreach(var field in effectType.GetFields())
+            {
+                // TODO: Support int, string, bool, list<T>
+                // TODO: Support attributes
+                if (field.FieldType == typeof(float))
+                {
+                     float x = EditorGUILayout.FloatField(field.Name, 0.0f);
+                }
+            }
+        }
         private void InitializeReorderableLists()
         {
             _reorderableLists.Clear();
@@ -76,13 +96,10 @@ namespace Editor.Preprocessing
 
             reorderableList.drawElementCallback = (Rect rect, int effectIndex, bool isActive, bool isFocused) =>
             {
-                SerializedProperty effectProp = ppEffectsProp.GetArrayElementAtIndex(effectIndex);
-
-                rect.y += 2;
-                EditorGUI.PropertyField(new Rect(rect.x, rect.y, rect.width - 60, EditorGUIUtility.singleLineHeight),
-                                        effectProp.FindPropertyRelative("preprocessingType"), GUIContent.none);
-
-                // TODO: display options for each effect type
+                
+                SerializedProperty effect = ppEffectsProp.GetArrayElementAtIndex(effectIndex);
+                rect.y += 8;
+                DisplayPPEffect(effect, rect);
             };
 
             reorderableList.onAddCallback = (ReorderableList list) =>
@@ -94,6 +111,22 @@ namespace Editor.Preprocessing
             _reorderableLists.Insert(index, reorderableList);
         }
 
+        private void DisplayPPEffect(SerializedProperty effect, Rect rect)
+        {
+            var effectMethodName = effect.FindPropertyRelative("preprocessingMethodName");
+            var previousIndex = Array.IndexOf(_ppEffectOptions, effectMethodName.stringValue);
+            previousIndex = previousIndex < 0 ? 0 : previousIndex;
+            
+            var selectedOption = EditorGUI.Popup(
+                new Rect(rect.x, rect.y, rect.width - 60, EditorGUIUtility.singleLineHeight),
+                previousIndex, 
+                _ppEffectOptions
+            );
+            effectMethodName.stringValue = _ppEffectOptions[selectedOption];
+            // TODO: display options for each effect type
+            var effectType = _availablePPEffects[selectedOption];
+            DisplayFilterFields(effectType);
+        }
         private void AddPipeline()
         {
             PreprocessingConfig config = (PreprocessingConfig)target;
@@ -104,15 +137,6 @@ namespace Editor.Preprocessing
         {
             PreprocessingConfig config = (PreprocessingConfig)target;
             config.preprocessingPipelines.RemoveAt(index);
-        }
-
-        private void RemovePPEffect(int pipelineIndex, int effectIndex)
-        {
-            PreprocessingConfig config = (PreprocessingConfig)target;
-            config.preprocessingPipelines[pipelineIndex].ppEffects.RemoveAt(effectIndex);
-
-            // Update the SerializedObject to reflect the changes
-            serializedObject.ApplyModifiedProperties();
         }
 
         private void DisplayPipeline(SerializedProperty pipelineProp, int index)
