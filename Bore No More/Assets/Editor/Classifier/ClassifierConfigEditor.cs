@@ -11,17 +11,20 @@ namespace Editor.Classifier
     public class ClassifierConfigEditor : UnityEditor.Editor
     {
         private string[] _runtimeOptions;
-        private int _selectedOption = 0;
+        private int _selectedOption;
         private Type[] _availableRuntimes;
         private SerializedProperty _classifiers;
         private SerializedProperty _runtimeName;
 
         private void OnEnable()
         {
+            _runtimeName = serializedObject.FindProperty("runtimeName");
+            _classifiers = serializedObject.FindProperty("classifiers");
+            
             _availableRuntimes = AvailableRuntimes.Runtimes;
             _runtimeOptions = _availableRuntimes.Select(runtimeType => runtimeType.FullName).ToArray();
-            _classifiers = serializedObject.FindProperty("classifiers");
-            _runtimeName = serializedObject.FindProperty("runtimeName");
+            _selectedOption = Array.IndexOf(_runtimeOptions, _runtimeName.stringValue);
+            _selectedOption = _selectedOption < 0 ? 0 : _selectedOption;
         }
 
 
@@ -35,8 +38,9 @@ namespace Editor.Classifier
         }
 
         private void DisplayFields()
-        {
-            _selectedOption = EditorGUILayout.Popup("Runtime", _selectedOption, _runtimeOptions);
+        { 
+            GUIContent labelWithTooltip = new GUIContent("Steamer", "To display custom runtime, add its type to Type[] Runtimes inside AvailableRuntimes.cs");
+            _selectedOption = EditorGUILayout.Popup(labelWithTooltip, _selectedOption, _runtimeOptions);
             _runtimeName.stringValue = _runtimeOptions[_selectedOption];
             
             EditorGUILayout.Space();

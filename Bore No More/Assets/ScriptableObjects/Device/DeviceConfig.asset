@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DeviceConfig
   m_EditorClassIdentifier: 
   selectedDevice: {fileID: 11400000, guid: 77924048c397d754f886eee85d9a4839, type: 2}
-  streamerType: 0
+  streamerName: Local.BNMManager.Device.Streamers.UdpStreamer
   ipAddress: 127.0.0.1
   port: 1000
   connectionTimeout: 3
