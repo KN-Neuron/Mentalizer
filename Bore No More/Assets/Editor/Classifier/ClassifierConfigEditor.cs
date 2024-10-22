@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Local.BNMManager.Classifier.Runtimes;
 using SO.Classifier;
@@ -11,14 +12,16 @@ namespace Editor.Classifier
     {
         private string[] _runtimeOptions;
         private int _selectedOption = 0;
-        private IRuntime[] _availableRuntimes;
+        private Type[] _availableRuntimes;
         private SerializedProperty _classifiers;
+        private SerializedProperty _runtimeName;
 
         private void OnEnable()
         {
             _availableRuntimes = AvailableRuntimes.Runtimes;
-            _runtimeOptions = _availableRuntimes.Select(runtime => runtime.GetType().Name).ToArray();
+            _runtimeOptions = _availableRuntimes.Select(runtimeType => runtimeType.FullName).ToArray();
             _classifiers = serializedObject.FindProperty("classifiers");
+            _runtimeName = serializedObject.FindProperty("runtimeName");
         }
 
 
@@ -34,6 +37,8 @@ namespace Editor.Classifier
         private void DisplayFields()
         {
             _selectedOption = EditorGUILayout.Popup("Runtime", _selectedOption, _runtimeOptions);
+            _runtimeName.stringValue = _runtimeOptions[_selectedOption];
+            
             EditorGUILayout.Space();
             EditorGUILayout.PropertyField(_classifiers.FindPropertyRelative("values"), new GUIContent("Classifiers"));
         }

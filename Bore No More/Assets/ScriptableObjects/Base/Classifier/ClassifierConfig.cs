@@ -9,7 +9,7 @@ namespace SO.Classifier
     public class ClassifierConfig : ScriptableObject, IConfig
     {
         public ClassifiersDict classifiers = new();
-        // public List<bool> dataColumnStates; // I assume each preprocessing pipeline gives only useful columns
+        public string runtimeName;
 
     }
 }
