@@ -1,28 +1,56 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using Local.BNMManager.Device.Streamers;
 using Local.BNMManager.DataBus;
 using Local.BNMManager.Preprocessing.PPEffects;
+using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Local.BNMManager.Preprocessing
 {
-    [System.Serializable]
+    [Serializable]
     public class PreprocessingPipeline
     {
-        public List<bool> dataColumnStates;
-        public List<PPEffect> ppEffects;
+        public List<bool> dataColumnStates = new();
+        public List<PPEffect> ppEffects = new();
         public string classifierName; // TODO: ELABORATE ON THIS
         private EventBinding<DataReceivedEvent> _dataReceivedBinding;
 
         public PreprocessingPipeline()
         {
-            ppEffects = new List<PPEffect>();
-            dataColumnStates = new List<bool>();
-
             _dataReceivedBinding = new EventBinding<DataReceivedEvent>(OnDataReceived);
             EventBus<DataReceivedEvent>.Register(_dataReceivedBinding);
+        }
+
+        public void CreateEffects()
+        {
+            var effects = new PPEffect[ppEffects.Count];
+            ppEffects.CopyTo(effects);
+            // ppEffects.Clear();
+            
+            foreach (var effect in effects)
+            {
+                // ppEffects.Add(_instantiateEffect(effect));
+            }
+        }
+
+        private PPEffect _instantiateEffect(PPEffect effectConfig)
+        {
+            var type = Type.GetType(effectConfig.EffectName);
+            if (type == null)
+            {
+                Debug.LogError($"Non-existing effect: {effectConfig.EffectName}");
+                return null;
+            }
+
+            var effect = Activator.CreateInstance(type);
+            
+            foreach(var field in type.GetFields())
+            {
+                var value = effectConfig.kwargs.Get(field.Name);
+               // TODO: Check fieldName type and convert its value accordingly 
+               field.SetValue(effect, value);
+            }
+            return null;
         }
 
         // Method to process received data
@@ -44,7 +72,7 @@ namespace Local.BNMManager.Preprocessing
             ProcessData(dataEvent.Data.data);
         }
 
-        public static explicit operator PreprocessingPipeline(UnityEngine.Object v)
+        public static explicit operator PreprocessingPipeline(Object v)
         {
             throw new NotImplementedException();
         }

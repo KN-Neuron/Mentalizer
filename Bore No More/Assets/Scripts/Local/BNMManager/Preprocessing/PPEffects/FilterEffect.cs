@@ -1,4 +1,5 @@
 using Python.Runtime;
+using UnityEngine;
 
 namespace Local.BNMManager.Preprocessing.PPEffects
 {
@@ -6,13 +7,24 @@ namespace Local.BNMManager.Preprocessing.PPEffects
     public class FilterEffect : PPEffect
     {
         public float lowFreq;
-        public float highFreq;
-        public float sfreq;
+        public int highFreq;
+        
+        private float _sfreq;
+        public float sfreq
+        {
+            get => _sfreq;
+            set
+            {
+                Debug.Log("Settings sfreq");
+                _sfreq = value;
+            }
+        }
 
         public FilterEffect()
         {
         }
 
+        // TODO: Replace this method with public void ProcessData(List<float[]> data) 
         private dynamic FilterData(dynamic data, dynamic options)
         {
             using (Py.GIL())

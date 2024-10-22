@@ -5,6 +5,7 @@ using UnityEngine;
 using SO.Preprocessing;
 using System.Collections.Generic;
 using System.Linq;
+using Global.Utils;
 using Local.BNMManager.Preprocessing;
 using Local.BNMManager.Preprocessing.PPEffects;
 
@@ -18,12 +19,9 @@ namespace Editor.Preprocessing
         private SerializedProperty _preprocessingPipelinesProp;
         private List<ReorderableList> _reorderableLists = new List<ReorderableList>();
         private bool _showPipelineDetails = false;
-        private FilterEffect a = new FilterEffect();
-        
         private void OnEnable()
         {
             _preprocessingPipelinesProp = serializedObject.FindProperty("preprocessingPipelines");
-            
             _availablePPEffects = AvailablePPEffects.PPEffects;
             _ppEffectOptions = _availablePPEffects.Select(effectType => effectType.FullName).ToArray();
         }
@@ -61,17 +59,10 @@ namespace Editor.Preprocessing
             serializedObject.ApplyModifiedProperties();
         }
 
-        private void DisplayFilterFields(Type effectType)
+        private void DisplayFilterFields(Type effectType, int pipelineIdx, int effectIdx)
         {
-            foreach(var field in effectType.GetFields())
-            {
-                // TODO: Support int, string, bool, list<T>
-                // TODO: Support attributes
-                if (field.FieldType == typeof(float))
-                {
-                     float x = EditorGUILayout.FloatField(field.Name, 0.0f);
-                }
-            }
+            Kwargs kwargs = ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs;
+            KwargsHandler.DisplayOnUnityEditor(kwargs, effectType);
         }
         private void InitializeReorderableLists()
         {
@@ -99,7 +90,7 @@ namespace Editor.Preprocessing
                 
                 SerializedProperty effect = ppEffectsProp.GetArrayElementAtIndex(effectIndex);
                 rect.y += 8;
-                DisplayPPEffect(effect, rect);
+                DisplayPPEffect(effect, rect, index, effectIndex);
             };
 
             reorderableList.onAddCallback = (ReorderableList list) =>
@@ -111,9 +102,9 @@ namespace Editor.Preprocessing
             _reorderableLists.Insert(index, reorderableList);
         }
 
-        private void DisplayPPEffect(SerializedProperty effect, Rect rect)
+        private void DisplayPPEffect(SerializedProperty effect, Rect rect, int pipelineIdx, int effectIdx)
         {
-            var effectMethodName = effect.FindPropertyRelative("preprocessingMethodName");
+            var effectMethodName = effect.FindPropertyRelative("effectName");
             var previousIndex = Array.IndexOf(_ppEffectOptions, effectMethodName.stringValue);
             previousIndex = previousIndex < 0 ? 0 : previousIndex;
             
@@ -123,9 +114,9 @@ namespace Editor.Preprocessing
                 _ppEffectOptions
             );
             effectMethodName.stringValue = _ppEffectOptions[selectedOption];
-            // TODO: display options for each effect type
+            
             var effectType = _availablePPEffects[selectedOption];
-            DisplayFilterFields(effectType);
+            DisplayFilterFields(effectType, pipelineIdx, effectIdx);
         }
         private void AddPipeline()
         {

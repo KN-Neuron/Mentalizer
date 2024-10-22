@@ -12,6 +12,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         {
         }
 
+        // TODO: Replace this method with public void ProcessData(List<float[]> data) 
         private dynamic NotchFilterData(dynamic data, dynamic options)
         {
             using (Py.GIL())
