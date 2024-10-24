@@ -7,7 +7,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
     public class FilterEffect : PPEffect
     {
         public float lowFreq;
-        public int highFreq;
+        public float highFreq;
         
         private float _sfreq;
         public float sfreq
@@ -24,7 +24,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         {
         }
 
-        // TODO: Replace this method with public void ProcessData(List<float[]> data) 
+        // TODO: Replace this method with public void ProcessData(Matrix data) 
         private dynamic FilterData(dynamic data, dynamic options)
         {
             using (Py.GIL())
