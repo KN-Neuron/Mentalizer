@@ -1,25 +1,29 @@
+using System;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 using SO.Preprocessing;
 using System.Collections.Generic;
+using System.Linq;
+using Global.Utils;
 using Local.BNMManager.Preprocessing;
+using Local.BNMManager.Preprocessing.PPEffects;
 
 namespace Editor.Preprocessing
 {
     [CustomEditor(typeof(PreprocessingConfig))]
     public class PreprocessingConfigEditor : UnityEditor.Editor
     {
+        private string[] _ppEffectOptions;
+        private Type[] _availablePPEffects;
         private SerializedProperty _preprocessingPipelinesProp;
         private List<ReorderableList> _reorderableLists = new List<ReorderableList>();
         private bool _showPipelineDetails = false;
-
         private void OnEnable()
         {
             _preprocessingPipelinesProp = serializedObject.FindProperty("preprocessingPipelines");
-
-            // Initialize ReorderableLists for each existing pipeline
-            InitializeReorderableLists();
+            _availablePPEffects = AvailablePPEffects.PPEffects;
+            _ppEffectOptions = _availablePPEffects.Select(effectType => effectType.FullName).ToArray();
         }
 
         public override void OnInspectorGUI()
@@ -36,6 +40,8 @@ namespace Editor.Preprocessing
 
             EditorGUILayout.Space();
 
+            InitializeReorderableLists();
+            
             for (int i = 0; i < _preprocessingPipelinesProp.arraySize; i++)
             {
                 SerializedProperty pipelineProp = _preprocessingPipelinesProp.GetArrayElementAtIndex(i);
@@ -53,6 +59,11 @@ namespace Editor.Preprocessing
             serializedObject.ApplyModifiedProperties();
         }
 
+        private void DisplayFilterFields(Type effectType, int pipelineIdx, int effectIdx)
+        {
+            Kwargs kwargs = ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs;
+            KwargsHandler.DisplayOnUnityEditor(kwargs, effectType);
+        }
         private void InitializeReorderableLists()
         {
             _reorderableLists.Clear();
@@ -76,13 +87,10 @@ namespace Editor.Preprocessing
 
             reorderableList.drawElementCallback = (Rect rect, int effectIndex, bool isActive, bool isFocused) =>
             {
-                SerializedProperty effectProp = ppEffectsProp.GetArrayElementAtIndex(effectIndex);
-
-                rect.y += 2;
-                EditorGUI.PropertyField(new Rect(rect.x, rect.y, rect.width - 60, EditorGUIUtility.singleLineHeight),
-                                        effectProp.FindPropertyRelative("preprocessingType"), GUIContent.none);
-
-                // TODO: display options for each effect type
+                
+                SerializedProperty effect = ppEffectsProp.GetArrayElementAtIndex(effectIndex);
+                rect.y += 8;
+                DisplayPPEffect(effect, rect, index, effectIndex);
             };
 
             reorderableList.onAddCallback = (ReorderableList list) =>
@@ -94,28 +102,32 @@ namespace Editor.Preprocessing
             _reorderableLists.Insert(index, reorderableList);
         }
 
+        private void DisplayPPEffect(SerializedProperty effect, Rect rect, int pipelineIdx, int effectIdx)
+        {
+            var effectMethodName = effect.FindPropertyRelative("effectName");
+            var previousIndex = Array.IndexOf(_ppEffectOptions, effectMethodName.stringValue);
+            previousIndex = previousIndex < 0 ? 0 : previousIndex;
+            
+            var selectedOption = EditorGUI.Popup(
+                new Rect(rect.x, rect.y, rect.width - 60, EditorGUIUtility.singleLineHeight),
+                previousIndex, 
+                _ppEffectOptions
+            );
+            effectMethodName.stringValue = _ppEffectOptions[selectedOption];
+            
+            var effectType = _availablePPEffects[selectedOption];
+            DisplayFilterFields(effectType, pipelineIdx, effectIdx);
+        }
         private void AddPipeline()
         {
             PreprocessingConfig config = (PreprocessingConfig)target;
             config.preprocessingPipelines.Add(new PreprocessingPipeline());
-
-            // Create a new ReorderableList for the newly added pipeline
-            CreateReorderableList(_preprocessingPipelinesProp.arraySize - 1);
         }
 
         private void RemovePipeline(int index)
         {
-            _preprocessingPipelinesProp.DeleteArrayElementAtIndex(index);
-            _reorderableLists.RemoveAt(index);
-        }
-
-        private void RemovePPEffect(int pipelineIndex, int effectIndex)
-        {
             PreprocessingConfig config = (PreprocessingConfig)target;
-            config.preprocessingPipelines[pipelineIndex].ppEffects.RemoveAt(effectIndex);
-
-            // Update the SerializedObject to reflect the changes
-            serializedObject.ApplyModifiedProperties();
+            config.preprocessingPipelines.RemoveAt(index);
         }
 
         private void DisplayPipeline(SerializedProperty pipelineProp, int index)
@@ -124,7 +136,6 @@ namespace Editor.Preprocessing
             if (GUILayout.Button("Remove Pipeline"))
             {
                 RemovePipeline(index);
-                return; // Exit to avoid displaying a deleted pipeline
             }
             EditorGUILayout.EndHorizontal();
 

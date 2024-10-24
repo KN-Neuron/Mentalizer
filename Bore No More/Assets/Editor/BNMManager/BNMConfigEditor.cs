@@ -7,6 +7,7 @@ using SO.Device;
 using Local.BNMManager.Preprocessing;
 using SO.Preprocessing;
 using Local.BNMManager;
+using Local.BNMManager.Preprocessing.PPEffects;
 using Unity.Barracuda;
 
 namespace Editor.BNMManager

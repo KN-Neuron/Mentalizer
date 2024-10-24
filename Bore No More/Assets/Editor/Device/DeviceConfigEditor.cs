@@ -58,7 +58,7 @@ namespace Editor.Device
 
         private void DisplayFields()
         {
-            GUIContent labelWithTooltip = new GUIContent("Steamer", "To display custom streamer, add its type to Type[] Streamers inside AvailableStreamers.cs");
+            GUIContent labelWithTooltip = new GUIContent("Streamer", "To display custom streamer, add its type to Type[] Streamers inside AvailableStreamers.cs");
             _selectedOption = EditorGUILayout.Popup(labelWithTooltip, _selectedOption, _streamerOptions);
             _streamerName.stringValue = _streamerOptions[_selectedOption];
             EditorGUILayout.Space();

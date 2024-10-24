@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Local.BNMManager.Classifier;
 using Local.BNMManager.Game;
 using Local.BNMManager.Device;
+using Local.BNMManager.Preprocessing;
 
 namespace Local.BNMManager
 {
@@ -23,7 +24,7 @@ namespace Local.BNMManager
 
         #region Components
         [SerializeField] private DeviceManager _deviceManager;
-        [SerializeField] private ISubManager _preprocessingManager;
+        [SerializeField] private PreprocessingManager _preprocessingManager;
         [SerializeField] private ClassifierManager _classifierManager;
         [SerializeField] private GameManager _gameManager;
 
@@ -55,8 +56,8 @@ namespace Local.BNMManager
         private void SetSubManagers()
         {
             _subManagers.Add(_deviceManager);
-            /*    _subManagers.Add(_preprocessingManager); */
-             _subManagers.Add(_classifierManager);
+            _subManagers.Add(_preprocessingManager);
+            _subManagers.Add(_classifierManager);
             _subManagers.Add(_gameManager);
         }
 
@@ -69,7 +70,7 @@ namespace Local.BNMManager
             GameIntegrationConfig gameConfig = _config.gameIntegrationConfig;
 
             _deviceManager.Load(deviceConfig);
-     /*       _preprocessingManager.Load(preprocessingConfig); */
+            _preprocessingManager.Load(preprocessingConfig); 
             _classifierManager.Load(classifierConfig);
             _gameManager.Load(gameConfig);
         }

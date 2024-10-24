@@ -1,6 +1,6 @@
 using Python.Runtime;
 
-namespace Local.BNMManager.Preprocessing
+namespace Local.BNMManager.Preprocessing.PPEffects
 {
     [System.Serializable]
     public class NotchFilterEffect : PPEffect
@@ -10,10 +10,9 @@ namespace Local.BNMManager.Preprocessing
 
         public NotchFilterEffect()
         {
-            preprocessingType = PreprocessingType.NotchFilter;
-            preprocessingMethod = NotchFilterData;
         }
 
+        // TODO: Replace this method with public void ProcessData(Matrix data) 
         private dynamic NotchFilterData(dynamic data, dynamic options)
         {
             using (Py.GIL())

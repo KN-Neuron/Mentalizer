@@ -1,21 +1,30 @@
 using Python.Runtime;
+using UnityEngine;
 
-namespace Local.BNMManager.Preprocessing
+namespace Local.BNMManager.Preprocessing.PPEffects
 {
     [System.Serializable]
-
     public class FilterEffect : PPEffect
     {
         public float lowFreq;
         public float highFreq;
-        public float sfreq;
+        
+        private float _sfreq;
+        public float sfreq
+        {
+            get => _sfreq;
+            set
+            {
+                Debug.Log("Settings sfreq");
+                _sfreq = value;
+            }
+        }
 
         public FilterEffect()
         {
-            preprocessingType = PreprocessingType.Filter;
-            preprocessingMethod = FilterData;
         }
 
+        // TODO: Replace this method with public void ProcessData(Matrix data) 
         private dynamic FilterData(dynamic data, dynamic options)
         {
             using (Py.GIL())
