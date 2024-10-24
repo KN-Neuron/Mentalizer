@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace Local.BNMManager.Device.Streamers
 {

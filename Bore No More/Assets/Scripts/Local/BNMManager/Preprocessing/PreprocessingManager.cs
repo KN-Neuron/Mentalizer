@@ -1,4 +1,5 @@
 ﻿using SO.Preprocessing;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Local.BNMManager.Preprocessing
@@ -13,7 +14,9 @@ namespace Local.BNMManager.Preprocessing
             _config = config as PreprocessingConfig;
             foreach (var pipeline in _config!.preprocessingPipelines)
             {
-               pipeline.CreateEffects(); 
+                //CHLOPAKI NIE ZCZYTUJE Z CONFIGU EFFECTOW W PIPELINIE 
+                Debug.Log("ZARAZ MNIE DUNDER SWISNIE" + pipeline.ppEffects.Count);
+                pipeline.CreateEffects(); 
                 // TODO: run in separate thread        
             } 
         }
