@@ -17,7 +17,7 @@ MonoBehaviour:
     ppEffects:
     - outputData: []
       inputDataColumnStates: 
-      preprocessingMethodName: Local.BNMManager.Preprocessing.PPEffects.NotchFilterEffect
+      effectName: Local.BNMManager.Preprocessing.PPEffects.NotchFilterEffect
       kwargs:
         kwargs:
         - key: lowFreq
@@ -25,20 +25,7 @@ MonoBehaviour:
         - key: highFreq
           value: 0
         - key: notchFreq
-          value: 1.4
+          value: 1
         - key: sfreq
-          value: 2.6
-    - outputData: []
-      inputDataColumnStates: 
-      preprocessingMethodName: Local.BNMManager.Preprocessing.PPEffects.FilterEffect
-      kwargs:
-        kwargs:
-        - key: lowFreq
-          value: 12
-        - key: highFreq
-          value: 11
-        - key: notchFreq
-          value: 1.4
-        - key: sfreq
-          value: 2.6
+          value: 123
     classifierName: 

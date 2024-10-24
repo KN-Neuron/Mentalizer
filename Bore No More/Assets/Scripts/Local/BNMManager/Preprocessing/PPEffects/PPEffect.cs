@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Global.Utils;
+using Local.BNMManager.DataBus;
 using UnityEngine;
 
 namespace Local.BNMManager.Preprocessing.PPEffects
@@ -15,8 +16,9 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         public string EffectName => effectName;
 
         // TODO: Check if its possible to make this method abstract
-        public void ProcessData(List<float[]> data)
+        public Matrix ProcessData(Matrix data)
         {
+            Debug.Log("Processing data in PPEffect...");
             throw new System.NotImplementedException();
         }
         
