@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea05adcab8e2a47468b51ba4b0890202, type: 3}
   m_Name: Enemy
   m_EditorClassIdentifier: 
-  health: 100
+  Health: 0
+  Experience: 20
+  ExperienceOrb: {fileID: 3137781818851189815, guid: dc70750c76e59474ca4abdd442cc3cdd, type: 3}

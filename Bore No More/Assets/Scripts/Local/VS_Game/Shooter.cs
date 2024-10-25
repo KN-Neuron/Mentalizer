@@ -8,7 +8,7 @@ namespace Local.VS_Game
     public class Shooter : MonoBehaviour
     {
         [SerializeField] private ShooterData _shooterData;
-        private float speed;
+        private float _speed;
         private float _damage;
         private float _fireRate;
         private int _amount;
@@ -18,7 +18,7 @@ namespace Local.VS_Game
 
         private void Awake()
         {
-            speed = _shooterData.speed;
+            _speed = _shooterData.speed;
             _damage = _shooterData.damage;
             _fireRate = _shooterData.fireRate;
             _amount = _shooterData.amount;
@@ -69,28 +69,44 @@ namespace Local.VS_Game
                 return;
             }
 
-            // Convert angle to radians
             float angleRad = angle * Mathf.Deg2Rad;
             Vector2 direction = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad)).normalized;
 
-            // Instantiate the projectile at the shooter's position with the calculated rotation
+            
             GameObject projectile = Instantiate(_projectilePrefab, transform.position, Quaternion.Euler(0, 0, angle));
 
             projectile.GetComponent<Projectile>().Init(_damage);
 
-            // Set the projectile's velocity
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
             if (rb != null)
             {
-                rb.velocity = direction * speed;
+                rb.velocity = direction * _speed;
             }
 
-            // Optionally, set damage or other properties if your projectile has such a script
-          /*  Projectile projScript = projectile.GetComponent<Projectile>();
-            if (projScript != null)
-            {
-                projScript.SetDamage(_damage);
-            }*/
+        }
+
+        public void IncreaseDamage(float amount)
+        {
+            _damage += amount;
+            Debug.Log($"Damage increased by {amount}, new Damage: {_damage}");
+        }
+
+        public void IncreaseBulletSpeed(float amount)
+        {
+            _speed += amount;
+            Debug.Log($"Bullet speed increased by {amount}, new Speed: {_speed}");
+        }
+
+        public void IncreaseFireRate(float amount)
+        {
+            _fireRate -= amount; // Decrease the wait time between shots
+            Debug.Log($"Fire rate increased, new fire rate delay: {_fireRate}");
+        }
+
+        public void IncreaseAmount(float amount)
+        {
+            _amount += (int)amount;
+            Debug.Log($"Bullet amount increased by {amount}, new Amount: {_amount}");
         }
 
 

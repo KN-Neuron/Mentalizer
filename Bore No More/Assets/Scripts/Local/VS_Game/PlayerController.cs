@@ -1,23 +1,53 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Local.VS_Game
 {
     public class PlayerController : MonoBehaviour
     {
-        [SerializeField] private float _speed;
+        [SerializeField] private float _speed = 5f;
+        [SerializeField] private float _deadzone = 0.1f;
+
+        private Rigidbody2D _rb;
+        private Vector2 _movementInput;
+
+        private void Awake()
+        {
+            _rb = GetComponent<Rigidbody2D>();
+        }
 
         private void Update()
         {
-            float horizontalInput = Input.GetAxis("Horizontal");
-            float verticalInput = Input.GetAxis("Vertical");
+            float horizontalInput = Input.GetAxisRaw("Horizontal");
+            float verticalInput = Input.GetAxisRaw("Vertical");
 
-            Vector3 direction = new Vector3(horizontalInput, verticalInput, 0);
-            transform.Translate(direction * _speed * Time.deltaTime);
+            _movementInput = new Vector2(horizontalInput, verticalInput);
+
+            if (_movementInput.magnitude < _deadzone)
+            {
+                _movementInput = Vector2.zero;
+            }
+            else
+            {
+                _movementInput.Normalize();
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            Move(_movementInput);
+        }
+
+        private void Move(Vector2 direction)
+        {
+            if (direction != Vector2.zero)
+            {
+                _rb.velocity = direction * _speed;
+            }
+            else
+            {
+                _rb.velocity = Vector2.zero;
+            }
         }
     }
 }
-
-
-

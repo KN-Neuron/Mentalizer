@@ -26,7 +26,8 @@ namespace Global.UI
         public enum UseCases_VSGame
         {
             StartingPanel,
-            PlayerPanel
+            PlayerPanel,
+            UpgradePanel
         }
     }
 

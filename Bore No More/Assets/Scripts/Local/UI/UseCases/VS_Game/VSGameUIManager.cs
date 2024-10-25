@@ -1,4 +1,5 @@
 using Global.UI;
+using SO.UseCases.VS_Game;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,6 +10,7 @@ namespace Local.UI.UseCases.VSGame
     {
         [SerializeField] private GameObject startingPanel;
         [SerializeField] private GameObject playerPanel;
+        [SerializeField] private GameObject upgradePanel;
 
 
         protected override void Awake()
@@ -21,6 +23,7 @@ namespace Local.UI.UseCases.VSGame
         {
             _panels[UIPanel.UseCases_VSGame.StartingPanel] = startingPanel;
             _panels[UIPanel.UseCases_VSGame.PlayerPanel] = playerPanel;
+            _panels[UIPanel.UseCases_VSGame.UpgradePanel] = upgradePanel;
         }
 
         public void Start()
@@ -39,6 +42,16 @@ namespace Local.UI.UseCases.VSGame
             HideAllPanels();
             ShowPanel(UIPanel.UseCases_VSGame.PlayerPanel);
         }
+
+        public void ShowUpgradePanel(List<UpgradeOption> upgradesSelection)
+        {
+            HideAllPanels();
+            UpgradesPanel upgradesPanel = _panels[UIPanel.UseCases_VSGame.UpgradePanel].GetComponent<UpgradesPanel>();
+            upgradesPanel.PreparePanels(upgradesSelection);
+            ShowPanel(UIPanel.UseCases_VSGame.UpgradePanel);
+        }
+
+
 
 
 

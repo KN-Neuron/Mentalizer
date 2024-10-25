@@ -1,6 +1,8 @@
 using Global.UseCases.GameState;
 using Local.UI.UseCases.VSGame;
+using SO.UseCases.VS_Game;
 using System;
+using System.Collections.Generic;
 using UnityEditor.Build;
 using UnityEngine;
 
@@ -12,11 +14,14 @@ namespace Local.VS_Game
         [SerializeField] bool isTesting;
         
         public static GameManager Instance;
-        
+
+        private Player _player;
+
 
         private void Start()
         {
-            if(!isTesting)
+            _player = FindObjectOfType<Player>();
+            if (!isTesting)
             {
                 GameStateManager.Instance.OnGameStateChanged += StartGame;
             }
@@ -61,6 +66,34 @@ namespace Local.VS_Game
                         break;
                 }
             }
+        }
+
+        public void ShowUpgradePanel(List<UpgradeOption> upgradesSelection)
+        {
+            _uiManager.ShowUpgradePanel(upgradesSelection);
+        }
+
+        public void StopTimeFlow()
+        {
+            Time.timeScale = 0;
+        }
+
+        public void ResumeTimeFlow()
+        {
+            Time.timeScale = 1;
+        }
+
+        public void ApplySelectedUpgrade(UpgradeOption selectedUpgrade)
+        {
+            if (_player == null)
+            {
+                _player = FindObjectOfType<Player>();
+            }
+               
+            _player.ApplyUpgrade(selectedUpgrade);
+
+            _uiManager.HideAllPanels();
+            ResumeTimeFlow(); 
         }
 
         public void EndGame()

@@ -15,13 +15,19 @@ namespace Local.VS_Game
         public event Action<Enemy> OnEnemyDeath;
 
         private float _health;
-        private Transform _playerTransform; 
+        private Transform _playerTransform;
+        private float _experience;
+        private GameObject _experienceOrb;
 
         private void Awake()
         {
-            _health = _enemyData.health;
+            _health = _enemyData.Health;
+            _experience = _enemyData.Experience;
+            _experienceOrb = _enemyData.ExperienceOrb;
+            _experienceOrb.GetComponent<ExperienceOrb>().Experience=_experience;
+            Debug.Log("Experience from orb: "+_experienceOrb.GetComponent<ExperienceOrb>().Experience);
         }
-
+        
         private void Update()
         {
             if (_playerTransform != null)
@@ -54,6 +60,11 @@ namespace Local.VS_Game
         private void Die()
         {
             OnEnemyDeath?.Invoke(this);
+            GameObject spawnedOrb = Instantiate(_experienceOrb, transform.position, Quaternion.identity);
+
+
+            spawnedOrb.GetComponent<ExperienceOrb>().Experience = _experience;
+            
             Destroy(gameObject);
         }
     }

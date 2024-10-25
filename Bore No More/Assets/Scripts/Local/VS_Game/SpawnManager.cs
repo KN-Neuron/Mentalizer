@@ -19,10 +19,14 @@ namespace Local.VS_Game
         [SerializeField] private float _spawnRadius = 10f;
         [SerializeField] private float _spawnRate = 2f;
         [SerializeField] private int _maxEnemies = 20;
+        [SerializeField] private AnimationCurve _spawnRateCurve;
+        [SerializeField] private float _spawnRateMaxTime = 300f;
 
         private Transform _playerTransform;
         private int _currentEnemyCount;
         private bool _isSpawning;
+        private float _elapsedTime;
+        private float _timeStamp;
 
         #endregion
 
@@ -48,6 +52,7 @@ namespace Local.VS_Game
                 Debug.LogError("Player not found! Ensure the player GameObject has the 'Player' tag.");
                 return;
             }
+            _elapsedTime = 0f;
             StartSpawning();
         }
 
@@ -55,6 +60,7 @@ namespace Local.VS_Game
 
         public void StartSpawning()
         {
+            _timeStamp = Time.time;
             if (!_isSpawning)
             {
                 _isSpawning = true;
@@ -101,11 +107,17 @@ namespace Local.VS_Game
         {
             while (_isSpawning)
             {
+                _elapsedTime = Time.time - _timeStamp;
                 if (_currentEnemyCount < _maxEnemies)
                 {
                     SpawnEnemy();
                 }
-                yield return new WaitForSeconds(1f / _spawnRate);
+
+                var spawnRateIncrease = _spawnRateCurve.Evaluate(_elapsedTime/_spawnRateMaxTime);
+
+                Debug.Log("Spawn Rate Increase: " + _elapsedTime + " " + spawnRateIncrease);
+
+                yield return new WaitForSeconds(1f / (_spawnRate /( (1 - spawnRateIncrease)*_spawnRate*0.9f)));
             }
         }
 
@@ -117,17 +129,14 @@ namespace Local.VS_Game
                 return;
             }
 
-            // Randomly select an enemy prefab
             GameObject enemyPrefab = _enemyPrefabs[Random.Range(0, _enemyPrefabs.Length)];
 
-            // Calculate random spawn position around the player
             Vector2 spawnDirection = Random.insideUnitCircle.normalized;
             Vector2 spawnPosition = (Vector2)_playerTransform.position + spawnDirection * _spawnRadius;
 
             GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
             _currentEnemyCount++;
 
-            // Subscribe to the enemy's death event to decrement _currentEnemyCount
             Enemy enemyScript = enemy.GetComponent<Enemy>();
             if (enemyScript != null)
             {
