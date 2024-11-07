@@ -12,7 +12,7 @@ namespace Local.BNMManager.Classifier
         private EventBinding<DataPreprocessedEvent> _dataPreprocessedBinding;
         private ClassifierConfig _config;
 
-        public void ReceiveData(DataPreprocessedEvent busEvent)
+        private void _receiveData(DataPreprocessedEvent busEvent)
         {
             busEvent.Data.name = "bnm"; // TODO: Each Preprocessing pipeline should set the name of the data
             Debug.Log($"Processing data in Classifier...");
@@ -24,10 +24,10 @@ namespace Local.BNMManager.Classifier
             }
 
             var prediction = dataRecipient.runtime.Predict(busEvent.Data); 
-            SendData(new DataClassifiedEvent(prediction));
+            _sendData(new DataClassifiedEvent(prediction));
         }
 
-        public void SendData(DataClassifiedEvent busEvent)
+        private void _sendData(DataClassifiedEvent busEvent)
         {
             EventBus<DataClassifiedEvent>.Raise(busEvent);
         }
@@ -53,7 +53,7 @@ namespace Local.BNMManager.Classifier
 
         public void Init()
         {
-            _dataPreprocessedBinding = new EventBinding<DataPreprocessedEvent>(ReceiveData);
+            _dataPreprocessedBinding = new EventBinding<DataPreprocessedEvent>(_receiveData);
             EventBus<DataPreprocessedEvent>.Register(_dataPreprocessedBinding);
         }
 

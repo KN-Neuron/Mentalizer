@@ -10,6 +10,12 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         public float highFreq;
         
         private float _sfreq;
+        
+        public override string ToString()
+        {
+            return $"{base.EffectName}: lowFreq={lowFreq}, highFreq={highFreq}, sfreq={_sfreq}";
+        }
+        
         public float sfreq
         {
             get => _sfreq;

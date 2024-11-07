@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Global.Utils;
 using Local.BNMManager.DataBus;
 using Local.BNMManager.Preprocessing.PPEffects;
 using UnityEngine;
@@ -12,12 +13,12 @@ namespace Local.BNMManager.Preprocessing
     {
         public List<bool> dataColumnStates = new();
         public List<PPEffect> ppEffects = new();
-        public string classifierName; // TODO: ELABORATE ON THIS
+        public string classifierName; 
         private EventBinding<DataReceivedEvent> _dataReceivedBinding;
 
         public PreprocessingPipeline()
         {
-            _dataReceivedBinding = new EventBinding<DataReceivedEvent>(OnDataReceived);
+            _dataReceivedBinding = new EventBinding<DataReceivedEvent>(_onDataReceived);
             EventBus<DataReceivedEvent>.Register(_dataReceivedBinding);
         }
 
@@ -25,36 +26,31 @@ namespace Local.BNMManager.Preprocessing
         {
             var effects = new PPEffect[ppEffects.Count];
             ppEffects.CopyTo(effects);
-            // ppEffects.Clear();
+            ppEffects.Clear();
             
             foreach (var effect in effects)
             {
-                // ppEffects.Add(_instantiateEffect(effect));
+                var deserializedEffect = _instantiateEffect(effect);
+                deserializedEffect.AssignBaseFieldsFrom(effect);
+                Debug.Log($"Created effect: {deserializedEffect}");
+                ppEffects.Add(deserializedEffect);
             }
         }
 
         private PPEffect _instantiateEffect(PPEffect effectConfig)
         {
-            var type = Type.GetType(effectConfig.EffectName);
-            if (type == null)
+            var effectType = Type.GetType(effectConfig.EffectName);
+            if (effectType == null)
             {
                 Debug.LogError($"Non-existing effect: {effectConfig.EffectName}");
                 return null;
             }
-
-            var effect = Activator.CreateInstance(type);
             
-            foreach(var field in type.GetFields())
-            {
-                var value = effectConfig.kwargs.Get(field.Name);
-               // TODO: Check fieldName type and convert its value accordingly 
-               field.SetValue(effect, value);
-            }
-            return null;
+            return KwargsDeserializer.Deserialize(effectType, effectConfig.kwargs);
         }
 
         // Method to process received data
-        public void ProcessData(List<float[]> data)
+        private void _processData(List<float[]> data)
         {
             Debug.Log("Processing data in PreprocessingPipeline...");
 
@@ -66,10 +62,10 @@ namespace Local.BNMManager.Preprocessing
         }
 
         // Callback method for the event
-        private void OnDataReceived(DataReceivedEvent dataEvent)
+        private void _onDataReceived(DataReceivedEvent dataEvent)
         {
             // Pass the received data to the pipeline for processing
-            ProcessData(dataEvent.Data.data);
+            _processData(dataEvent.Data.data);
         }
 
         public static explicit operator PreprocessingPipeline(Object v)

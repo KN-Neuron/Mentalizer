@@ -7,5 +7,11 @@ namespace Global.Utils
     {
         public string key;   
         public T value;
+
+        public void Deconstruct(out string deconstructedKey, out T deconstructedValue)
+        {
+            deconstructedKey = key;
+            deconstructedValue = value;
+        }
     }
 }

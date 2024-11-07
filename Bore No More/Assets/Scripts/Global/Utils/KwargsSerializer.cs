@@ -4,7 +4,7 @@ using UnityEditor;
 
 namespace Global.Utils
 {
-    public static class KwargsHandler
+    public static class KwargsSerializer
     {
         public static void DisplayOnUnityEditor(Kwargs kwargs, Type effectType)
         {

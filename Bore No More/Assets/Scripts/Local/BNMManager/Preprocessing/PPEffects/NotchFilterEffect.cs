@@ -8,6 +8,11 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         public float notchFreq;
         public float sfreq;
 
+        public override string ToString()
+        {
+            return $"{base.EffectName}: notchFreq={notchFreq}, sfreq={sfreq}";
+        }
+
         public NotchFilterEffect()
         {
         }

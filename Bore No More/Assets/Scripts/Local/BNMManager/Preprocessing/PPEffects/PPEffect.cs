@@ -20,5 +20,14 @@ namespace Local.BNMManager.Preprocessing.PPEffects
             throw new System.NotImplementedException();
         }
         
+        public void AssignBaseFieldsFrom(PPEffect parent)
+        // Deserialized effect doesn't contain parent fields, so we need to assign them for ScriptableObject 
+        {
+            outputData = parent.outputData;
+            inputDataColumnStates = parent.inputDataColumnStates;
+            effectName = parent.effectName;
+            kwargs = parent.kwargs;
+        }
+        
     }
 }
