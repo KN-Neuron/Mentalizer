@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,7 +8,7 @@ namespace Global.Utils
 {
     
     [Serializable]
-    public class Kwargs 
+    public class Kwargs : IEnumerable<SerializableKeyValuePair<string>>
     {
         // TODO: Replace with Dictionary
         [SerializeField] private List<SerializableKeyValuePair<string>> kwargs = new();
@@ -24,6 +25,7 @@ namespace Global.Utils
             } 
             Add(key, value);
         }
+        
         public string Get(string key)
         {
             return kwargs
@@ -35,6 +37,15 @@ namespace Global.Utils
         {
             kwargs.Add(new SerializableKeyValuePair<string> {key = key, value = value});
         }
-        
+
+        public IEnumerator<SerializableKeyValuePair<string>> GetEnumerator()
+        {
+            return kwargs.GetEnumerator();
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
     }
 }

@@ -62,7 +62,7 @@ namespace Editor.Preprocessing
         private void DisplayFilterFields(Type effectType, int pipelineIdx, int effectIdx)
         {
             Kwargs kwargs = ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs;
-            KwargsHandler.DisplayOnUnityEditor(kwargs, effectType);
+            KwargsSerializer.DisplayOnUnityEditor(kwargs, effectType);
         }
         private void InitializeReorderableLists()
         {
