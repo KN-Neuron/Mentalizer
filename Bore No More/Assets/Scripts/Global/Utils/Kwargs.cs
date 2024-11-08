@@ -25,6 +25,16 @@ namespace Global.Utils
             } 
             Add(key, value);
         }
+        public override string ToString()
+        {
+            return string.Join(", ", kwargs.Select(kwarg => $"{kwarg.key}: {kwarg.value}"));
+        }
+        
+        public int Count => kwargs.Count;
+        public void Clear()
+        {
+            kwargs.Clear();
+        }
         
         public string Get(string key)
         {

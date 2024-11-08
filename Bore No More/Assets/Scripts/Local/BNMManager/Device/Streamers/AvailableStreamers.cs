@@ -6,7 +6,6 @@ namespace Local.BNMManager.Device.Streamers
     {
         public static Type[] Streamers { get; } ={
             typeof(UdpStreamer),
-            typeof(IStreamer)
         };
     }
 }
