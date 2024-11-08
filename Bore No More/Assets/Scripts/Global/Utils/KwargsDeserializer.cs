@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Reflection;
 using Local.BNMManager.Preprocessing.PPEffects;
+using UnityEngine;
 
 namespace Global.Utils
 {
@@ -22,6 +23,11 @@ namespace Global.Utils
             foreach (var (key, value) in effectConfigKwargs)
             {
                 var field = effectType.GetField(key);
+                if (field == null)
+                {
+                    Debug.LogError($"Non-existing field: {key} for {effectType}");
+                    continue;
+                }
                 field.SetValue(effect, _deserializeValue(field, value));
             }
         }

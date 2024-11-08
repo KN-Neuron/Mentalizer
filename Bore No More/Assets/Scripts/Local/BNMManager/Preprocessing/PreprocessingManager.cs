@@ -6,7 +6,7 @@ namespace Local.BNMManager.Preprocessing
     public class PreprocessingManager : MonoBehaviour, ISubManager
     {
         PreprocessingConfig _config;
-        // TODO: pipelinesThreads or PipelineThreadPool 
+        // TODO: pipelinesThreads
         
         public void Load(IConfig config)
         {
