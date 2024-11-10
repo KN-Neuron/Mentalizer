@@ -26,6 +26,8 @@ namespace Editor.Preprocessing
             _preprocessingPipelinesProp = serializedObject.FindProperty("preprocessingPipelines");
             _availablePPEffects = AvailablePPEffects.PPEffects;
             _ppEffectOptions = _availablePPEffects.Select(effectType => effectType.FullName).ToArray();
+            
+            InitializeReorderableLists();
         }
 
         public override void OnInspectorGUI()
@@ -42,8 +44,6 @@ namespace Editor.Preprocessing
 
             EditorGUILayout.Space();
 
-            InitializeReorderableLists();
-            
             for (int i = 0; i < _preprocessingPipelinesProp.arraySize; i++)
             {
                 SerializedProperty pipelineProp = _preprocessingPipelinesProp.GetArrayElementAtIndex(i);
@@ -130,28 +130,17 @@ namespace Editor.Preprocessing
 
                 // Clear the kwargs to reset them based on the new effect type
                 ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs.Clear();
-
-                // Get the current kwargs for the new selection
-                Kwargs kwargs = ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs;
-
-                // Display the fields for the new effect type with specific effect label
-                EditorGUILayout.Space();
-                EditorGUILayout.LabelField(effectLabel, EditorStyles.boldLabel);
-                EditorGUILayout.BeginVertical(GUI.skin.box);
-                DisplayFilterFields(effectType, kwargs);
-                EditorGUILayout.EndVertical();
             }
-            else
-            {
-                // Display the fields for the existing effect type with specific effect label
-                Kwargs kwargs = ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs;
 
-                EditorGUILayout.Space();
-                EditorGUILayout.LabelField(effectLabel, EditorStyles.boldLabel);
-                EditorGUILayout.BeginVertical(GUI.skin.box);
-                DisplayFilterFields(effectType, kwargs);
-                EditorGUILayout.EndVertical();
-            }
+            // Get the current kwargs for the new selection
+            Kwargs kwargs = ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs;
+
+            // Display the fields for the effect type with specific effect label
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField(effectLabel, EditorStyles.boldLabel);
+            EditorGUILayout.BeginVertical(GUI.skin.box);
+            DisplayFilterFields(effectType, kwargs);
+            EditorGUILayout.EndVertical();
         }
 
 
@@ -177,10 +166,7 @@ namespace Editor.Preprocessing
             }
             EditorGUILayout.EndHorizontal();
 
-            if (index < _reorderableLists.Count)
-            {
-                _reorderableLists[index].DoLayoutList();
-            }
+             _reorderableLists[index].DoLayoutList();
         }
     }
 }
