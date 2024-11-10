@@ -89,7 +89,6 @@ namespace Editor.Preprocessing
             reorderableList.drawElementCallback = (Rect rect, int effectIndex, bool isActive, bool isFocused) =>
             {
                 // Prevent drawing pipelines if any was removed. Next frame will recreate them anyway.
-                // With dedication to Adam :*
                 if (_removedPipeline) return;
                 SerializedProperty effect = ppEffectsProp.GetArrayElementAtIndex(effectIndex);
                 rect.y += 8;
@@ -110,24 +109,52 @@ namespace Editor.Preprocessing
             var effectMethodName = effect.FindPropertyRelative("effectName");
             var previousIndex = Array.IndexOf(_ppEffectOptions, effectMethodName.stringValue);
             previousIndex = previousIndex < 0 ? 0 : previousIndex;
-            
+
+            // Popup for selecting the effect type
             var selectedOption = EditorGUI.Popup(
                 new Rect(rect.x, rect.y, rect.width - 60, EditorGUIUtility.singleLineHeight),
-                previousIndex, 
+                previousIndex,
                 _ppEffectOptions
             );
             effectMethodName.stringValue = _ppEffectOptions[selectedOption];
+
+            // Get the effect type name for display
+            var effectType = _availablePPEffects[selectedOption];
+            string effectLabel = effectType.Name + " Parameters"; // Display specific effect name
+
+            // Check if the selected effect has changed
             if (selectedOption != previousIndex)
             {
-                // without ApplyModifiedProperties, kwargs won't be saved
+                // Save changes to SerializedObject
                 serializedObject.ApplyModifiedProperties();
+
+                // Clear the kwargs to reset them based on the new effect type
                 ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs.Clear();
+
+                // Get the current kwargs for the new selection
+                Kwargs kwargs = ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs;
+
+                // Display the fields for the new effect type with specific effect label
+                EditorGUILayout.Space();
+                EditorGUILayout.LabelField(effectLabel, EditorStyles.boldLabel);
+                EditorGUILayout.BeginVertical(GUI.skin.box);
+                DisplayFilterFields(effectType, kwargs);
+                EditorGUILayout.EndVertical();
             }
-            
-            Kwargs kwargs = ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs;
-            var effectType = _availablePPEffects[selectedOption];
-            DisplayFilterFields(effectType, kwargs);
+            else
+            {
+                // Display the fields for the existing effect type with specific effect label
+                Kwargs kwargs = ((PreprocessingConfig)target).preprocessingPipelines[pipelineIdx].ppEffects[effectIdx].kwargs;
+
+                EditorGUILayout.Space();
+                EditorGUILayout.LabelField(effectLabel, EditorStyles.boldLabel);
+                EditorGUILayout.BeginVertical(GUI.skin.box);
+                DisplayFilterFields(effectType, kwargs);
+                EditorGUILayout.EndVertical();
+            }
         }
+
+
         private void AddPipeline()
         {
             PreprocessingConfig config = (PreprocessingConfig)target;
