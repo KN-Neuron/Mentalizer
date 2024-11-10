@@ -1,5 +1,6 @@
 using Local.BNMManager.DataBus;
 using Python.Runtime;
+using UnityEngine;
 
 namespace Local.BNMManager.Preprocessing.PPEffects
 {
@@ -41,6 +42,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
                 data = raw.get_data();
             }
             dataMatrix.data = data;
+            Debug.Log("notchFilterEffect" + data);
             return dataMatrix;
         }
     }
