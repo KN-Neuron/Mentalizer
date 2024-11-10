@@ -39,7 +39,6 @@ namespace Local.BNMManager
                 Instance = this;
                 DontDestroyOnLoad(gameObject);
 
-                Debug.Log("BNMManager is awake");
                 //Load and init submanagers
                 SetSubManagers();
 

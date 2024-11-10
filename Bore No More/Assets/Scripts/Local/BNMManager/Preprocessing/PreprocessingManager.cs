@@ -14,8 +14,6 @@ namespace Local.BNMManager.Preprocessing
             _config = config as PreprocessingConfig;
             foreach (var pipeline in _config!.preprocessingPipelines)
             {
-                //CHLOPAKI NIE ZCZYTUJE Z CONFIGU EFFECTOW W PIPELINIE 
-                Debug.Log("ZARAZ MNIE DUNDER SWISNIE" + pipeline.ppEffects.Count);
                 pipeline.CreateEffects(); 
                 // TODO: run in separate thread        
             } 

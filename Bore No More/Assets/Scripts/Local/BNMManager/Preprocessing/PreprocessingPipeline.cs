@@ -54,10 +54,6 @@ namespace Local.BNMManager.Preprocessing
         public Matrix ProcessData(Matrix data)
         {
             Debug.Log("Starting recursive data processing in PreprocessingPipeline...");
-            foreach (var row in data.data)
-            {
-                Debug.Log("Row: " + string.Join(", ", row));
-            }
             // Start the recursive processing from the first effect
             if (ppEffects.Count > 0)
             {
