@@ -39,7 +39,7 @@ namespace Editor.Classifier
 
         private void DisplayFields()
         { 
-            GUIContent labelWithTooltip = new GUIContent("Steamer", "To display custom runtime, add its type to Type[] Runtimes inside AvailableRuntimes.cs");
+            GUIContent labelWithTooltip = new GUIContent("Runtime", "To display custom runtime, add its type to Type[] Runtimes inside AvailableRuntimes.cs");
             _selectedOption = EditorGUILayout.Popup(labelWithTooltip, _selectedOption, _runtimeOptions);
             _runtimeName.stringValue = _runtimeOptions[_selectedOption];
             
