@@ -25,6 +25,7 @@ namespace Local.BNMManager.Preprocessing
         public void CreateEffects()
         {
             var effects = new PPEffect[ppEffects.Count];
+            Debug.Log("ppEffects count" + ppEffects.Count);
             ppEffects.CopyTo(effects);
             ppEffects.Clear();
             
@@ -50,22 +51,46 @@ namespace Local.BNMManager.Preprocessing
         }
 
         // Method to process received data
-        private void _processData(List<float[]> data)
+        public Matrix ProcessData(Matrix data)
         {
-            Debug.Log("Processing data in PreprocessingPipeline...");
+            Debug.Log("Starting recursive data processing in PreprocessingPipeline...");
+            // Start the recursive processing from the first effect
+            if (ppEffects.Count > 0)
+            {
+                Matrix result = ProcessEffectRecursively(0, data);
+                Debug.Log("result: " + result.data);
+                EventBus<DataPreprocessedEvent>.Raise(
+                new DataPreprocessedEvent(
+                   result
+               ));
+            }
+            return null;
+        }
 
-           // tutaj docelowo chyba to w pythonie brrr robione
+        // Recursive method to process each effect in sequence
+        private Matrix ProcessEffectRecursively(int effectIndex, Matrix data)
+        {
+            // Base case: if all effects have been processed, return
+            if (effectIndex >= this.ppEffects.Count)
+            {
+                return data;
+            }
 
-            Debug.Log("Data processing complete.");
+            // Get the current effect to process
+            var effect = this.ppEffects[effectIndex];
 
-            EventBus<DataPreprocessedEvent>.Raise(new DataPreprocessedEvent(data));
+            // Process the data with the current effect
+            Matrix processedData = effect.ProcessData(data);
+
+            // Process the next effect with the processed data
+            return ProcessEffectRecursively(effectIndex + 1, processedData);
         }
 
         // Callback method for the event
         private void _onDataReceived(DataReceivedEvent dataEvent)
         {
             // Pass the received data to the pipeline for processing
-            _processData(dataEvent.Data.data);
+            ProcessData(dataEvent.Data);
         }
 
         public static explicit operator PreprocessingPipeline(Object v)

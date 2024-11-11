@@ -39,7 +39,6 @@ namespace Local.BNMManager
                 Instance = this;
                 DontDestroyOnLoad(gameObject);
 
-
                 //Load and init submanagers
                 SetSubManagers();
 
