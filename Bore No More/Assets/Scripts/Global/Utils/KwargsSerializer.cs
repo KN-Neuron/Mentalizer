@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Globalization;
 using UnityEditor;
+using UnityEngine;
+
 
 namespace Global.Utils
 {
@@ -9,8 +11,13 @@ namespace Global.Utils
         public static void DisplayOnUnityEditor(Kwargs kwargs, Type effectType)
         {
             // TODO: Consider adding BCIAttribute to mark serializable PPEffect fields
-            _displayPublicFields(kwargs, effectType);
-            _displayFieldsWithSetters(kwargs, effectType);
+            try {
+                _displayPublicFields(kwargs, effectType);
+                _displayFieldsWithSetters(kwargs, effectType);
+            }
+            catch (ArgumentException ae){
+                // Debug.Log(ae);
+            }
         }
 
         private static void _displayFieldsWithSetters(Kwargs kwargs, Type effectType)
