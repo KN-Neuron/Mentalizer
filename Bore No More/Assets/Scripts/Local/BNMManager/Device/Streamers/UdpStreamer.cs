@@ -25,13 +25,16 @@ namespace Local.BNMManager.Device.Streamers
         {
             if (_socket != null) return;
             var ipEndPoint = new IPEndPoint(IPAddress.Parse(ip), port);
-            _socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+            _socket = CreateSocket();
             _socket.Bind(ipEndPoint);
             Debug.Log($"Listening on {ip}:{port}");
             _isCollecting = true;
         }
 
-
+        protected virtual Socket CreateSocket()
+        {
+            return new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+        }
         private void ReceiveCallback(bool verbose)
         {
             try

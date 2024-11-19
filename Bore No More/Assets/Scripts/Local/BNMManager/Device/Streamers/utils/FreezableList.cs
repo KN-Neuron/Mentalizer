@@ -6,7 +6,8 @@ namespace Local.BNMManager.Device.Streamers.utils
     {
         private List<T> _queue = new ();
         private bool _frozen = false;
-        
+
+        public List<T> GetQueue() => _queue;
         public void Freeze()
         {
             _frozen = true;
