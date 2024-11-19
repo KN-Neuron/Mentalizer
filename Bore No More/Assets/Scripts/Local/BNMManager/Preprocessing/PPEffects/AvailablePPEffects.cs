@@ -7,8 +7,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         public static Type[] PPEffects { get; } ={
             typeof(FilterEffect),
             typeof(NotchFilterEffect),
-            // typeof(FFTMagnitudeEffect), TODO: import FFTMagnitudeEffect
-            
+            typeof(FFTEffect),
         };    
     }
 }
