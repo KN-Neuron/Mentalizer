@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Global.Utils;
 using Local.BNMManager.DataBus;
@@ -15,8 +16,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         
         public string EffectName => effectName;
 
-        // TODO: Check if its possible to make this method abstract
-        public Matrix ProcessData(Matrix data)
+        public virtual Tuple<Matrix, bool> ProcessData(Matrix data)
         {
             Debug.Log("Processing data in PPEffect...");
             throw new System.NotImplementedException();

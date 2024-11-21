@@ -8,6 +8,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
             typeof(FilterEffect),
             typeof(NotchFilterEffect),
             typeof(FFTEffect),
+            typeof(PassThroughEffect),
         };    
     }
 }

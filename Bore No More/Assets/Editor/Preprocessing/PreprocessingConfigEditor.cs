@@ -26,8 +26,6 @@ namespace Editor.Preprocessing
             _preprocessingPipelinesProp = serializedObject.FindProperty("preprocessingPipelines");
             _availablePPEffects = AvailablePPEffects.PPEffects;
             _ppEffectOptions = _availablePPEffects.Select(effectType => effectType.FullName).ToArray();
-            
-            InitializeReorderableLists();
         }
 
         public override void OnInspectorGUI()
@@ -44,6 +42,7 @@ namespace Editor.Preprocessing
 
             EditorGUILayout.Space();
 
+            InitializeReorderableLists();
             for (int i = 0; i < _preprocessingPipelinesProp.arraySize; i++)
             {
                 SerializedProperty pipelineProp = _preprocessingPipelinesProp.GetArrayElementAtIndex(i);
@@ -61,7 +60,7 @@ namespace Editor.Preprocessing
             serializedObject.ApplyModifiedProperties();
         }
 
-        private void DisplayFilterFields(Type effectType, Kwargs kwargs)
+        private void DisplayEffectFields(Type effectType, Kwargs kwargs)
         {
             KwargsSerializer.DisplayOnUnityEditor(kwargs, effectType);
         }
@@ -120,8 +119,12 @@ namespace Editor.Preprocessing
 
             // Get the effect type name for display
             var effectType = _availablePPEffects[selectedOption];
-            string effectLabel = effectType.Name + " Parameters"; // Display specific effect name
-
+            string effectLabel;
+            if (KwargsSerializer.HasFieldsToDisplay(effectType)) 
+                effectLabel = effectType.Name + " Parameters"; 
+            else 
+                effectLabel = effectType.Name + " Has No Parameters"; 
+            
             // Check if the selected effect has changed
             if (selectedOption != previousIndex)
             {
@@ -139,7 +142,7 @@ namespace Editor.Preprocessing
             EditorGUILayout.Space();
             EditorGUILayout.LabelField(effectLabel, EditorStyles.boldLabel);
             EditorGUILayout.BeginVertical(GUI.skin.box);
-            DisplayFilterFields(effectType, kwargs);
+            DisplayEffectFields(effectType, kwargs);
             EditorGUILayout.EndVertical();
         }
 
@@ -166,7 +169,10 @@ namespace Editor.Preprocessing
             }
             EditorGUILayout.EndHorizontal();
 
-             _reorderableLists[index].DoLayoutList();
+            if (index < _reorderableLists.Count)
+            {
+                _reorderableLists[index].DoLayoutList();
+            }
         }
     }
 }

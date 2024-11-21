@@ -51,20 +51,21 @@ namespace Local.BNMManager.Preprocessing
         }
 
         // Method to process received data
-        public Matrix ProcessData(Matrix data)
+        public void ProcessData(Matrix data)
         {
             Debug.Log("Starting recursive data processing in PreprocessingPipeline...");
             // Start the recursive processing from the first effect
             if (ppEffects.Count > 0)
             {
                 Matrix result = ProcessEffectRecursively(0, data);
+                if (result == null) return;
+                
                 Debug.Log("result: " + result.data);
                 EventBus<DataPreprocessedEvent>.Raise(
                 new DataPreprocessedEvent(
                    result
                ));
             }
-            return null;
         }
 
         // Recursive method to process each effect in sequence
@@ -79,9 +80,9 @@ namespace Local.BNMManager.Preprocessing
             // Get the current effect to process
             var effect = this.ppEffects[effectIndex];
 
-            // Process the data with the current effect
-            Matrix processedData = effect.ProcessData(data);
-
+            (Matrix processedData, bool proceed) = effect.ProcessData(data);
+            if (!proceed) return processedData;
+            
             // Process the next effect with the processed data
             return ProcessEffectRecursively(effectIndex + 1, processedData);
         }

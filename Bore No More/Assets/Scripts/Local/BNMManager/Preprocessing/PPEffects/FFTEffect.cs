@@ -1,3 +1,4 @@
+using System;
 using Local.BNMManager.DataBus;
 using Python.Runtime;
 using UnityEngine;
@@ -18,7 +19,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         {
         }
 
-        public new Matrix ProcessData(Matrix dataMatrix)
+        public override Tuple<Matrix, bool> ProcessData(Matrix dataMatrix)
         {
             dynamic data = dataMatrix.data;
             using (Py.GIL())
@@ -54,7 +55,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
                 dataMatrix.data = fft_data;
             }
             Debug.Log("FFTEffect - FFT applied to data");
-            return dataMatrix;
+            return new Tuple<Matrix, bool>(dataMatrix, true);
         }
     }
 }
