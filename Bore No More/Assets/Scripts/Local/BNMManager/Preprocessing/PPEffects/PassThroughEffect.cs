@@ -11,14 +11,10 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         {
             return $"{base.EffectName}";
         }
-        private int i = 0;
         public override Tuple<Matrix, bool> ProcessData(Matrix data)
         {
-            Debug.Log("Processing data in PassThroughEffect for the " + i + "th time...");
-            i++;
-            if (i > 3)
-                return new Tuple<Matrix, bool>(data, true);
-            return new Tuple<Matrix, bool>(null, false);
+            Debug.Log("Processing data in PassThroughEffect...");
+            return new Tuple<Matrix, bool>(data, true);
         }
     }
 }

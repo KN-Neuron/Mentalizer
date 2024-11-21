@@ -47,7 +47,7 @@ namespace Local.BNMManager.Preprocessing
                 return null;
             }
             
-            return KwargsDeserializer.Deserialize(effectType, effectConfig.kwargs);
+            return KwargsDeserializer<PPEffect>.Deserialize(effectType, effectConfig.kwargs);
         }
 
         // Method to process received data

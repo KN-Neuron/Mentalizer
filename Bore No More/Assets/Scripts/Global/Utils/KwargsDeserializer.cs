@@ -1,34 +1,33 @@
 ﻿using System;
 using System.Reflection;
-using Local.BNMManager.Preprocessing.PPEffects;
 using UnityEngine;
 
 namespace Global.Utils
 {
-    public static class KwargsDeserializer
+    public static class KwargsDeserializer<T>
     {
-        public static PPEffect Deserialize(Type effectType, Kwargs effectConfigKwargs)
+        public static T Deserialize(Type type, Kwargs configKwargs)
         {
-            if (Activator.CreateInstance(effectType) is not PPEffect effect)
+            if (Activator.CreateInstance(type) is not T obj)
             {
-                throw new Exception($"Failed to create instance of {effectType}");
+                throw new Exception($"Failed to create instance of {type}");
             }
-            _setKwargs(effect, effectConfigKwargs);
-            return effect;
+            _setKwargs(obj, configKwargs);
+            return obj;
         }
         
-        private static void _setKwargs(PPEffect effect, Kwargs effectConfigKwargs)
+        private static void _setKwargs(T obj, Kwargs configKwargs)
         {
-            var effectType = effect.GetType();
-            foreach (var (key, value) in effectConfigKwargs)
+            var type = obj.GetType();
+            foreach (var (key, value) in configKwargs)
             {
-                var field = effectType.GetField(key);
+                var field = type.GetField(key);
                 if (field == null)
                 {
-                    Debug.LogError($"Non-existing field: {key} for {effectType}");
+                    Debug.LogError($"Non-existing field: {key} for {type}");
                     continue;
                 }
-                field.SetValue(effect, _deserializeValue(field, value));
+                field.SetValue(obj, _deserializeValue(field, value));
             }
         }
 
