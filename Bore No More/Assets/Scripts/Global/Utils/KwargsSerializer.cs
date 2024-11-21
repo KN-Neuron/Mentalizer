@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -8,6 +9,14 @@ namespace Global.Utils
 {
     public static class KwargsSerializer
     {
+        public static bool HasFieldsToDisplay(Type effectType)
+        {
+            return effectType.GetFields().Any(
+                field => field.FieldType == typeof(float) || 
+                         field.FieldType == typeof(int)
+                         );
+        }
+        
         public static void DisplayOnUnityEditor(Kwargs kwargs, Type effectType)
         {
             // TODO: Consider adding BCIAttribute to mark serializable PPEffect fields

@@ -1,3 +1,4 @@
+using System;
 using Local.BNMManager.DataBus;
 using Python.Runtime;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         }
 
         // TODO: Replace this method with public void ProcessData(Matrix data) 
-        public override Matrix ProcessData(Matrix dataMatrix)
+        public override Tuple<Matrix, bool> ProcessData(Matrix dataMatrix)
         {
             dynamic data = dataMatrix.data;
             using (Py.GIL())
@@ -43,7 +44,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
             }
             dataMatrix.data = data;
             Debug.Log("notchFilterEffect" + data);
-            return dataMatrix;
+            return new Tuple<Matrix, bool>(dataMatrix, true);
         }
     }
 }

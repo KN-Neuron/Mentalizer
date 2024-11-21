@@ -26,8 +26,6 @@ namespace Editor.Preprocessing
             _preprocessingPipelinesProp = serializedObject.FindProperty("preprocessingPipelines");
             _availablePPEffects = AvailablePPEffects.PPEffects;
             _ppEffectOptions = _availablePPEffects.Select(effectType => effectType.FullName).ToArray();
-            
-            InitializeReorderableLists();
         }
 
         public override void OnInspectorGUI()
@@ -44,6 +42,7 @@ namespace Editor.Preprocessing
 
             EditorGUILayout.Space();
 
+            InitializeReorderableLists();
             for (int i = 0; i < _preprocessingPipelinesProp.arraySize; i++)
             {
                 SerializedProperty pipelineProp = _preprocessingPipelinesProp.GetArrayElementAtIndex(i);
@@ -120,8 +119,12 @@ namespace Editor.Preprocessing
 
             // Get the effect type name for display
             var effectType = _availablePPEffects[selectedOption];
-            string effectLabel = effectType.Name + " Parameters"; // Display specific effect name
-
+            string effectLabel;
+            if (KwargsSerializer.HasFieldsToDisplay(effectType)) 
+                effectLabel = effectType.Name + " Parameters"; 
+            else 
+                effectLabel = effectType.Name + " Has No Parameters"; 
+            
             // Check if the selected effect has changed
             if (selectedOption != previousIndex)
             {
