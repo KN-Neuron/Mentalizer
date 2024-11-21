@@ -16,7 +16,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         public string EffectName => effectName;
 
         // TODO: Check if its possible to make this method abstract
-        public Matrix ProcessData(Matrix data)
+        public virtual Matrix ProcessData(Matrix data)
         {
             Debug.Log("Processing data in PPEffect...");
             throw new System.NotImplementedException();

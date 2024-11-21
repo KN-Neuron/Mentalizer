@@ -61,7 +61,7 @@ namespace Editor.Preprocessing
             serializedObject.ApplyModifiedProperties();
         }
 
-        private void DisplayFilterFields(Type effectType, Kwargs kwargs)
+        private void DisplayEffectFields(Type effectType, Kwargs kwargs)
         {
             KwargsSerializer.DisplayOnUnityEditor(kwargs, effectType);
         }
@@ -139,7 +139,7 @@ namespace Editor.Preprocessing
             EditorGUILayout.Space();
             EditorGUILayout.LabelField(effectLabel, EditorStyles.boldLabel);
             EditorGUILayout.BeginVertical(GUI.skin.box);
-            DisplayFilterFields(effectType, kwargs);
+            DisplayEffectFields(effectType, kwargs);
             EditorGUILayout.EndVertical();
         }
 
@@ -166,7 +166,10 @@ namespace Editor.Preprocessing
             }
             EditorGUILayout.EndHorizontal();
 
-             _reorderableLists[index].DoLayoutList();
+            if (index < _reorderableLists.Count)
+            {
+                _reorderableLists[index].DoLayoutList();
+            }
         }
     }
 }

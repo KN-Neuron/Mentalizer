@@ -20,7 +20,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         }
 
         // TODO: Replace this method with public void ProcessData(Matrix data) 
-        public new Matrix ProcessData(Matrix dataMatrix)
+        public override Matrix ProcessData(Matrix dataMatrix)
         {
             dynamic data = dataMatrix.data;
             using (Py.GIL())
