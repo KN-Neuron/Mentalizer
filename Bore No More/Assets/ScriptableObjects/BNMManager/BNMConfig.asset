@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deviceConfig: {fileID: 11400000, guid: 5baca409aecc6df41bd9981664d41451, type: 2}
   preprocessingConfig: {fileID: 11400000, guid: 50938b68a611cf745b91eec6db3becac, type: 2}
-  classifierConfig: {fileID: 11400000, guid: 4c71d715bf92d274c8171a4ddb76be9c, type: 2}
+  classifierConfig: {fileID: 11400000, guid: 21701263317e7d04a862199c008e28c1, type: 2}
   gameIntegrationConfig: {fileID: 11400000, guid: 6ce9be7a419d13f418c0ef5bc7714283, type: 2}

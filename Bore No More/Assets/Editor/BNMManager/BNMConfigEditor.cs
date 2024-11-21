@@ -7,6 +7,7 @@ using SO.Device;
 using Local.BNMManager.Preprocessing;
 using SO.Preprocessing;
 using Local.BNMManager;
+using Local.BNMManager.Preprocessing.PPEffects;
 using Unity.Barracuda;
 
 namespace Editor.BNMManager
@@ -70,7 +71,7 @@ namespace Editor.BNMManager
                 EditorGUILayout.PropertyField(_classifierConfig);
                 if (_classifierConfig.objectReferenceValue != null)
                 {
-                    DisplayClassifierConfig(_classifierConfig, _preprocessingConfig);
+                    // TODO: DisplayClassifierConfig(_classifierConfig, _preprocessingConfig);
                 }
             }
 

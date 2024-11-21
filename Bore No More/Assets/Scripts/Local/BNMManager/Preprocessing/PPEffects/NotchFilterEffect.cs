@@ -1,6 +1,9 @@
+using System;
+using Local.BNMManager.DataBus;
 using Python.Runtime;
+using UnityEngine;
 
-namespace Local.BNMManager.Preprocessing
+namespace Local.BNMManager.Preprocessing.PPEffects
 {
     [System.Serializable]
     public class NotchFilterEffect : PPEffect
@@ -8,22 +11,27 @@ namespace Local.BNMManager.Preprocessing
         public float notchFreq;
         public float sfreq;
 
-        public NotchFilterEffect()
+        public override string ToString()
         {
-            preprocessingType = PreprocessingType.NotchFilter;
-            preprocessingMethod = NotchFilterData;
+            return $"{base.EffectName}: notchFreq={notchFreq}, sfreq={sfreq}";
         }
 
-        private dynamic NotchFilterData(dynamic data, dynamic options)
+        public NotchFilterEffect()
         {
+        }
+
+        // TODO: Replace this method with public void ProcessData(Matrix data) 
+        public override Tuple<Matrix, bool> ProcessData(Matrix dataMatrix)
+        {
+            dynamic data = dataMatrix.data;
             using (Py.GIL())
             {
                 dynamic np = Py.Import("numpy");
                 dynamic mne = Py.Import("mne");
                 dynamic mne_io = Py.Import("mne.io");
 
-                float notchFreq = options.notch_freq;
-                float sfreq = options.sfreq;
+                float notchFreq = this.notchFreq;
+                float sfreq = this.sfreq;
 
                 dynamic ch_names = new PyList(new PyObject[] { new PyString("EEG") });
                 dynamic info = mne.create_info(ch_names: ch_names, sfreq: sfreq, ch_types: new PyList(new PyObject[] { new PyString("eeg") }));
@@ -32,8 +40,11 @@ namespace Local.BNMManager.Preprocessing
 
                 raw.notch_filter(freqs: notchFreq);
 
-                return raw.get_data();
+                data = raw.get_data();
             }
+            dataMatrix.data = data;
+            Debug.Log("notchFilterEffect" + data);
+            return new Tuple<Matrix, bool>(dataMatrix, true);
         }
     }
 }

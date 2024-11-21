@@ -15,8 +15,8 @@ namespace Local.BNMManager.Device.Streamers
     {
         public int bufferSize = 1024;
         public char separator = ',';
-        
-        private List<float[]> _newData = new();
+
+        private FreezableList<float[]> _newData = new();
         private Socket _socket;
         private Thread _receiverThread;
         private bool _isCollecting;
@@ -25,13 +25,16 @@ namespace Local.BNMManager.Device.Streamers
         {
             if (_socket != null) return;
             var ipEndPoint = new IPEndPoint(IPAddress.Parse(ip), port);
-            _socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+            _socket = CreateSocket();
             _socket.Bind(ipEndPoint);
             Debug.Log($"Listening on {ip}:{port}");
             _isCollecting = true;
         }
 
-
+        protected virtual Socket CreateSocket()
+        {
+            return new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+        }
         private void ReceiveCallback(bool verbose)
         {
             try
@@ -40,6 +43,11 @@ namespace Local.BNMManager.Device.Streamers
 
                 while (_isCollecting)
                 {
+                    if (!_socket.Poll(1000, SelectMode.SelectRead))
+                    {
+                        continue;
+                    }
+
                     int numberOfBytesReceived = _socket.Receive(receivedBytes);
 
                     if (verbose) Debug.Log($"Received {numberOfBytesReceived} bytes");
@@ -54,7 +62,7 @@ namespace Local.BNMManager.Device.Streamers
 
                         float[] receivedFloats = MessageParser.ParseRow(numbersStr, separator);
                         Debug.Log($"Found: {receivedFloats.Length} floats");
-                        
+
                         if (receivedFloats.Length > 0)
                         {
                             _newData.Add(receivedFloats);
@@ -93,24 +101,9 @@ namespace Local.BNMManager.Device.Streamers
             _socket = null;
         }
 
-        private void OnApplicationQuit()
+        public List<float[]> Flush()
         {
-            StopCollecting();
-        }
-
-        public void Flush()
-        {
-            Matrix data = new()
-            {
-                // Add the collected data to the TensorOrOtherDict or another suitable structure
-                data = _newData
-            };
-
-            // Raise the event on the DataBus
-            EventBus<DataReceivedEvent>.Raise(new DataReceivedEvent(data));
-
-            // Clear the collected data after flushing
-            _newData.Clear();
+            return Flusher<float[]>.Flush(_newData);
         }
     }
 }

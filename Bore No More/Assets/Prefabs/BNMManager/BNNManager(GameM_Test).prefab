@@ -94,9 +94,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _config: {fileID: 11400000, guid: 156313bde47e5d247b9ee5f0c72e5bed, type: 2}
-  _deviceManager: {fileID: 0}
+  _deviceManager: {fileID: 2739687257856232863}
   _gameManager: {fileID: 8242896613425443201}
-  _dataBus: {fileID: 0}
 --- !u!1 &4422009530851829525
 GameObject:
   m_ObjectHideFlags: 0

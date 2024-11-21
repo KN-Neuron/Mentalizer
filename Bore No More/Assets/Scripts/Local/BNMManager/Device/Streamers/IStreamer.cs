@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Drawing.Drawing2D;
 using Unity.VisualScripting;
 
 namespace Local.BNMManager.Device.Streamers
@@ -8,7 +9,7 @@ namespace Local.BNMManager.Device.Streamers
         public void Bind(string ip, int port);
         public void StartCollecting(bool verbose=false);
         public void StopCollecting();
-        public void Flush();
+        public List<float[]> Flush();
     }
 
  

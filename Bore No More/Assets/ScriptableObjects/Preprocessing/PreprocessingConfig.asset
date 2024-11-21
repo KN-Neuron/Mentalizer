@@ -13,15 +13,32 @@ MonoBehaviour:
   m_Name: PreprocessingConfig
   m_EditorClassIdentifier: 
   preprocessingPipelines:
-  - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  - dataColumnStates: 
     ppEffects:
-    - preprocessingType: 1
-      outputData: []
-      inputDataColumnStates: 0000000000
-    - preprocessingType: 0
-      outputData: []
-      inputDataColumnStates: 0000000000
-  - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-    ppEffects: []
-  - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-    ppEffects: []
+    - outputData: []
+      inputDataColumnStates: 
+      effectName: Local.BNMManager.Preprocessing.PPEffects.NotchFilterEffect
+      kwargs:
+        kwargs:
+        - key: lowFreq
+          value: 0
+        - key: highFreq
+          value: 0
+        - key: notchFreq
+          value: 0
+        - key: sfreq
+          value: 0
+    - outputData: []
+      inputDataColumnStates: 
+      effectName: Local.BNMManager.Preprocessing.PPEffects.FilterEffect
+      kwargs:
+        kwargs:
+        - key: lowFreq
+          value: 0
+        - key: highFreq
+          value: 0
+        - key: notchFreq
+          value: 0
+        - key: sfreq
+          value: 0
+    classifierName: 

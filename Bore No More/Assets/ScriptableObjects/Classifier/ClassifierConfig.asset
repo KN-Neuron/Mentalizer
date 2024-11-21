@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f250e15243048a4b92f163fbf3a68e4, type: 3}
   m_Name: ClassifierConfig
   m_EditorClassIdentifier: 
-  classifierPipelines:
-  - dataColumnStates: 0000
-    model: {fileID: 0}
-    outputNames: []
-  - dataColumnStates: 0000
-    model: {fileID: 0}
-    outputNames: []
+  classifiers:
+    values:
+    - name: bnm
+      model: {fileID: 5022602860645237092, guid: ad30ad61168245b4aabe80df66cf22e5, type: 3}
+      outputNames:
+      - boredom
+      - fustrationon
+      - fustrationon
+  runtimeName: Local.BNMManager.Classifier.Runtimes.OnnxRuntime

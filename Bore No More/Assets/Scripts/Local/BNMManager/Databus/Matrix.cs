@@ -8,11 +8,22 @@ namespace Local.BNMManager.DataBus
     {
         public string dataTest = "default";
         public string name = "default";
-        public List<float[]> data = new List<float[]>(); // Or other needed type of data structure
+        public List<float[]> data = new List<float[]>(); // Holds rows of float data
+
+        // Constructor for easier initialization
+        public Matrix(string name = "default", string dataTest = "default")
+        {
+            this.name = name;
+            this.dataTest = dataTest;
+            this.data = new List<float[]>();
+        }
+
+        // Method to add rows to matrix
+        public void AddRow(float[] row)
+        {
+            data.Add(row);
+        }
     }
-
-
-    //Add generic matrix with different types for events
 
 }
 
