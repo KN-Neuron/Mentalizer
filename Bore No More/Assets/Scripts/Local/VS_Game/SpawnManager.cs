@@ -53,7 +53,7 @@ namespace Local.VS_Game
                 return;
             }
             _elapsedTime = 0f;
-            StartSpawning();
+/*            StartSpawning();*/
         }
 
 

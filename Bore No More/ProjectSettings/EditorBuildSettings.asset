@@ -15,6 +15,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Use Cases/VS_Game.unity
     guid: ca81304efbb8dcb4aade74f4ee60d6e6
   - enabled: 1
-    path: Assets/Scenes/Use Cases/Flashcards.unity
+    path: Assets/Scenes/Use Cases/Airport_Game.unity
     guid: 15bdce6370247d442860b51292f5f404
   m_configObjects: {}

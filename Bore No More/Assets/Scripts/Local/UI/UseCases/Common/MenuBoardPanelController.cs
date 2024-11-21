@@ -11,14 +11,14 @@ namespace Local.UI.UseCases.Common
     public class MenuBoardPanelController : MonoBehaviour
     {
         [SerializeField] private VSGameButtonController vsGameButton;
-        [SerializeField] private FlashcardsButtonController flashcardButton;
+        [SerializeField] private AirportGameButtonController airportGameButton;
         [SerializeField] private SettingsButtonController settingsButton;
 
         private void Start()
         {
             vsGameButton.AddListener(() => { GameStateManager.Instance.ChangeGame(GameType.VampireSurvivor); });
-/*            flashcardButton.AddListener(() => { GameStateManager.Instance.ChangeGame(GameType.Flashcards); });
-            settingsButton.AddListener(() => { GameStateManager.Instance.ChangeGame(GameType.None); });*/
+            airportGameButton.AddListener(() => { GameStateManager.Instance.ChangeGame(GameType.Airport); });
+            /*      settingsButton.AddListener(() => { GameStateManager.Instance.ChangeGame(GameType.None); });*/
         }
     }
 

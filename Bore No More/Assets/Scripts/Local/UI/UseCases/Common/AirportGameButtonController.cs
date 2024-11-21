@@ -2,30 +2,36 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace Local.UI.UseCases.Common
 {
-    public class FlashcardsButtonController : MonoBehaviour, IButtonController
+    public class AirportGameButtonController : MonoBehaviour, IButtonController
     {
+        [SerializeField] Button button;
+
+
         public void AddListener(UnityAction listener)
         {
-            throw new System.NotImplementedException();
+            button.onClick.AddListener(listener);
         }
+
 
         public void RemoveListener(UnityAction listener)
         {
-            throw new System.NotImplementedException();
+            button.onClick.RemoveListener(listener);
         }
 
         public void SetEnabled(bool enabled)
         {
-            throw new System.NotImplementedException();
+            button.enabled = enabled;
         }
 
         public void Trigger()
         {
-            throw new System.NotImplementedException();
+            button.onClick.Invoke();
         }
+
     }
 
 }

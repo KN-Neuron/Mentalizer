@@ -14,7 +14,7 @@ namespace Global.UseCases.GameState
             Loading,
         }
 
-        public enum Flashcards
+        public enum Airport
         {
             Menu,
             Playing,

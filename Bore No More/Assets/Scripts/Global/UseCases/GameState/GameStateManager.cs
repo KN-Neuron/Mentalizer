@@ -33,8 +33,8 @@ namespace Global.UseCases.GameState
             
             switch (_currentGame)
             {
-                case GameType.Flashcards:
-                    ChangeGameState(GameState.Flashcards.Menu);
+                case GameType.Airport:
+                    ChangeGameState(GameState.Airport.Menu);
                     break;
                 case GameType.VampireSurvivor:
                     ChangeGameState(GameState.VampireSurvivor.Menu);
@@ -55,15 +55,15 @@ namespace Global.UseCases.GameState
 
         private void HandleStateChange<T>(T state) where T : Enum
         {
-            if (state is GameState.Flashcards flashcardsState)
+            if (state is GameState.Airport airportState)
             {
-                switch (flashcardsState)
+                switch (airportState)
                 {
-                    case GameState.Flashcards.Menu:
-                        SceneLoader.Instance.LoadScene("Flashcards");
+                    case GameState.Airport.Menu:
+                        SceneLoader.Instance.LoadScene("Airport_Game");
                         break;
-                    case GameState.Flashcards.Playing:
-                        // Start Flashcards game
+                    case GameState.Airport.Playing:
+                        // Start Airport game
                         break;
                 }
             }
@@ -75,7 +75,7 @@ namespace Global.UseCases.GameState
                         SceneLoader.Instance.LoadScene("VS_Game");
                         break;
                     case GameState.VampireSurvivor.Playing:
-                        // Start VampireSurvivor game
+                        OnGameStateChanged.Invoke(vampireState);
                         break;
                 }
             }

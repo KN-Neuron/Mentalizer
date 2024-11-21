@@ -27,10 +27,10 @@ namespace Local.VS_Game
 
         private void Start()
         {
-            StartShooting();
+           /* StartShooting();*/
         }
 
-        private void StartShooting()
+        public void StartShooting()
         {
             isShooting = true;
             StartCoroutine(Shooting());

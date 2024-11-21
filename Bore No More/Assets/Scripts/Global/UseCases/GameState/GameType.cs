@@ -6,7 +6,7 @@ namespace Global.UseCases.GameState
 {
     public enum GameType
     {
-        Flashcards,
+        Airport,
         VampireSurvivor,
         None
 

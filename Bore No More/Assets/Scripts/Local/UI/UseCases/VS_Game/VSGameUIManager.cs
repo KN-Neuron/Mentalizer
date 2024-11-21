@@ -28,7 +28,7 @@ namespace Local.UI.UseCases.VSGame
 
         public void Start()
         {
-           /* ShowStartingPanel();*/
+          /* ShowStartingPanel();*/
         }
 
         public void ShowStartingPanel()

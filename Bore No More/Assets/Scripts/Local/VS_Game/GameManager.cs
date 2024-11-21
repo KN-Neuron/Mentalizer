@@ -12,7 +12,8 @@ namespace Local.VS_Game
     {
         [SerializeField] VSGameUIManager _uiManager;
         [SerializeField] bool isTesting;
-        
+        [SerializeField] SpawnManager _spawnManager;
+
         public static GameManager Instance;
 
         private Player _player;
@@ -23,6 +24,7 @@ namespace Local.VS_Game
             _player = FindObjectOfType<Player>();
             if (!isTesting)
             {
+                StartGame(GameState.VampireSurvivor.Menu);
                 GameStateManager.Instance.OnGameStateChanged += StartGame;
             }
             else
@@ -63,6 +65,8 @@ namespace Local.VS_Game
                     case GameState.VampireSurvivor.Playing:
                         Debug.Log("VampireSurvivor Playing");
                         _uiManager.ShowPlayerPanel();
+                        _player.GetComponent<Shooter>().StartShooting();
+                        _spawnManager.StartSpawning();
                         break;
                 }
             }
