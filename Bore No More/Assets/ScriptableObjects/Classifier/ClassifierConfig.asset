@@ -18,6 +18,6 @@ MonoBehaviour:
       model: {fileID: 5022602860645237092, guid: ad30ad61168245b4aabe80df66cf22e5, type: 3}
       outputNames:
       - boredom
-      - fustrationon
-      - fustrationon
+      - flow
+      - flow2
   runtimeName: Local.BNMManager.Classifier.Runtimes.OnnxRuntime

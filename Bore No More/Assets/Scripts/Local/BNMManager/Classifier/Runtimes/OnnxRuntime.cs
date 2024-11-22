@@ -25,18 +25,18 @@ namespace Local.BNMManager.Classifier.Runtimes
 
         public Matrix Predict(Matrix data)
         {
-            Debug.Log("Predicting with ONNX runtime...");
-            Debug.Log($"data shape: {data.data[0].Length} x {data.data.Count}");
+/*            Debug.Log("Predicting with ONNX runtime...");
+            Debug.Log($"data shape: {data.data[0].Length} x {data.data.Count}");*/
 
             // batch size x input size x sequence length TODO: replace 40 with data.data[0].Length
             Tensor input = new Tensor(new TensorShape(1, 40, data.data.Count), data.data.ToArray());
             _worker.Execute(input);
-            Tensor output = _worker.PeekOutput("Y");
+            Tensor output = _worker.PeekOutput();
             input.Dispose();
 
             // what is output consists of multiple batches? then we need to iterate over them???
             data.data = new List<float[]>() { output.ToReadOnlyArray() };
-            Debug.Log("Classifier output: " + string.Join(", ", data.data[0]));
+/*            Debug.Log("Classifier output: " + string.Join(", ", data.data[0]));*/
             return data;
         }
     }

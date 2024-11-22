@@ -62,7 +62,7 @@ namespace Editor.Preprocessing
 
         private void DisplayEffectFields(Type effectType, Kwargs kwargs)
         {
-            KwargsSerializer.DisplayOnUnityEditor(kwargs, effectType);
+          /*  KwargsSerializer.DisplayOnUnityEditor(kwargs, effectType);*/
         }
         private void InitializeReorderableLists()
         {

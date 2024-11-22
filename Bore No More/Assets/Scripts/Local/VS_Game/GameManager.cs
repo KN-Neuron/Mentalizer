@@ -3,8 +3,8 @@ using Local.UI.UseCases.VSGame;
 using SO.UseCases.VS_Game;
 using System;
 using System.Collections.Generic;
-using UnityEditor.Build;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Local.VS_Game
 {
@@ -102,7 +102,8 @@ namespace Local.VS_Game
 
         public void EndGame()
         {
-            Debug.Log("Game Ended");
+            GameStateManager.Instance.ChangeGameState(GameState.VampireSurvivor.Menu);
+
         }
     }
 }

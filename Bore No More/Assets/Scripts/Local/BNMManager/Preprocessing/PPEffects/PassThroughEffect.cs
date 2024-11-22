@@ -14,7 +14,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         private int i = 0;
         public override Tuple<Matrix, bool> ProcessData(Matrix data)
         {
-            Debug.Log("Processing data in PassThroughEffect for the " + i + "th time...");
+/*            Debug.Log("Processing data in PassThroughEffect for the " + i + "th time...");*/
             i++;
             if (i > 3)
                 return new Tuple<Matrix, bool>(data, true);

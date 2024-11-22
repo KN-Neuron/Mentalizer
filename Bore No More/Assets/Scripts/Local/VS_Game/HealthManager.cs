@@ -52,7 +52,9 @@ namespace Local.VS_Game
 
         private void Die()
         {
-            Debug.Log("Player has died.");
+            GetComponent<Shooter>().enabled = false;
+            GetComponent<PlayerController>().enabled = false;
+            GameManager.Instance.EndGame();
 
         }
     }

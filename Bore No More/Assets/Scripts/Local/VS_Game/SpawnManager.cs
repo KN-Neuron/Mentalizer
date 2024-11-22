@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Local.BNMManager;
+using Local.BNMManager.Game;
 
 namespace Local.VS_Game
 {
-    public class SpawnManager : MonoBehaviour
+    public class SpawnManager : MonoBehaviour, IGameMListener
     {
         #region Singleton
 
@@ -18,10 +20,12 @@ namespace Local.VS_Game
         [SerializeField] private GameObject[] _enemyPrefabs;
         [SerializeField] private float _spawnRadius = 10f;
         [SerializeField] private float _spawnRate = 2f;
+        [SerializeField] private float _spawnRateFactor = 10f;
         [SerializeField] private int _maxEnemies = 20;
         [SerializeField] private AnimationCurve _spawnRateCurve;
         [SerializeField] private float _spawnRateMaxTime = 300f;
 
+        private float _spawnRateVariance;
         private Transform _playerTransform;
         private int _currentEnemyCount;
         private bool _isSpawning;
@@ -52,8 +56,14 @@ namespace Local.VS_Game
                 Debug.LogError("Player not found! Ensure the player GameObject has the 'Player' tag.");
                 return;
             }
+            Local.BNMManager.BNMManager.Instance.RegisterToEvent("ZZZ", this);
             _elapsedTime = 0f;
 /*            StartSpawning();*/
+        }
+
+        private void OnDestroy()
+        {
+            Local.BNMManager.BNMManager.Instance.UnregisterFromEvent("ZZZ", this);
         }
 
 
@@ -115,9 +125,9 @@ namespace Local.VS_Game
 
                 var spawnRateIncrease = _spawnRateCurve.Evaluate(_elapsedTime/_spawnRateMaxTime);
 
-                Debug.Log("Spawn Rate Increase: " + _elapsedTime + " " + spawnRateIncrease);
+/*                Debug.Log("Spawn Rate Increase: " + _elapsedTime + " " + spawnRateIncrease);*/
 
-                yield return new WaitForSeconds(1f / (_spawnRate /( (1 - spawnRateIncrease)*_spawnRate*0.9f)));
+                yield return new WaitForSeconds(1f / (_spawnRate + spawnRateIncrease*_spawnRateFactor));
             }
         }
 
@@ -134,7 +144,7 @@ namespace Local.VS_Game
             Vector2 spawnDirection = Random.insideUnitCircle.normalized;
             Vector2 spawnPosition = (Vector2)_playerTransform.position + spawnDirection * _spawnRadius;
 
-            GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+            GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity, transform);
             _currentEnemyCount++;
 
             Enemy enemyScript = enemy.GetComponent<Enemy>();
@@ -149,12 +159,33 @@ namespace Local.VS_Game
             }
         }
 
+        private void ClearEnemies()
+        {
+            foreach (Transform child in transform)
+            {
+                Destroy(child.gameObject);
+            }
+        }
+
         private void HandleEnemyDeath(Enemy enemy)
         {
             _currentEnemyCount--;
             enemy.OnEnemyDeath -= HandleEnemyDeath;
         }
 
+        private void AlterSpawnRate(float classifierValue)
+        {
+            _spawnRateVariance = classifierValue;
+            Debug.Log("Variance changed: " + _spawnRateVariance);
+        }
+
+        public void OnEventTriggered(string eventName, EventPackage eventState)
+        {
+            if (eventName == "ZZZ")
+            {
+                AlterSpawnRate(eventState.CurrentValue);
+            }
+        }
     }
 }
 

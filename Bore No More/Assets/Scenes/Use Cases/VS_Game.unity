@@ -1276,10 +1276,10 @@ RectTransform:
   - {fileID: 1221372681}
   m_Father: {fileID: 1949348750}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -900}
-  m_SizeDelta: {x: 1600, y: 150}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: 0, y: 100}
+  m_SizeDelta: {x: -320, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &596558477
 MonoBehaviour:
@@ -1598,6 +1598,7 @@ MonoBehaviour:
   - {fileID: 6667656127108822639, guid: f274c51de31b74a43a8351a4fcc8c229, type: 3}
   _spawnRadius: 8
   _spawnRate: 0.5
+  _spawnRateFactor: 10
   _maxEnemies: 100
   _spawnRateCurve:
     serializedVersion: 2
@@ -1623,7 +1624,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  _spawnRateMaxTime: 10
+  _spawnRateMaxTime: 900
 --- !u!1 &913138781
 GameObject:
   m_ObjectHideFlags: 0

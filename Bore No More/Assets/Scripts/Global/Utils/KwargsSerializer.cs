@@ -17,7 +17,7 @@ namespace Global.Utils
                          );
         }
         
-        public static void DisplayOnUnityEditor(Kwargs kwargs, Type effectType)
+/*        public static void DisplayOnUnityEditor(Kwargs kwargs, Type effectType)
         {
             // TODO: Consider adding BCIAttribute to mark serializable PPEffect fields
             try {
@@ -66,6 +66,6 @@ namespace Global.Utils
             float.TryParse(kwargs.Get(fieldName), out var previousValue);
             float newValue = EditorGUILayout.FloatField(fieldName, previousValue);
             kwargs.Set(fieldName, newValue.ToString(CultureInfo.InvariantCulture));
-        }
+        }*/
     }
 }

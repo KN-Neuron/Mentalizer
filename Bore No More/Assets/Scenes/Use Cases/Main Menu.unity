@@ -1218,6 +1218,63 @@ MonoBehaviour:
   vsGameButton: {fileID: 2463520447697564680}
   airportGameButton: {fileID: 651505726}
   settingsButton: {fileID: 1505257172}
+--- !u!1001 &3098948688817792725
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285631250108545022, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5551101802048230833, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
+      propertyPath: m_Name
+      value: BNNManager(VS_Test)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 499aaa2ef149566489f80e1fc434c398, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1227,3 +1284,4 @@ SceneRoots:
   - {fileID: 1319870089}
   - {fileID: 659894523}
   - {fileID: 2463520447697564675}
+  - {fileID: 3098948688817792725}

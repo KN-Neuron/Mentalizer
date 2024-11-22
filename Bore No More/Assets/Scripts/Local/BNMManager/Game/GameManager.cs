@@ -50,12 +50,20 @@ namespace Local.BNMManager.Game
         
         public void CheckConditions(DataClassifiedEvent dataClassifiedEvent)
         {
-            if (dataClassifiedEvent.Data.name == "BNM classifier")
-                Debug.Log("Checking conditions");
-            else 
-                Debug.Log("Check different conditions"); 
-                
+            var data = dataClassifiedEvent.Data.data;
 
+/*
+            Debug.Log("Data Points:" + data[0][0] + " " + data[0][1]);*/
+
+
+
+
+            /*            if (dataClassifiedEvent.Data.name == "BNM classifier")
+                            Debug.Log("Checking conditions");
+                        else 
+                            Debug.Log("Check different conditions"); */
+
+            CheckConditions(data[0][1], "ZZZ");
         }
 
         public void CheckConditions(float newValue, string eventName)
