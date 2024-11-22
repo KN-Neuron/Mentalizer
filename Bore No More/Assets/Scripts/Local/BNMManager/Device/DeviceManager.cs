@@ -32,6 +32,7 @@ namespace Local.BNMManager.Device
                 return;
             }
             _streamer = (IStreamer) Activator.CreateInstance(streamerType);
+            _streamer.Load(_config);
         }
 
         private void Update()
