@@ -18,5 +18,5 @@ MonoBehaviour:
   port: 1000
   connectionTimeout: 3
   format: 0
-  delimiter: 
-  bytesBufferSize: 0
+  delimiter: 44
+  bytesBufferSize: 1024
