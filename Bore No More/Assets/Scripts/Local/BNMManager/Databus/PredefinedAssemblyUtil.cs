@@ -13,7 +13,8 @@ namespace Local.BNMManager.DataBus
             AssemblyCSharpEditor,         // Kod specyficzny dla edytora Unity
             AssemblyCSharpEditorFirstPass, // Pierwsza faza kompilacji kodu edytora
             AssemblyCSharpFirstPass,       // Pierwsza faza kompilacji g��wnego kodu u�ytkownika
-            Assets
+            Assets,
+            Editor
         }
 
         // Mapuje nazw� zestawu (assembly) na odpowiadaj�cy mu typ AssemblyType
@@ -26,6 +27,7 @@ namespace Local.BNMManager.DataBus
                 "Assembly-CSharp-Editor-firstpass" => AssemblyType.AssemblyCSharpEditorFirstPass,
                 "Assembly-CSharp-firstpass" => AssemblyType.AssemblyCSharpFirstPass,
                 "Assets" =>  AssemblyType.Assets,
+                "Editor" => AssemblyType.Editor,
                 _ => null // Je�li nazwa nie pasuje, zwracane jest null
             };
         }
@@ -72,6 +74,9 @@ namespace Local.BNMManager.DataBus
 
             assemblyTypes.TryGetValue(AssemblyType.Assets, out var assemblyAssetsTypes);
             AddTypesFromAssembly(assemblyAssetsTypes, interfaceType, types);
+
+            assemblyTypes.TryGetValue(AssemblyType.Editor, out var assemblyEditorTypes);
+            AddTypesFromAssembly(assemblyEditorTypes, interfaceType, types);
 
             return types; // Zwraca list� znalezionych typ�w
         }
