@@ -60,7 +60,8 @@ namespace Local.BNMManager.Preprocessing
                 Matrix result = ProcessEffectRecursively(0, data);
                 if (result == null) return;
                 
-                Debug.Log("result: " + result.data);
+                result.name = classifierName; 
+                Debug.Log($"result: {result.data} for {result.name}");
                 EventBus<DataPreprocessedEvent>.Raise(
                 new DataPreprocessedEvent(
                    result

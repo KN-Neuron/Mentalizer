@@ -13,12 +13,15 @@ namespace Local.BNMManager.Classifier
 
         private void _receiveData(DataPreprocessedEvent busEvent)
         {
-            busEvent.Data.name = "bnm"; // TODO: Each Preprocessing pipeline should set the name of the data
             Debug.Log($"Processing data in Classifier...");
-            var dataRecipient = _config.classifiers[busEvent.Data.name];
-            if (dataRecipient == null)
+            ClassifierRecord dataRecipient;
+            try
             {
-                Debug.LogError($"Non-existing classifier: {busEvent.Data.name}");
+                dataRecipient = _config.classifiers[busEvent.Data.name];
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Non-existing classifier: {busEvent.Data.name}. Make sure you set correct name in the PreprocessingPipeline.");
                 return;
             }
 
