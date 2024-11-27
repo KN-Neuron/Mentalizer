@@ -15,7 +15,8 @@ MonoBehaviour:
   classifiers:
     values:
     - name: bnm
-      model: {fileID: 5022602860645237092, guid: ad30ad61168245b4aabe80df66cf22e5, type: 3}
+      model: {fileID: 5022602860645237092, guid: 21d250ef722a89745a58c54c7316a155, type: 3}
+      targetName: dense_1
       outputNames:
       - boredom
       - fustrationon

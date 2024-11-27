@@ -16,7 +16,7 @@ namespace SO.Device
         public int port;
         [Tooltip("In seconds")] public int connectionTimeout;
         public Format format;
-        public string delimiter;
+        public char delimiter;
         public int bytesBufferSize;
     }
 

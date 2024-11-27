@@ -7,6 +7,6 @@ namespace Local.BNMManager.Classifier.Runtimes
     public interface IRuntime
     {
         public Matrix Predict(Matrix data);
-        public void Load(NNModel model);
+        public void Load(NNModel model, string targetName);
     }
 }

@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
-using System.Drawing.Drawing2D;
-using Unity.VisualScripting;
+using SO.Device;
 
 namespace Local.BNMManager.Device.Streamers
 {
@@ -10,6 +9,8 @@ namespace Local.BNMManager.Device.Streamers
         public void StartCollecting(bool verbose=false);
         public void StopCollecting();
         public List<float[]> Flush();
+        
+        public void Load(DeviceConfig config);
     }
 
  

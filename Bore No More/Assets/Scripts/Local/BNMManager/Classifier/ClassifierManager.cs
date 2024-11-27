@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Local.BNMManager.Classifier.Runtimes;
 using UnityEngine;
 using Local.BNMManager.DataBus;
@@ -43,10 +42,10 @@ namespace Local.BNMManager.Classifier
                 return;
             }
 
-            foreach (KeyValuePair<string, ClassifierRecord> item in _config.classifiers)
+            foreach (var (_, classifierRecord) in _config.classifiers)
             {
-                item.Value.Load((IRuntime)Activator.CreateInstance(runtimeType));    
-                Debug.Log(item.Value.runtime.ToString());
+                classifierRecord.Load((IRuntime)Activator.CreateInstance(runtimeType));    
+                Debug.Log(classifierRecord.runtime.ToString());
             }
 
         }

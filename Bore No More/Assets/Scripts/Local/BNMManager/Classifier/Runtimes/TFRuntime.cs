@@ -4,7 +4,6 @@ using Unity.Barracuda;
 
 namespace Local.BNMManager.Classifier.Runtimes
 {
-    [Serializable]
     public class TFRuntime: IRuntime
     {
         public Matrix Predict(Matrix data)
@@ -12,7 +11,7 @@ namespace Local.BNMManager.Classifier.Runtimes
             throw new System.NotImplementedException();
         }
 
-        public void Load(NNModel model)
+        public void Load(NNModel model, string targetName)
         {
             throw new NotImplementedException();
         }

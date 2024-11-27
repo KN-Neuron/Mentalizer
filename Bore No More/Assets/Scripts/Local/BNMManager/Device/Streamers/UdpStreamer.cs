@@ -1,20 +1,19 @@
 ﻿using System;
-using Local.BNMManager.DataBus;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using Local.BNMManager.Device.Streamers.utils;
+using SO.Device;
 using UnityEngine;
 
 namespace Local.BNMManager.Device.Streamers
 {
-    [Serializable]
     public class UdpStreamer : IStreamer
     {
-        public int bufferSize = 1024;
-        public char separator = ',';
+        private int _bufferSize = 1024;
+        private char _separator = ',';
+        private Format _format; // TODO: Leverage this enum to handle different data formats
 
         private FreezableList<float[]> _newData = new();
         private Socket _socket;
@@ -39,7 +38,7 @@ namespace Local.BNMManager.Device.Streamers
         {
             try
             {
-                byte[] receivedBytes = new byte[bufferSize];
+                byte[] receivedBytes = new byte[_bufferSize];
 
                 while (_isCollecting)
                 {
@@ -60,7 +59,7 @@ namespace Local.BNMManager.Device.Streamers
 
                         if (verbose) Debug.Log($"Raw data: \n{numbersStr}");
 
-                        float[] receivedFloats = MessageParser.ParseRow(numbersStr, separator);
+                        float[] receivedFloats = MessageParser.ParseRow(numbersStr, _separator);
                         Debug.Log($"Found: {receivedFloats.Length} floats");
 
                         if (receivedFloats.Length > 0)
@@ -104,6 +103,13 @@ namespace Local.BNMManager.Device.Streamers
         public List<float[]> Flush()
         {
             return Flusher<float[]>.Flush(_newData);
+        }
+
+        public void Load(DeviceConfig config)
+        {
+           _bufferSize = config.bytesBufferSize;
+           _separator = config.delimiter;
+           _format = config.format;
         }
     }
 }

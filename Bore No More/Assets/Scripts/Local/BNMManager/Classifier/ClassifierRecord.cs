@@ -1,6 +1,7 @@
 ﻿using System;
 using Local.BNMManager.Classifier.Runtimes;
 using Unity.Barracuda;
+using UnityEngine;
 
 namespace Local.BNMManager.Classifier
 
@@ -11,12 +12,14 @@ namespace Local.BNMManager.Classifier
         public string name;
         public IRuntime runtime;
         public NNModel model;
+        [Tooltip("The name of the output tensor in the model. You can find this in the model inspector.")]
+        public string targetName;
         public string[] outputNames;
 
         public void Load(IRuntime runtime)
         {
             this.runtime = runtime;
-            runtime.Load(model);
+            runtime.Load(model, targetName);
             
         }
     }
