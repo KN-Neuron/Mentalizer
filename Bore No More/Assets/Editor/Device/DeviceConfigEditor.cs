@@ -45,7 +45,8 @@ namespace Editor.Device
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Device Properties", EditorStyles.boldLabel);
 
-                _showDataColumns = EditorGUILayout.Foldout(_showDataColumns, $"Data Columns ({config.selectedDevice.columns.Count})");
+                var activeColumns = config.selectedDevice.columns.Count(column => column.isEnabled);
+                _showDataColumns = EditorGUILayout.Foldout(_showDataColumns, $"Data Columns {activeColumns} / {config.selectedDevice.columns.Count}");
                 if (_showDataColumns)
                 {
                     DisplayColumns(config);

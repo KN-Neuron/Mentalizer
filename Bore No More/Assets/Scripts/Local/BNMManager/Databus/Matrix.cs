@@ -18,6 +18,11 @@ namespace Local.BNMManager.DataBus
             this.data = new List<float[]>();
         }
 
+        public string GetShapeAsString()
+        {
+           return $"{data[0].Length} x {data.Count}";
+        }
+        
         // Method to add rows to matrix
         public void AddRow(float[] row)
         {

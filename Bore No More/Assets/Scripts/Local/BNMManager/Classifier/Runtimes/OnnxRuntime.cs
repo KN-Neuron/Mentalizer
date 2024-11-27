@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Local.BNMManager.DataBus;
 using Unity.Barracuda;
 using UnityEngine;
+using UnityEngine.Assertions;
 
 namespace Local.BNMManager.Classifier.Runtimes
 {
@@ -11,13 +12,15 @@ namespace Local.BNMManager.Classifier.Runtimes
         private Model _model;
         private IWorker _worker;
         private string _targetName;
-
+        private string _classifierName;
+        
         public void Load(NNModel model, string targetName)
         {
             Debug.Log("Loading ONNX model...");
             _targetName = targetName;
             _model = ModelLoader.Load(model);
             _worker = WorkerFactory.CreateWorker(WorkerFactory.Type.ComputePrecompiled, _model);
+            _classifierName = model.name;
         }
         ~OnnxRuntime()
         {
@@ -27,11 +30,18 @@ namespace Local.BNMManager.Classifier.Runtimes
         public Matrix Predict(Matrix data)
         {
             Debug.Log("Predicting with ONNX runtime...");
-            Debug.Log($"data shape: {data.data[0].Length} x {data.data.Count}");
+            Debug.Log($"data shape: {data.GetShapeAsString()}");
 
-            // batch size x input size x sequence length TODO: replace 20 with data.data[0].Length
-            Tensor input = new Tensor(new TensorShape(data.data.Count, 20), data.data.ToArray());
-            _worker.Execute(input);
+            Tensor input = new Tensor(new TensorShape(data.data.Count, data.data[0].Length), data.data.ToArray());
+            try
+            {
+                _worker.Execute(input);
+            }
+            catch (AssertionException e)
+            {
+                Debug.LogError($"Error while inferencing {_classifierName}. Make sure the shapes of input data and the model match. \nError: {e}");
+                return null;
+            }
             Tensor output = _worker.PeekOutput(_targetName);
             input.Dispose();
 

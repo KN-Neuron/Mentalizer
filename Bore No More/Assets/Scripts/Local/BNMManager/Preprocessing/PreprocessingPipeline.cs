@@ -53,7 +53,7 @@ namespace Local.BNMManager.Preprocessing
         // Method to process received data
         public void ProcessData(Matrix data)
         {
-            Debug.Log("Starting recursive data processing in PreprocessingPipeline...");
+            Debug.Log($"Starting recursive data {data.GetShapeAsString()} processing in PreprocessingPipeline...");
             // Start the recursive processing from the first effect
             if (ppEffects.Count > 0)
             {
@@ -61,7 +61,7 @@ namespace Local.BNMManager.Preprocessing
                 if (result == null) return;
                 
                 result.name = classifierName; 
-                Debug.Log($"result: {result.data} for {result.name}");
+                Debug.Log($"Preprocessing result: {result.GetShapeAsString()} for {result.name}");
                 EventBus<DataPreprocessedEvent>.Raise(
                 new DataPreprocessedEvent(
                    result
