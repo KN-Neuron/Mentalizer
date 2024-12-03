@@ -23,5 +23,5 @@ MonoBehaviour:
     Condition:
       criteria: 3
       value: -30
-    isContinous: 1
-    triggerCooldown: 0.1
+    isContinous: 0
+    triggerCooldown: 0.5
