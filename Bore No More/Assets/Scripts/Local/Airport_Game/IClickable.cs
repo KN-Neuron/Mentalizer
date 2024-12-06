@@ -2,7 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface IClickable
+namespace Local.Airport_Game
 {
-    public void OnClick();
+    public interface IClickable
+    {
+        public void OnClick();
+    }
 }
+
+
+
