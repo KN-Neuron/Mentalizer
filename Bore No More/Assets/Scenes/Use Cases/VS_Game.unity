@@ -287,11 +287,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa45867f0371e34408d043ba2da27338, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  graphContainer: {fileID: 2068227290}
-  dotPrefab: {fileID: 1189835092}
-  lineRenderer: {fileID: 130689401}
-  updateInterval: 0.5
-  maxPoints: 50
 --- !u!4 &130689400
 Transform:
   m_ObjectHideFlags: 0
@@ -1749,12 +1744,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b0bf1cf4da22e349881d8000c75d495, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyPrefabs:
+  _curveEnemyPrefabs:
   - {fileID: 6667656127108822639, guid: f274c51de31b74a43a8351a4fcc8c229, type: 3}
-  _spawnRadius: 8
-  _spawnRate: 0.5
+  _curveSpawnRadius: 10
+  _baseSpawnRate: 2
   _spawnRateFactor: 10
-  _maxEnemies: 100
+  _curveMaxEnemies: 20
   _spawnRateCurve:
     serializedVersion: 2
     m_Curve:
@@ -1780,6 +1775,38 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _spawnRateMaxTime: 900
+  _spawnRateVarianceFactor: 0
+  _classifierEnemyPrefabs:
+  - {fileID: 6667656127108822639, guid: 708447b16db88e9419489fdea071a074, type: 3}
+  _classifierSpawnRadius: 10
+  _classifierMaxEnemies: 20
+  _classifierSpawnRate: 1
+  _classifierSpawnRateVariance: 1
+  _enemyHpCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _maxHpTime: 300
 --- !u!1 &913138781
 GameObject:
   m_ObjectHideFlags: 0
@@ -3151,7 +3178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _uiManager: {fileID: 5196998366244619851}
-  isTesting: 0
+  isTesting: 1
   _spawnManager: {fileID: 833042962}
 --- !u!1 &1816323452
 GameObject:
@@ -3316,56 +3343,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a17b55db9a205b47b2998ec46ca5084, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  updatePeriod: 5
-  graphSize: {x: 800, y: 400}
-  graphScale: {x: 100, y: 100}
-  backgroundColor: {r: 0, g: 0, b: 0, a: 1}
-  outlineWidth: 5
-  outlineColor: {r: 0, g: 0.8, b: 1, a: 1}
-  lineWidth: 8
-  lineColor: {r: 1, g: 0.35, b: 0, a: 1}
-  PointSprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  pointRadius: 5
-  pointColor: {r: 1, g: 0.35, b: 0, a: 1}
-  pointHoverRadius: 15
-  PointHoverSpeed: 5
-  pointHoverColor: {r: 1, g: 0.6, b: 0, a: 1}
-  pointLockedRadius: 17
-  PointLockedSpeed: 5
-  pointLockedColor: {r: 1, g: 0.8, b: 0, a: 1}
-  unfixedPointOutlineWidth: 10
-  unfixedPointOutlineColor: {r: 0, g: 0.8, b: 1, a: 1}
-  unfixedPointOutlineHoverWidth: 15
-  UnfixedPointOutlineHoverSpeed: 5
-  unfixedPointOutlineHoverColor: {r: 0, g: 0.5, b: 1, a: 1}
-  fixedPointOutlineWidth: 17
-  FixedPointOutlineSpeed: 5
-  fixedPointOutlineColor: {r: 0, g: 0.8, b: 1, a: 1}
-  GridTextFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  gridSpacing: {x: 1, y: 1}
-  xAxisWidth: 3
-  xAxisColor: {r: 0, g: 0.8, b: 1, a: 1}
-  xAxisTextColor: {r: 0, g: 0.8, b: 1, a: 1}
-  xAxisTextSize: 10
-  xAxisTextOffset: 10
-  yAxisWidth: 3
-  yAxisColor: {r: 0, g: 0.8, b: 1, a: 1}
-  yAxisTextColor: {r: 0, g: 0.8, b: 1, a: 1}
-  yAxisTextSize: 10
-  yAxisTextOffset: 10
-  xGridWidth: 2
-  xGridColor: {r: 0, g: 0.8, b: 1, a: 0.6}
-  yGridWidth: 2
-  yGridColor: {r: 0, g: 0.8, b: 1, a: 0.6}
-  zoomSelectionColor: {r: 0, g: 0.8, b: 1, a: 0.2}
-  zoomSelectionOutlineWidth: 5
-  zoomSelectionOutlineColor: {r: 0, g: 0.8, b: 1, a: 0.6}
-  pointSelectionColor: {r: 1, g: 0.35, b: 0, a: 0.2}
-  pointSelectionOutlineWidth: 5
-  pointSelectionOutlineColor: {r: 1, g: 0.35, b: 0, a: 0.4}
-  ZoomSpeed: 5
-  SmoothZoomSpeed: 20
-  SmoothMoveSpeed: 20
 --- !u!114 &1847765615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3378,17 +3355,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eeb09938f7927684199a98bc98add678, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  updateGraph: 1
-  canvas: {fileID: 2084244571}
-  activePointIndex: -1
-  fixedPointIndex: -1
-  mouseActionType: 0
-  rectangleType: 0
-  rectangleSelectionType: 0
-  rectangleSelectionPhase: 0
-  pointSelectionType: 0
-  targetZoom: {x: 1, y: 1}
-  targetMoveOffset: {x: 0, y: 0}
 --- !u!4 &1847765616
 Transform:
   m_ObjectHideFlags: 0

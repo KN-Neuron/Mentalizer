@@ -4,14 +4,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-
 namespace Local.VS_Game
 {
     public class Enemy : MonoBehaviour
     {
         [SerializeField] private EnemyData _enemyData;
-        [SerializeField] private float speed = 2f; 
-        
+        [SerializeField] private float speed = 2f;
+
         public event Action<Enemy> OnEnemyDeath;
 
         private float _health;
@@ -24,10 +23,19 @@ namespace Local.VS_Game
             _health = _enemyData.Health;
             _experience = _enemyData.Experience;
             _experienceOrb = _enemyData.ExperienceOrb;
-            _experienceOrb.GetComponent<ExperienceOrb>().Experience=_experience;
-            Debug.Log("Experience from orb: "+_experienceOrb.GetComponent<ExperienceOrb>().Experience);
+
+            var orbScript = _experienceOrb.GetComponent<ExperienceOrb>();
+            if (orbScript != null)
+            {
+                orbScript.Experience = _experience;
+                Debug.Log("Experience from orb: " + orbScript.Experience);
+            }
+            else
+            {
+                Debug.LogWarning("No ExperienceOrb component found on the assigned orb prefab.");
+            }
         }
-        
+
         private void Update()
         {
             if (_playerTransform != null)
@@ -41,6 +49,11 @@ namespace Local.VS_Game
             _playerTransform = playerTransform;
         }
 
+        public void SetHp(float hp)
+        {
+            _health = hp;
+        }
+
         private void FollowPlayer()
         {
             Vector2 direction = (_playerTransform.position - transform.position).normalized;
@@ -49,9 +62,8 @@ namespace Local.VS_Game
 
         public void TakeDamage(float damage)
         {
-
             _health -= damage;
-            if (_health<=0)
+            if (_health <= 0)
             {
                 Die();
             }
@@ -60,15 +72,15 @@ namespace Local.VS_Game
         private void Die()
         {
             OnEnemyDeath?.Invoke(this);
+
             GameObject spawnedOrb = Instantiate(_experienceOrb, transform.position, Quaternion.identity);
+            var orbScript = spawnedOrb.GetComponent<ExperienceOrb>();
+            if (orbScript != null)
+            {
+                orbScript.Experience = _experience;
+            }
 
-
-            spawnedOrb.GetComponent<ExperienceOrb>().Experience = _experience;
-            
             Destroy(gameObject);
         }
     }
 }
-
-
-
