@@ -130448,6 +130448,7 @@ MonoBehaviour:
   _uiManager: {fileID: 5196998366244619851}
   isTesting: 0
   _spawnManager: {fileID: 833042962}
+  _extSpawnManager: {fileID: 0}
 --- !u!1 &1812077982
 GameObject:
   m_ObjectHideFlags: 0
