@@ -18,6 +18,9 @@ namespace Local.VS_Game
         private float _experience;
         private GameObject _experienceOrb;
 
+        public GameObject ExperienceOrbPrefab => _experienceOrb;
+        public float Experience => _experience;
+
         private void Awake()
         {
             _health = _enemyData.Health;
@@ -28,7 +31,6 @@ namespace Local.VS_Game
             if (orbScript != null)
             {
                 orbScript.Experience = _experience;
-                Debug.Log("Experience from orb: " + orbScript.Experience);
             }
             else
             {
@@ -73,14 +75,12 @@ namespace Local.VS_Game
         {
             OnEnemyDeath?.Invoke(this);
 
-            GameObject spawnedOrb = Instantiate(_experienceOrb, transform.position, Quaternion.identity);
-            var orbScript = spawnedOrb.GetComponent<ExperienceOrb>();
-            if (orbScript != null)
-            {
-                orbScript.Experience = _experience;
-            }
+        }
 
-            Destroy(gameObject);
+        private void OnDisable()
+        {
+            _health = _enemyData.Health; 
+            OnEnemyDeath = null;
         }
     }
 }

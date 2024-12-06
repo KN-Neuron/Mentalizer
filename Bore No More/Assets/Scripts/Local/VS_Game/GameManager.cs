@@ -5,19 +5,24 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 namespace Local.VS_Game
 {
     public class GameManager : MonoBehaviour
     {
-        [SerializeField] VSGameUIManager _uiManager;
-        [SerializeField] bool isTesting;
-        [SerializeField] SpawnManager _spawnManager;
+        [SerializeField] private VSGameUIManager _uiManager;
+        [SerializeField] private bool isTesting;
+        [SerializeField] private SpawnManager _spawnManager;
+        [SerializeField] private TextMeshProUGUI _timerText;
 
         public static GameManager Instance;
 
         private Player _player;
 
+        // Timer fields
+        private float _timeElapsed;
+        private bool _isTimerRunning;
 
         private void Start()
         {
@@ -31,7 +36,7 @@ namespace Local.VS_Game
             {
                 StartGame(GameState.VampireSurvivor.Playing);
             }
-          
+
             if (Instance == null)
             {
                 Instance = this;
@@ -44,10 +49,45 @@ namespace Local.VS_Game
 
         private void OnDestroy()
         {
-            if (!isTesting)
+            if (!isTesting && GameStateManager.Instance != null)
             {
                 GameStateManager.Instance.OnGameStateChanged -= StartGame;
             }
+        }
+
+        private void Update()
+        {
+            if (_isTimerRunning)
+            {
+                _timeElapsed += Time.deltaTime;
+                UpdateTimerDisplay();
+            }
+        }
+
+        private void StartTimer()
+        {
+            _timeElapsed = 0f;
+            _isTimerRunning = true;
+            UpdateTimerDisplay(); 
+        }
+
+        public void ResetTimer()
+        {
+            _timeElapsed = 0f;
+            UpdateTimerDisplay();
+        }
+
+        public void StopTimer()
+        {
+            _isTimerRunning = false;
+        }
+
+        private void UpdateTimerDisplay()
+        {
+            int totalSeconds = Mathf.FloorToInt(_timeElapsed);
+            int minutes = totalSeconds / 60;
+            int seconds = totalSeconds % 60;
+            _timerText.text = $"{minutes}:{seconds:00}";
         }
 
         private void StartGame(Enum gameState)
@@ -61,12 +101,16 @@ namespace Local.VS_Game
                     case GameState.VampireSurvivor.Menu:
                         Debug.Log("VampireSurvivor Menu");
                         _uiManager.ShowStartingPanel();
+                        // Stop timer if we move back to menu
+                        _isTimerRunning = false;
+                        ResetTimer();
                         break;
                     case GameState.VampireSurvivor.Playing:
                         Debug.Log("VampireSurvivor Playing");
                         _uiManager.ShowPlayerPanel();
                         _player.GetComponent<Shooter>().StartShooting();
                         _spawnManager.StartSpawning();
+                        StartTimer(); 
                         break;
                 }
             }
@@ -93,17 +137,16 @@ namespace Local.VS_Game
             {
                 _player = FindObjectOfType<Player>();
             }
-               
+
             _player.ApplyUpgrade(selectedUpgrade);
 
             _uiManager.HideAllPanels();
-            ResumeTimeFlow(); 
+            ResumeTimeFlow();
         }
 
         public void EndGame()
         {
             GameStateManager.Instance.ChangeGameState(GameState.VampireSurvivor.Menu);
-
         }
     }
 }
