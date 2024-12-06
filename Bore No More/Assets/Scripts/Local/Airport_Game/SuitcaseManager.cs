@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -59,6 +60,14 @@ namespace Local.Airport_Game
                 spawnedItem.transform.position = randomPosition;
                 spawnedItem.transform.SetParent(transform);
                 _suitcaseItems.Add(spawnedItem);
+            }
+        }
+
+        private IEnumerator MoveSuitcase()
+        {
+            while(true)
+            {
+                transform.position += new Vector3(1, 0, 0);
             }
         }
 

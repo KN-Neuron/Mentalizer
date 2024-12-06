@@ -13,6 +13,7 @@ namespace Local.Airport_Game
         [SerializeField] GameObject _uiManager;
         [SerializeField] private bool isTesting;
         [SerializeField] private SuitcaseManager _suitcaseManager;
+        [SerializeField] private ConveyorBelt _conveyorBelt;
 
         [SerializeField] private ItemBin _goodItemBin;
         [SerializeField] private ItemBin _badItemBin;
@@ -77,6 +78,7 @@ namespace Local.Airport_Game
                 _suitcaseManager.ClearSuitcaseItems();
 
                 //Animation
+                _conveyorBelt.StartScrolling();
 
                 _currentItemCount = UnityEngine.Random.Range(_minItemCount, _maxItemCount);
                 

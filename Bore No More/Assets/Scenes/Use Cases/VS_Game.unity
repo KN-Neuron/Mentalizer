@@ -60743,12 +60743,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b0bf1cf4da22e349881d8000c75d495, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyPrefabs:
-  - {fileID: 6667656127108822639, guid: f274c51de31b74a43a8351a4fcc8c229, type: 3}
-  _spawnRadius: 8
-  _spawnRate: 0.5
+  _curveEnemyPrefabs: []
+  _curveSpawnRadius: 10
+  _baseSpawnRate: 2
   _spawnRateFactor: 10
-  _maxEnemies: 100
+  _curveMaxEnemies: 20
   _spawnRateCurve:
     serializedVersion: 2
     m_Curve:
@@ -60775,6 +60774,38 @@ MonoBehaviour:
     m_RotationOrder: 4
   _spawnRateMaxTime: 900
   _spawnRateVarianceFactor: 0
+  _classifierEnemyPrefabs: []
+  _classifierSpawnRadius: 10
+  _classifierMaxEnemies: 20
+  _classifierSpawnRate: 1
+  _classifierSpawnRateVariance: 1
+  _enemyHpCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _maxHpTime: 300
+  _mergeRadius: 1
+  _mergeCheckInterval: 0.5
 --- !u!1 &833150745
 GameObject:
   m_ObjectHideFlags: 0
@@ -130448,7 +130479,7 @@ MonoBehaviour:
   _uiManager: {fileID: 5196998366244619851}
   isTesting: 0
   _spawnManager: {fileID: 833042962}
-  _extSpawnManager: {fileID: 0}
+  _timerText: {fileID: 0}
 --- !u!1 &1812077982
 GameObject:
   m_ObjectHideFlags: 0
