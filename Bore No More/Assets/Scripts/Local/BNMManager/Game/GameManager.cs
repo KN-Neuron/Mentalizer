@@ -4,6 +4,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Local.BNMManager.DataBus;
+using System.Threading.Tasks;
+
 
 namespace Local.BNMManager.Game
 {
@@ -34,7 +36,7 @@ namespace Local.BNMManager.Game
             Debug.Log("Test");
         }
 
-        public void Load(IConfig config)
+        public async Task Load(IConfig config)
         {
             _gameIntegrationConfig = config as GameIntegrationConfig;
             
@@ -109,13 +111,7 @@ namespace Local.BNMManager.Game
             var eventPackage = new EventPackage<T>(eventName, currentValue, additionalData);
             _eventPublisher.TriggerEvent(eventName, eventPackage);
         }
-        
- 
-
-  
     }
-
-
 }
 
 

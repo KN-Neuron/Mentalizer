@@ -10,6 +10,8 @@ public class ExamplePythonIncluded : MonoBehaviour
         await Installer.SetupPython();
         Installer.TryInstallPip(); // this has to be without await! Don't listen to VS warning!
         Installer.PipInstallModule("mne");
+        Installer.PipInstallModule("numpy");
+
 
         PythonEngine.Initialize();
 

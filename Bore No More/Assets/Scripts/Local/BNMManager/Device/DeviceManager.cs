@@ -3,6 +3,7 @@ using Local.BNMManager.DataBus;
 using Local.BNMManager.Device.Streamers;
 using SO.Device;
 using UnityEngine;
+using System.Threading.Tasks;
 
 namespace Local.BNMManager.Device
 {
@@ -21,7 +22,7 @@ namespace Local.BNMManager.Device
             _streamer.StartCollecting();
         }
 
-        public void Load(IConfig config)
+        public async Task Load(IConfig config)
         {
             _config = config as DeviceConfig;
 

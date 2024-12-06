@@ -13,13 +13,19 @@ MonoBehaviour:
   m_Name: PreprocessingConfig
   m_EditorClassIdentifier: 
   preprocessingPipelines:
-  - dataColumnStates: 
+  - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     ppEffects:
     - outputData: []
       inputDataColumnStates: 
-      effectName: Local.BNMManager.Preprocessing.PPEffects.PassThroughEffect
+      effectName: Local.BNMManager.Preprocessing.PPEffects.FilterEffect
       kwargs:
-        kwargs: []
+        kwargs:
+        - key: lowFreq
+          value: 1
+        - key: highFreq
+          value: 50
+        - key: sfreq
+          value: 25
     - outputData: []
       inputDataColumnStates: 
       effectName: Local.BNMManager.Preprocessing.PPEffects.PassThroughEffect

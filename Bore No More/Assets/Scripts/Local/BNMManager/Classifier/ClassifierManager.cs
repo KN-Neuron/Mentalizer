@@ -3,6 +3,8 @@ using Local.BNMManager.Classifier.Runtimes;
 using UnityEngine;
 using Local.BNMManager.DataBus;
 using SO.Classifier;
+using System.Threading.Tasks;
+
 
 namespace Local.BNMManager.Classifier
 {
@@ -31,7 +33,7 @@ namespace Local.BNMManager.Classifier
             EventBus<DataClassifiedEvent>.Raise(busEvent);
         }
 
-        public void Load(IConfig config)
+        public async Task Load(IConfig config)
         {
             _config = config as ClassifierConfig;
             
