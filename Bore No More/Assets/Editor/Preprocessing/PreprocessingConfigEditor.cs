@@ -169,6 +169,7 @@ namespace Editor.Preprocessing
             }
             EditorGUILayout.EndHorizontal();
 
+            EditorGUILayout.PropertyField(pipelineProp.FindPropertyRelative("classifierName"));
             if (index < _reorderableLists.Count)
             {
                 _reorderableLists[index].DoLayoutList();

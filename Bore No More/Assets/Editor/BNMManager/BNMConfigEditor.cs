@@ -71,7 +71,7 @@ namespace Editor.BNMManager
                 EditorGUILayout.PropertyField(_classifierConfig);
                 if (_classifierConfig.objectReferenceValue != null)
                 {
-                    // TODO: DisplayClassifierConfig(_classifierConfig, _preprocessingConfig);
+                    DisplayClassifierConfig(_classifierConfig, _preprocessingConfig);
                 }
             }
 
@@ -129,6 +129,7 @@ namespace Editor.BNMManager
                 {
                     EnsureDataColumnStatesInitialized(dataColumnStates, deviceConfigInstance.selectedDevice.columns.Count);
 
+                    EditorGUILayout.PropertyField(pipeline.FindPropertyRelative("classifierName"));
                     _deviceDataColumnsFoldout = EditorGUILayout.Foldout(_deviceDataColumnsFoldout, "Device Data Columns", _deviceDataColumnsFoldout);
                     if (_deviceDataColumnsFoldout)
                     {
@@ -185,95 +186,12 @@ namespace Editor.BNMManager
         }
 
         private void DisplayClassifierConfig(SerializedProperty classifierConfig, SerializedProperty preprocessingConfig)
-        {
-            if (classifierConfig.objectReferenceValue == null  || preprocessingConfig.objectReferenceValue == null)
-                return;
-
-
-            PreprocessingConfig preprocessingConfigInstance = (PreprocessingConfig)preprocessingConfig.objectReferenceValue;
-
+        { 
             SerializedObject configObject = new SerializedObject(classifierConfig.objectReferenceValue);
-            SerializedProperty classifierPipelines = configObject.FindProperty("classifierPipelines");
-
-            for (int i = 0; i < classifierPipelines.arraySize; i++)
-            {
-                EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.ExpandWidth(true));
-                SerializedProperty pipeline = classifierPipelines.GetArrayElementAtIndex(i);
-                SerializedProperty dataColumnStates = pipeline.FindPropertyRelative("dataColumnStates");
-                SerializedProperty model = pipeline.FindPropertyRelative("model");
-                SerializedProperty outputNames = pipeline.FindPropertyRelative("outputNames");
-
-                EditorGUILayout.Space();
-                EditorGUILayout.LabelField("Classifier Pipeline " + (i + 1), EditorStyles.boldLabel);
-
-                if(preprocessingConfigInstance !=null)
-                {
-                    var preprocessingPipelines = preprocessingConfigInstance.preprocessingPipelines;
-                    var lastPipeline = preprocessingPipelines[preprocessingPipelines.Count - 1];
-                    var lastPPEffect = lastPipeline.ppEffects[lastPipeline.ppEffects.Count - 1];
-
-
-                    EnsureDataColumnStatesInitialized(dataColumnStates, lastPPEffect.outputData.Count);
-
-                    _lastPPEffectOutputFoldout = EditorGUILayout.Foldout(_lastPPEffectOutputFoldout, "Preprocessing output", _lastPPEffectOutputFoldout);
-
-                    if(_lastPPEffectOutputFoldout)
-                    {
-                        DisplayInputColumns(dataColumnStates, lastPPEffect);
-                    }
-                }
-
-                for (int j = 0; j < dataColumnStates.arraySize; j++)
-                {
-                    SerializedProperty input = dataColumnStates.GetArrayElementAtIndex(j);
-                    SerializedProperty selectedPipeline = input.FindPropertyRelative("selectedPipeline");
-
-                    /*  EditorGUILayout.PropertyField(selectedPipeline, new GUIContent("Preprocessing Pipeline " + (j + 1)));*/
-
-                    /* if (selectedPipeline.objectReferenceValue != null)
-                     {
-                         PreprocessingPipeline pipelineInstance = (PreprocessingPipeline)selectedPipeline.objectReferenceValue;
-
-                         if (pipelineInstance != null && pipelineInstance.ppEffects != null && pipelineInstance.ppEffects.Count > 0)
-                         {
-                             // Get the last preprocessing effect's output
-                             var lastEffect = pipelineInstance.ppEffects[pipelineInstance.ppEffects.Count - 1];
-                             var outputData = lastEffect.outputData;
-
-
-                         }
-                     }
-                    */
-                }
-                EditorGUILayout.PropertyField(model);
-
-/*                NNModel modelInstance = model.objectReferenceValue as NNModel;
-
-                var loadedModel = ModelLoader.Load(modelInstance);*/
-
-
-                int outputCount=0;
-/*
-                if (loadedModel != null)
-                {
-                    outputCount = loadedModel.outputs.Count;
-                }
-                else
-                {
-                    outputCount = 0;
-                }*/
-
-                outputNames.arraySize = outputCount;
-                for (int k = 0; k < outputNames.arraySize; k++)
-                {
-                    SerializedProperty outputName = outputNames.GetArrayElementAtIndex(k);
-                    outputName.stringValue = EditorGUILayout.TextField("Output " + (k + 1) + " Name", outputName.stringValue);
-                }
-               
-
-                EditorGUILayout.EndVertical();
-            }
-
+            SerializedProperty classifiers = configObject.FindProperty("classifiers");
+            
+            EditorGUILayout.PropertyField(classifiers, true); 
+            EditorGUILayout.Space();
             configObject.ApplyModifiedProperties();
         }
 
