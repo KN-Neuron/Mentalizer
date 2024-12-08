@@ -26,6 +26,7 @@ namespace Local.BNMManager.Classifier
             }
 
             var prediction = dataRecipient.runtime.Predict(busEvent.Data); 
+            if (prediction == null) return;
             _sendData(new DataClassifiedEvent(prediction));
         }
 
