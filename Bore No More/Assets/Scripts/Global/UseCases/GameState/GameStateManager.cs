@@ -27,6 +27,14 @@ namespace Global.UseCases.GameState
             }
         }
 
+        private void Update()
+        {
+            if(Input.GetKeyDown(KeyCode.Escape))
+            {
+                ChangeGameState(GameState.Common.MainMenu);
+            }
+        }
+
         public void ChangeGame(GameType gameType)
         {
             _currentGame = gameType;

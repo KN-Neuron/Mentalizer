@@ -44,6 +44,7 @@ namespace Local.Airport_Game
                 }
            
                 GameObject spawnedItem = Instantiate(itemPrefab);
+                spawnedItem.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0, 360));
 
                 // Get item's collider for size reference
                 Collider2D itemCollider = spawnedItem.GetComponent<Collider2D>();

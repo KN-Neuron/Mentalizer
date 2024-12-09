@@ -18,6 +18,10 @@ namespace Local.Airport_Game
         [SerializeField] private ItemBin _goodItemBin;
         [SerializeField] private ItemBin _badItemBin;
 
+        [SerializeField] private float _suitcaseSpawnPointMove;
+        [SerializeField] private float _suitcaseFinalPointMove;
+        [SerializeField] private Vector3 _suitcaseStartPoint;
+
 
         #region Simulation Variables
 
@@ -35,6 +39,7 @@ namespace Local.Airport_Game
 
         private int _currentBadItemCount = 0;
         private int _currentItemCount = 10;
+        private SpriteRenderer _suitcaseSprite;
         
 
         private void Start()
@@ -48,6 +53,8 @@ namespace Local.Airport_Game
             {
                 StartGame(GameState.Airport.Playing);
             }
+
+            _suitcaseSprite = _suitcaseManager.GetComponentInChildren<SpriteRenderer>();
 
             if (Instance == null)
             {
@@ -78,16 +85,8 @@ namespace Local.Airport_Game
                 _suitcaseManager.ClearSuitcaseItems();
 
                 //Animation
-                _conveyorBelt.StartScrolling();
-
-                _currentItemCount = UnityEngine.Random.Range(_minItemCount, _maxItemCount);
-                
-                if(UnityEngine.Random.Range(0f, 1f) < _badItemProbability)
-                {
-                    _currentBadItemCount = UnityEngine.Random.Range(1, _maxBadItemCount);
-                }
-
-                _suitcaseManager.SpawnSuitcaseItems(_currentItemCount, _currentBadItemCount);
+                StartCoroutine(SuitcaseMovement());
+              
             }
             else
             {
@@ -96,6 +95,83 @@ namespace Local.Airport_Game
 
 
         }
+
+        IEnumerator SuitcaseMovement()
+        {
+            var suitcaseColor = _suitcaseSprite.color;
+            suitcaseColor.a = 255f;
+
+
+
+
+            _suitcaseSprite.color = suitcaseColor;
+
+
+            _conveyorBelt.StartScrolling();
+            MoveSuitcaseLeft(_suitcaseFinalPointMove, 2f);
+            StartCoroutine(ConveyorMovement());
+
+            yield return new WaitForSeconds(2f);
+
+            _suitcaseSprite.transform.position = new Vector3(_suitcaseSpawnPointMove, _suitcaseSprite.transform.position.y);
+
+            _conveyorBelt.StartScrolling();
+            MoveSuitcaseLeft( Math.Abs(_suitcaseStartPoint.x - _suitcaseSpawnPointMove), 2f);
+            StartCoroutine(ConveyorMovement());
+
+            yield return new WaitForSeconds(2f);
+
+            _currentItemCount = UnityEngine.Random.Range(_minItemCount, _maxItemCount);
+
+            if (UnityEngine.Random.Range(0f, 1f) < _badItemProbability)
+            {
+                _currentBadItemCount = UnityEngine.Random.Range(1, _maxBadItemCount);
+            }
+
+            _suitcaseManager.SpawnSuitcaseItems(_currentItemCount, _currentBadItemCount);
+
+            suitcaseColor.a = 0.77f;
+
+
+
+
+            _suitcaseSprite.color = suitcaseColor;
+        }
+
+        IEnumerator ConveyorMovement()
+        {
+            yield return new WaitForSeconds(2f);
+            _conveyorBelt.StopScrolling();
+        }
+
+        public void MoveSuitcaseLeft(float distance, float duration)
+        {
+            StartCoroutine(MoveSuitcaseCoroutine(distance, duration));
+        }
+
+        private IEnumerator MoveSuitcaseCoroutine(float distance, float duration)
+        {
+            if (_suitcaseSprite == null)
+            {
+                Debug.LogError("Suitcase sprite not assigned!");
+                yield break;
+            }
+
+            Vector3 startPosition = _suitcaseSprite.transform.position;
+            Vector3 targetPosition = startPosition + Vector3.left * distance;
+            float elapsedTime = 0f;
+
+            while (elapsedTime < duration)
+            {
+                _suitcaseSprite.transform.position = Vector3.Lerp(startPosition, targetPosition, elapsedTime / duration);
+                elapsedTime += Time.deltaTime;
+                yield return null;
+            }
+
+            // Ensure the sprite ends exactly at the target position
+            _suitcaseSprite.transform.position = targetPosition;
+        }
+
 
 
 

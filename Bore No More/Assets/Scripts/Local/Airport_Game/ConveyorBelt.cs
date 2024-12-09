@@ -26,7 +26,7 @@ namespace Local.Airport_Game
 
         public void StopScrolling()
         {
-            _currentScrollSpeed = ScrollSpeed;
+            _currentScrollSpeed = 0;
         }
     }
 

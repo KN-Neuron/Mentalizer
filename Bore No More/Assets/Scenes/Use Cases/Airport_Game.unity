@@ -870,6 +870,9 @@ MonoBehaviour:
   _conveyorBelt: {fileID: 1723155353}
   _goodItemBin: {fileID: 334731489}
   _badItemBin: {fileID: 1012984829}
+  _suitcaseSpawnPointMove: 18
+  _suitcaseFinalPointMove: 16
+  _suitcaseStartPoint: {x: -0.0616, y: -0.1, z: 0}
   _minItemCount: 3
   _maxItemCount: 12
   _maxBadItemCount: 2
@@ -1858,8 +1861,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _suitcaseItemPrefab:
   - {fileID: 589524438844563645, guid: b6ebfe4b87e1b994dba319a75cbb3367, type: 3}
+  - {fileID: 589524438844563645, guid: 2eec7a34f930cb64baf907901c7484cc, type: 3}
+  - {fileID: 589524438844563645, guid: 6d27d08dbe568554ea8f970c0a225808, type: 3}
+  - {fileID: 589524438844563645, guid: b803c82bd43dd3c44a61f9c8d76b9acb, type: 3}
+  - {fileID: 589524438844563645, guid: ebb25c986d3d08049b0e56d3e53ee6d5, type: 3}
+  - {fileID: 589524438844563645, guid: 2903cccd7138a444aa61ff1a77b2e5e6, type: 3}
+  - {fileID: 589524438844563645, guid: 48d89a851089fcc43b14c2babe5fb152, type: 3}
   _suitcaseBadItemPrefab:
   - {fileID: 589524438844563645, guid: e0af829ed52a74146ad074c91c7eaa25, type: 3}
+  - {fileID: 589524438844563645, guid: 4459c60888961444ba957cf73c3ed794, type: 3}
+  - {fileID: 589524438844563645, guid: 7e7a9f64bb7c37542a8b3c9823465f6d, type: 3}
   _spawnArea: {fileID: 1125572388}
 --- !u!1 &1276252462
 GameObject:

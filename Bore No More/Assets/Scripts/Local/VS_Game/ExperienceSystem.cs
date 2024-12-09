@@ -2,6 +2,7 @@ using Local.UI.UseCases.VSGame;
 using SO.UseCases.VS_Game;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,7 @@ namespace Local.VS_Game
     public class ExperienceSystem : MonoBehaviour
     {
         [SerializeField] private Slider _experienceBar;
+        [SerializeField] private TextMeshProUGUI _levelText;
         [SerializeField] private float _experienceFactor;
         [SerializeField] private UpgradeData _upgradeData;
         
@@ -64,6 +66,8 @@ namespace Local.VS_Game
 
             GameManager.Instance.ShowUpgradePanel(upgradesSelection);
             GameManager.Instance.StopTimeFlow();
+
+            _levelText.text = "Level " + _level;
         }
     }
 }
