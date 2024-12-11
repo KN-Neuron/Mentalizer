@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlTypes;
+using System.IO;
 using System.Linq;
 using Local.BNMManager.DataBus;
 using Local.BNMManager.Device.Streamers;
@@ -17,12 +19,16 @@ namespace Local.BNMManager.Device
         private int _activeColumnsNumber;
         private Range[] _columnRanges;
         
+        private StreamWriter _file;
+        private string _path = @"C:\Log\data.txt";
+        
         public void Bind()
         {
         }
 
         public void Init()
         {
+            _file = new StreamWriter(_path, true);
             _streamer.Bind(_config.ipAddress, _config.port);
             _streamer.StartCollecting();
             _activeColumnsNumber = _config.selectedDevice.columns.Count(column => column.isEnabled);
@@ -57,13 +63,24 @@ namespace Local.BNMManager.Device
             }
             return data;
         }
+        
+        private void _saveToFile(List<float[]> data)
+        {
+            Debug.Log("Saving To file");
+            foreach (var row in data)
+            {
+                _file.WriteLine(string.Join(" ", row)); 
+                _file.Flush();
+            }
+        }
+        
         private void Update()
         {
             if (_streamer == null) return;
 
             var newData = _streamer.Flush();
             if (newData == null) return;
-
+            _saveToFile(newData);
             EventBus<DataReceivedEvent>.Raise(
                 new DataReceivedEvent(
                     new Matrix() { data = _selectColumns(newData) }
