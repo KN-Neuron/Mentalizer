@@ -39,13 +39,13 @@ MonoBehaviour:
   - dataColumnName: theta4
     isEnabled: 0
   - dataColumnName: theta5
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: theta6
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: theta7
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: theta8
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: alpha1
     isEnabled: 1
   - dataColumnName: alpha2
@@ -55,13 +55,13 @@ MonoBehaviour:
   - dataColumnName: alpha4
     isEnabled: 1
   - dataColumnName: alpha5
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: alpha6
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: alpha7
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: alpha8
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaLow1
     isEnabled: 1
   - dataColumnName: betaLow2
@@ -71,13 +71,13 @@ MonoBehaviour:
   - dataColumnName: betaLow4
     isEnabled: 1
   - dataColumnName: betaLow5
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaLow6
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaLow7
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaLow8
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaMid1
     isEnabled: 1
   - dataColumnName: betaMid2
@@ -87,13 +87,13 @@ MonoBehaviour:
   - dataColumnName: betaMid4
     isEnabled: 1
   - dataColumnName: betaMid5
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaMid6
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaMid7
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaMid8
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaHigh1
     isEnabled: 1
   - dataColumnName: betaHigh2
@@ -103,13 +103,13 @@ MonoBehaviour:
   - dataColumnName: betaHigh4
     isEnabled: 1
   - dataColumnName: betaHigh5
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaHigh6
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaHigh7
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: betaHigh8
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: gamma1
     isEnabled: 1
   - dataColumnName: gamma2
@@ -119,13 +119,13 @@ MonoBehaviour:
   - dataColumnName: gamma4
     isEnabled: 1
   - dataColumnName: gamma5
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: gamma6
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: gamma7
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: gamma8
-    isEnabled: 1
+    isEnabled: 0
   - dataColumnName: uselsess
     isEnabled: 0
   - dataColumnName: uselsess
