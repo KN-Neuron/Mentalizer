@@ -1,6 +1,5 @@
 using System;
 using Local.BNMManager.DataBus;
-using Python.Runtime;
 using UnityEngine;
 
 namespace Local.BNMManager.Preprocessing.PPEffects
@@ -24,7 +23,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
         public override Tuple<Matrix, bool> ProcessData(Matrix dataMatrix)
         {
             dynamic data = dataMatrix.data;
-            using (Py.GIL())
+            /*using (Py.GIL())
             {
                 dynamic np = Py.Import("numpy");
                 dynamic mne = Py.Import("mne");
@@ -41,7 +40,7 @@ namespace Local.BNMManager.Preprocessing.PPEffects
                 raw.notch_filter(freqs: notchFreq);
 
                 data = raw.get_data();
-            }
+            }*/
             dataMatrix.data = data;
             Debug.Log("notchFilterEffect" + data);
             return new Tuple<Matrix, bool>(dataMatrix, true);
