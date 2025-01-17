@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PreprocessingConfig
   m_EditorClassIdentifier: 
   preprocessingPipelines:
-  - dataColumnStates: 
+  - dataColumnStates: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     ppEffects:
     - outputData: []
       inputDataColumnStates: 
@@ -25,4 +25,4 @@ MonoBehaviour:
       effectName: Local.BNMManager.Preprocessing.PPEffects.PassThroughEffect
       kwargs:
         kwargs: []
-    classifierName: 
+    classifierName: bnm
